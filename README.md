@@ -1,70 +1,72 @@
-# Gopi Krishna Tummala - Personal Website
+# gopikrishnatummala.com
 
-Personal academic and professional website showcasing research, publications, and experience in machine learning, computer vision, and autonomous systems.
+A personal engineering knowledge system: learning tracks, deep dives, cheatsheets and engineering notes on machine learning, generative AI, computer vision and production ML systems.
 
-## About
+**Live**: [gopikrishnatummala.com](https://gopikrishnatummala.com/)
 
-Senior Machine Learning Engineer at Adobe with 10+ years of experience designing ML algorithms, training frameworks, and building large-scale systems for autonomous vehicles and generative AI.
+## Tech stack
 
-**Website**: [gopikrishtummalaold.github.io](https://gopikrishtummalaold.github.io/)
+- **Framework**: [Astro](https://astro.build/) (static output)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/), configured via `@tailwindcss/vite` — there is no `tailwind.config.ts`; tokens live in `src/styles/global.css`
+- **Content**: Markdown/MDX in a single `blog` collection (`src/data/blog/`), plus cheatsheet pages under `src/pages/cheatsheets/`
+- **Search**: [Pagefind](https://pagefind.app/), indexed at build time
+- **Diagrams**: Mermaid, bundled and code-split (`src/components/Mermaid.astro`)
+- **Math**: `remark-math` + `rehype-katex`
+- **Theme**: originally based on [AstroPaper](https://github.com/satnaing/astro-paper)
+- **Deployment**: GitHub Pages via GitHub Actions
 
-## Tech Stack
-
-- **Framework**: [Astro](https://astro.build/)
-- **Styling**: [TailwindCSS](https://tailwindcss.com/)
-- **Theme**: Based on [AstroPaper](https://github.com/satnaing/astro-paper)
-- **Deployment**: GitHub Pages with GitHub Actions
-
-## Features
-
-- ✨ Light and dark mode
-- 🔍 Full-text search (PageFind)
-- 📱 Fully responsive design
-- ⚡ Fast static generation
-- 🎨 Clean, academic design
-- 📊 SEO optimized
-- 🔗 Social media integration
-- 📝 Markdown-based blog posts
-- 🏷️ Tag-based organization
-
-## Local Development
+## Local development
 
 ```bash
-# Install dependencies
 pnpm install
+```
 
-# Run development server
+```bash
 pnpm dev
+```
 
-# Build for production
+```bash
 pnpm build
+```
 
-# Preview production build
+```bash
 pnpm preview
 ```
 
-## Deployment
+The build runs `astro check` first, then Pagefind, and copies the search index into `public/` so `pnpm dev` can serve it. A fresh clone therefore has no search index until the first build.
 
-The site is automatically deployed to GitHub Pages via GitHub Actions when changes are pushed to the `master` branch.
+## Fonts
 
-## Content Structure
+Webfonts and the fonts used for OG image generation are **vendored**, not fetched from Google at runtime or at build time:
 
-- **Home**: Professional overview and introduction
-- **About**: Detailed background, experience, and education
-- **Posts**: Research publications, blog posts about work and projects
-- **Tags**: Posts organized by topics (ML, autonomous vehicles, research, etc.)
+- `public/fonts/*.woff2` with `@font-face` rules in `src/styles/fonts.css` (generated — do not edit by hand)
+- `src/assets/fonts/*.ttf` for satori-based OG images
+
+Refresh them only when a weight is added or a font is swapped:
+
+```bash
+node scripts/vendor-fonts.mjs
+```
+
+## Content structure
+
+- **Home**: overview, learning tracks, recent writing
+- **Posts** (`/posts`): all articles, grouped by tag and track
+- **Learn** (`/learn/<track>`): six tracks — Fundamentals, GenAI Systems, MLOps & Production, Robotics, Agentic AI, Computer Vision
+- **Cheatsheets** (`/cheatsheets`): 22 quick-reference sheets in six groups
+- **Interview prep** (`/interview-prep`): posts grouped by interview relevance
+- **About**, **CV**, **Archives**, **Tags**, **Search**
+
+## Writing guides
+
+- `style.md` — the editorial contract for posts (voice, structure, formatting, diagrams)
+- `writing.md` — cheatsheet-specific guide; takes precedence for `/cheatsheets`
+- `editorial-roadmap.md` — in-flight content and site plans
+
+## Resume
+
+`resume/` holds the LaTeX source and built PDFs. See `resume/README.md`; the built PDF is copied to `public/resume.pdf` manually.
 
 ## Contact
 
-- **Email**: tummalag.cseosu@gmail.com
-- **LinkedIn**: [linkedin.com/in/gopi-krishna-tummala-00294415](https://www.linkedin.com/in/gopi-krishna-tummala-00294415/)
-- **GitHub**: [github.com/gopikrishtummalaold](https://github.com/gopikrishtummalaold)
-
-## Research Highlights
-
-- **Best Paper Awards**: IEEE INFOCOM 2018, ACM BuildSys 2017
-- **Best Demo Award**: ACM BuildSys 2017
-- **Google Scholar**: 185+ citations, h-index: 7
-- **Patents**: Multiple granted patents in camera calibration and behavior prediction
-
----
+Links are defined in `src/constants.ts` (GitHub, LinkedIn, email).

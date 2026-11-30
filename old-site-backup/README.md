@@ -1,1 +1,0 @@
-# gopikrishtummala.github.io

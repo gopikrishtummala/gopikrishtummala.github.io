@@ -1,0 +1,272 @@
+---
+/**
+ * Renders fenced ```mermaid code blocks as diagrams.
+ *
+ * Mermaid is bundled by Vite and loaded with a dynamic import, so it is
+ * code-split into its own chunk and fetched only on pages that actually
+ * contain a diagram. There is no CDN dependency.
+ *
+ * The palette is read from the site's CSS custom properties at render time,
+ * so diagrams follow the active theme automatically and there is no separate
+ * colour table to drift out of sync with the stylesheet.
+ */
+---
+
+<script>
+  const MERMAID_START =
+    /^\s*(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph|journey|mindmap|timeline|quadrantChart|C4Context|C4Container|C4Component|C4Dynamic|C4Deployment)/;
+
+  type Mermaid = typeof import("mermaid").default;
+  let mermaid: Mermaid | null = null;
+
+  type Rgb = { r: number; g: number; b: number; a: number };
+
+  /**
+   * Mermaid parses colours with its own parser, which accepts only hex and
+   * rgb()/rgba(). It understands neither color-mix() nor the color(srgb ...)
+   * form that browsers return for one. So every colour is resolved to plain
+   * channels here and handed to Mermaid as an opaque rgb() string.
+   */
+  let probe: HTMLElement | null = null;
+
+  function parseComputed(value: string): Rgb | null {
+    const rgb = value.match(
+      /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)$/
+    );
+    if (rgb) {
+      return {
+        r: +rgb[1],
+        g: +rgb[2],
+        b: +rgb[3],
+        a: rgb[4] === undefined ? 1 : +rgb[4],
+      };
+    }
+    // WebKit returns this form for wide-gamut and color-mix() results.
+    const srgb = value.match(
+      /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)$/
+    );
+    if (srgb) {
+      return {
+        r: +srgb[1] * 255,
+        g: +srgb[2] * 255,
+        b: +srgb[3] * 255,
+        a: srgb[4] === undefined ? 1 : +srgb[4],
+      };
+    }
+    return null;
+  }
+
+  /** Resolve any CSS colour expression to channels, via the browser. */
+  function toRgb(value: string): Rgb | null {
+    if (!probe) {
+      probe = document.createElement("span");
+      probe.style.display = "none";
+      document.body.appendChild(probe);
+    }
+    probe.style.backgroundColor = "";
+    probe.style.backgroundColor = value;
+    // An unparseable value leaves the property empty.
+    if (!probe.style.backgroundColor) return null;
+    return parseComputed(getComputedStyle(probe).backgroundColor);
+  }
+
+  const clamp = (n: number) => Math.max(0, Math.min(255, Math.round(n)));
+  const css = (c: Rgb) => `rgb(${clamp(c.r)}, ${clamp(c.g)}, ${clamp(c.b)})`;
+
+  /** Composite a possibly-translucent colour over an opaque one. */
+  function flatten(top: Rgb, under: Rgb): Rgb {
+    const a = top.a;
+    return {
+      r: top.r * a + under.r * (1 - a),
+      g: top.g * a + under.g * (1 - a),
+      b: top.b * a + under.b * (1 - a),
+      a: 1,
+    };
+  }
+
+  function mix(top: Rgb, under: Rgb, amount: number): Rgb {
+    return flatten({ ...top, a: amount }, under);
+  }
+
+  const WHITE: Rgb = { r: 255, g: 255, b: 255, a: 1 };
+  const BLACK: Rgb = { r: 0, g: 0, b: 0, a: 1 };
+
+  /** Read a CSS custom property off <html> as opaque channels. */
+  function token(name: string, fallback: string, dark: boolean): Rgb {
+    const raw = getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim();
+    const parsed = (raw && toRgb(raw)) || toRgb(fallback);
+    const base = parsed ?? (dark ? BLACK : WHITE);
+    // Several site tokens carry alpha; Mermaid wants solid colours.
+    return base.a < 1 ? flatten(base, dark ? BLACK : WHITE) : base;
+  }
+
+  function isDark(): boolean {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function configure(m: Mermaid) {
+    const dark = isDark();
+    const accent = token("--accent", dark ? "#38bdf8" : "#0ea5e9", dark);
+    const fg = token("--foreground", dark ? "#e6edf3" : "#1a1a1a", dark);
+    const fg2 = token("--secondary-foreground", dark ? "#9aa7b4" : "#4a4a4a", dark);
+    const bg = token("--background", dark ? "#0b0e12" : "#fafafa", dark);
+    const elBg = token("--element-background", dark ? "#161b22" : "#ffffff", dark);
+    const muted = token("--muted", dark ? "#262626" : "#f3f4f6", dark);
+    const border = token("--border", dark ? "#404040" : "#d1d5db", dark);
+
+    // A soft tint of the accent for node fills keeps the bright accent free
+    // for borders and subgraph titles.
+    const nodeBg = css(mix(accent, elBg, 0.14));
+    const clusterBg = css(mix(accent, bg, 0.06));
+
+    const Accent = css(accent);
+    const Fg = css(fg);
+    const Fg2 = css(fg2);
+    const Bg = css(bg);
+    const ElBg = css(elBg);
+    const Muted = css(muted);
+    const Border = css(border);
+
+    m.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "loose",
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: "basis",
+        padding: 20,
+        nodeSpacing: 45,
+        rankSpacing: 55,
+      },
+      sequence: {
+        wrap: true,
+        diagramMarginX: 40,
+        diagramMarginY: 10,
+        actorMargin: 50,
+        width: 160,
+        height: 65,
+        boxMargin: 10,
+        boxTextMargin: 5,
+        noteMargin: 10,
+        messageMargin: 35,
+      },
+      er: { useMaxWidth: true },
+      gantt: { useMaxWidth: true },
+      themeVariables: {
+        darkMode: dark,
+        fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+        fontSize: "13px",
+        lineHeight: "1.5",
+        primaryColor: nodeBg,
+        primaryTextColor: Fg,
+        primaryBorderColor: Accent,
+        secondaryColor: Muted,
+        secondaryTextColor: Fg,
+        secondaryBorderColor: Border,
+        tertiaryColor: ElBg,
+        tertiaryTextColor: Fg,
+        tertiaryBorderColor: Border,
+        lineColor: Fg2,
+        edgeLabelBackground: ElBg,
+        background: Bg,
+        mainBkgColor: nodeBg,
+        clusterBkg: clusterBg,
+        clusterBorder: Accent,
+        titleColor: Accent,
+        noteBkgColor: Muted,
+        noteTextColor: Fg,
+        noteBorderColor: Accent,
+        actorBkg: nodeBg,
+        actorTextColor: Fg,
+        actorBorder: Accent,
+        signalColor: Fg2,
+        signalTextColor: Fg,
+        labelTextColor: Fg,
+        loopTextColor: Fg,
+        textColor: Fg,
+        defaultLinkColor: Fg2,
+        nodeBorder: Accent,
+      },
+    });
+  }
+
+  /** Find mermaid source blocks and swap each <pre> for a .mermaid div. */
+  function collect(): HTMLElement[] {
+    const blocks = new Set<Element>();
+
+    // Shiki tags the <pre>, not the <code>.
+    document
+      .querySelectorAll("pre[data-language='mermaid'], pre code[class*='language-mermaid']")
+      .forEach(el => blocks.add(el));
+
+    // Last resort if the language is not recorded at all: sniff the source.
+    if (blocks.size === 0) {
+      document.querySelectorAll("pre code").forEach(el => {
+        if (MERMAID_START.test(el.textContent ?? "")) blocks.add(el);
+      });
+    }
+
+    const divs: HTMLElement[] = [];
+    blocks.forEach(block => {
+      if (block.closest(".mermaid")) return;
+      const source = (block.textContent ?? "").trim();
+      if (!source) return;
+
+      const div = document.createElement("div");
+      div.className = "mermaid";
+      // Keep the source so the diagram can be re-rendered on a theme change.
+      div.dataset.src = source;
+      div.textContent = source;
+
+      (block.closest("pre") ?? block).replaceWith(div);
+      divs.push(div);
+    });
+
+    return divs;
+  }
+
+  async function render(nodes: HTMLElement[]) {
+    if (!nodes.length) return;
+    try {
+      if (!mermaid) mermaid = (await import("mermaid")).default;
+      configure(mermaid);
+      await mermaid.run({ nodes });
+      // Mermaid clips long labels unless the SVG is allowed to overflow.
+      nodes.forEach(node => {
+        const svg = node.querySelector("svg");
+        if (svg) svg.style.overflow = "visible";
+      });
+    } catch (error) {
+      console.error("Mermaid failed to render a diagram:", error);
+    }
+  }
+
+  function init() {
+    void render(collect());
+  }
+
+  /** Re-render every diagram from its stored source when the theme changes. */
+  async function rerender() {
+    if (!mermaid) return;
+    const divs = Array.from(
+      document.querySelectorAll<HTMLElement>(".mermaid[data-src]")
+    );
+    if (!divs.length) return;
+
+    divs.forEach(div => {
+      div.removeAttribute("data-processed");
+      div.textContent = div.dataset.src ?? "";
+    });
+    await render(divs);
+  }
+
+  document.addEventListener("astro:page-load", init);
+
+  new MutationObserver(() => void rerender()).observe(
+    document.documentElement,
+    { attributes: true, attributeFilter: ["data-theme"] }
+  );
+</script>

@@ -19,8 +19,6 @@ interview_relevance:
 estimated_read_time: 10
 ---
 
-import InteractiveMindmap from "@/components/InteractiveMindmap";
-
 Most candidates know dozens of patterns. Far fewer have a reliable **process** for solving a brand-new problem *under pressure*.  
 Google’s 45-minute format rewards structured reasoning, collaboration, and adaptability over brute speed.
 
@@ -454,15 +452,118 @@ Randomness, probability, and number theory within coding rounds.
 
 Notice how A–D–I–V mirrors behavioral answers too: **clarify → propose → execute → reflect**. When you wrap up an interview, reference that same cadence (“I clarified the constraints, proposed two options, implemented the optimal one, and validated edge cases”) to subtly signal maturity.
 
-I’m also experimenting with a lightweight “quick-drill generator” that will pair random pattern prompts with the stage you should emphasize (analyze vs. validate). If that sounds useful, let me know and I’ll prioritize wiring it into the interactive mind map.
+I’m also experimenting with a lightweight “quick-drill generator” that will pair random pattern prompts with the stage you should emphasize (analyze vs. validate). If that sounds useful, let me know and I’ll prioritize building it.
 
 ---
 
 ## Printable Mind Map
 
-Instead of a static image, explore the classification interactively below. Tap any node to expand or collapse its children, and drag or zoom to inspect different regions.
+Eleven families cover almost everything a coding loop will ask. The map below shows the families and the patterns inside each; the full technique list follows, so you can print it or search it.
 
-<InteractiveMindmap client:only="react" />
+```mermaid
+mindmap
+  root)Problem classification(
+    Arrays and strings
+      Subarrays and windows
+      Frequency and uniqueness
+      In-place and sorted
+      Monotonic sequences
+    Trees
+      Traversal and validation
+      Level-based operations
+      Binary search trees
+    Linked lists
+      Two-pointer techniques
+      Structural manipulation
+    Search and divide-conquer
+      Search in sorted data
+      Greedy algorithms
+    Backtracking
+      Combinatorics
+      Subsets and power set
+    Dynamic programming
+      Sequence and path
+      Decision and counting
+      Interval DP
+    Graphs
+      Traversal and connectivity
+      Shortest path
+      Dependencies and ordering
+    Heaps
+      K-th element
+      Median and streams
+    Intervals
+      Scheduling and overlap
+    Strings and bitwise
+      Prefix lookups
+      Pattern matching
+      Binary arithmetic
+    Math concepts
+      Randomization
+      Math and geometry
+```
+
+### The full technique list
+
+**Arrays and strings**
+
+- *Subarrays, substrings and windows* — contiguous segments: max/min length, sum, product. Sliding window · two pointers, same direction · prefix sums and difference arrays.
+- *Frequency and uniqueness* — counting, finding duplicates, mapping relationships. Hash map/set · bucket sort and counting sort.
+- *In-place and sorted array manipulation* — two pointers, opposite direction · cyclic sort, for bounded-range anomalies.
+- *Monotonic sequences* — next greater, histogram areas. Monotonic stack · monotonic queue/deque for sliding window max.
+
+**Trees**
+
+- *Traversal and validation with DFS* — recursion · iterative stack-based traversal · lowest common ancestor.
+- *Level-based operations with BFS* — level-order traversal · minimum depth and height.
+- *Binary search trees* — BST properties and search · in-order traversal.
+
+**Linked lists**
+
+- *Two-pointer techniques* — fast and slow pointers, Floyd's cycle detection.
+- *Structural manipulation* — in-place reversal · dummy head node.
+
+**Search algorithms and divide-and-conquer**
+
+- *Efficient search in sorted data* — classic binary search · modified binary search on the answer.
+- *Greedy algorithms* — greedy choice property · proof of optimality.
+
+**Backtracking and recursion**
+
+- *Combinatorics and state-space search* — backtracking as DFS with pruning · state management and helper functions.
+- *Subsets and power set* — recursion/cascading · bit manipulation.
+
+**Dynamic programming**
+
+- *Sequence and path optimization* — 1D DP such as house robber and LIS · 2D DP such as unique paths and edit distance.
+- *Decision making and counting* — memoization, top-down · tabulation, bottom-up.
+- *Interval DP and matrix chain* — interval DP · space optimization with a rolling array.
+
+**Graphs**
+
+- *Traversal and connectivity* — BFS · DFS · union-find.
+- *Shortest path and weighted graphs* — Dijkstra · Bellman-Ford and Floyd-Warshall.
+- *Dependencies and ordering in DAGs* — topological sort, Kahn's or DFS.
+
+**Heaps and specialized queues**
+
+- *K-th element and priority management* — min-heap/max-heap · heap-based top-K.
+- *Median and stream data* — two-heaps pattern.
+
+**Intervals and sweep line**
+
+- *Scheduling and overlap management* — merge intervals · sweep line and difference arrays.
+
+**Advanced strings and bitwise**
+
+- *Prefix and dictionary lookups* — trie.
+- *Pattern matching and automata* — KMP · rolling hash, Rabin-Karp.
+- *Binary arithmetic and properties* — bitwise operations · XOR tricks for finding uniques.
+
+**System design and math concepts**
+
+- *Randomization and sampling* — reservoir sampling · Fisher-Yates shuffle.
+- *Math and geometry* — prime sieve and GCD · modular arithmetic.
 
 Happy interviewing—and remember: **Analyze, Design, Implement, Validate.**
 

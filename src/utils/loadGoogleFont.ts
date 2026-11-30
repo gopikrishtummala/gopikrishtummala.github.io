@@ -1,62 +1,50 @@
-async function loadGoogleFont(
-  font: string,
-  text: string,
-  weight: number
-): Promise<ArrayBuffer> {
-  const API = `https://fonts.googleapis.com/css2?family=${font}:wght@${weight}&text=${encodeURIComponent(text)}`;
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-  const css = await (
-    await fetch(API, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1",
-      },
-    })
-  ).text();
+/**
+ * Fonts for OG image generation (satori).
+ *
+ * These are read from disk, not fetched from Google at build time: a network
+ * blip or a change to Google's stylesheet format used to fail the whole build.
+ * Run `node scripts/vendor-fonts.mjs` to refresh the vendored files.
+ */
+const FONTS = [
+  { name: "IBM Plex Mono", file: "ibm-plex-mono-400.ttf", weight: 400, style: "normal" },
+  { name: "IBM Plex Mono", file: "ibm-plex-mono-700.ttf", weight: 700, style: "bold" },
+] as const;
 
-  const resource = css.match(
-    /src: url\((.+?)\) format\('(opentype|truetype)'\)/
-  );
+type LoadedFont = {
+  name: string;
+  data: ArrayBuffer;
+  weight: number;
+  style: string;
+};
 
-  if (!resource) throw new Error("Failed to download dynamic font");
+let cache: LoadedFont[] | null = null;
 
-  const res = await fetch(resource[1]);
+/**
+ * The `text` parameter is kept for call-site compatibility. Google's API
+ * subsets by text; local files are already small enough that subsetting
+ * per-image would cost more than it saves.
+ */
+async function loadFonts(_text?: string): Promise<LoadedFont[]> {
+  if (cache) return cache;
 
-  if (!res.ok) {
-    throw new Error("Failed to download dynamic font. Status: " + res.status);
-  }
-
-  return res.arrayBuffer();
-}
-
-async function loadGoogleFonts(
-  text: string
-): Promise<
-  Array<{ name: string; data: ArrayBuffer; weight: number; style: string }>
-> {
-  const fontsConfig = [
-    {
-      name: "IBM Plex Mono",
-      font: "IBM+Plex+Mono",
-      weight: 400,
-      style: "normal",
-    },
-    {
-      name: "IBM Plex Mono",
-      font: "IBM+Plex+Mono",
-      weight: 700,
-      style: "bold",
-    },
-  ];
-
-  const fonts = await Promise.all(
-    fontsConfig.map(async ({ name, font, weight, style }) => {
-      const data = await loadGoogleFont(font, text, weight);
+  cache = await Promise.all(
+    FONTS.map(async ({ name, file, weight, style }) => {
+      // Resolved from the project root, not import.meta.url: this module is
+      // bundled into dist/chunks at build time, so a module-relative path
+      // would point at a directory that does not exist.
+      const buffer = await readFile(join(process.cwd(), "src/assets/fonts", file));
+      const data = buffer.buffer.slice(
+        buffer.byteOffset,
+        buffer.byteOffset + buffer.byteLength
+      ) as ArrayBuffer;
       return { name, data, weight, style };
     })
   );
 
-  return fonts;
+  return cache;
 }
 
-export default loadGoogleFonts;
+export default loadFonts;

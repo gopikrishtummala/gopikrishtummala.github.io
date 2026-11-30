@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import agenticAiCover from "@/assets/images/agentic-ai-cover.png";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -128,11 +130,12 @@ const info = trackInfo[track];
 
       {track === "Agentic AI" && (
         <div class="mb-8 overflow-hidden rounded-3xl border border-white/30 bg-white/70 shadow-lg dark:border-slate-700/40 dark:bg-slate-900/70">
-          <img
-            src="/assets/agentic-ai-cover.png"
-            alt="Agentic AI Course Cover"
-            class="w-full h-auto object-cover"
-            loading="eager"
+          <Image
+            src={agenticAiCover}
+            alt="Agentic AI course cover"
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 1024px) 60rem, 100vw"
+            class="h-auto w-full object-cover"
           />
         </div>
       )}
@@ -145,7 +148,7 @@ const info = trackInfo[track];
               <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white shadow-sm">
                 {i + 1}
               </span>
-              <span set:html={item} class="leading-relaxed" />
+              <span set:html={item} class="leading-relaxed"></span>
             </li>
           ))}
         </ol>
