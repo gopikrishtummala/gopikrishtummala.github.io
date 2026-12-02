@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-15T00:00:00Z
 modDatetime: 2025-01-15T00:00:00Z
 title: The Transformer — How Machines Pay Attention
-slug: transformers-attention-mechanism
 featured: true
 draft: false
 tags:

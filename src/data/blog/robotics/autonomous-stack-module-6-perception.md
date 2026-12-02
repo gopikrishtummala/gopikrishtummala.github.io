@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-11-11T00:00:00Z
 title: "Module 6: Perception, Turning Sensor Data Into a Picture of the World"
-slug: autonomous-stack-module-6-perception
 featured: true
 draft: false
 tags:

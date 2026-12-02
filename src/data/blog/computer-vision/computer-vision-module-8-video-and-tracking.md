@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-19T00:00:00Z
 modDatetime: 2026-11-19T00:00:00Z
 title: "Computer Vision, Module 8: Video and Tracking"
-slug: computer-vision-module-8-video-and-tracking
 featured: true
 draft: false
 tags:

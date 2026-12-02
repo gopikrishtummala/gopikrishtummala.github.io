@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-23T00:00:00Z
 modDatetime: 2026-11-23T00:00:00Z
 title: "LLM Evaluation: How Do You Know Your Model Is Actually Better?"
-slug: llm-evaluation-is-it-actually-better
 featured: true
 draft: false
 tags:

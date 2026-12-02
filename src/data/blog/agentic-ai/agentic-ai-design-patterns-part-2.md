@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-15T00:00:00Z
 modDatetime: 2026-11-15T00:00:00Z
 title: "Agentic AI, Part 2: Memory, Tools and Orchestration"
-slug: agentic-ai-design-patterns-part-2
 featured: true
 draft: false
 tags:

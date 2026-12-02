@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2017-11-01T00:00:00Z
 modDatetime: 2024-01-01T00:00:00Z
 title: AutoCalib – Automatic Traffic Camera Calibration at Scale
-slug: autocalib-automatic-camera-calibration
 featured: true
 draft: false
 tags:

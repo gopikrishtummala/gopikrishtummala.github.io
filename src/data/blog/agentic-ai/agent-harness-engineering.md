@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-15T00:00:00Z
 modDatetime: 2026-11-15T00:00:00Z
 title: "Agent Harnesses: Why the Code Around the Model Matters as Much as the Model"
-slug: agent-harness-engineering
 featured: true
 draft: false
 tags:

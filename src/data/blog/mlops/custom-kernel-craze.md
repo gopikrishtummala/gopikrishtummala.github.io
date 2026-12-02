@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-11-11T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Custom GPU Kernels: Why Moving Data Costs More Than Math"
-slug: custom-kernel-craze
 featured: true
 draft: false
 tags:

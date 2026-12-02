@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-15T00:00:00Z
 modDatetime: 2026-11-15T00:00:00Z
 title: "Discovery Harnesses: How Google's Co-Scientist and AlphaEvolve Generate and Test Ideas"
-slug: co-scientist-alphaevolve-discovery-harnesses
 featured: true
 draft: false
 tags:

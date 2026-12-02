@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-02-01T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Training Frameworks: How Big Models Get Split Across GPUs"
-slug: hidden-engine-of-ai
 featured: true
 draft: false
 tags:

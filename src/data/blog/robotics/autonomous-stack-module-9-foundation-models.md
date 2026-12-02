@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-02-21T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Module 9: Foundation Models in Autonomous Driving"
-slug: autonomous-stack-module-9-foundation-models
 featured: true
 draft: false
 tags:

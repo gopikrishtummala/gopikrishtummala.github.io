@@ -1,4 +1,4 @@
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, svgoOptimizer } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
@@ -55,10 +55,6 @@ export default defineConfig({
     },
   },
   vite: {
-    // eslint-disable-next-line
-    // @ts-ignore
-    // This will be fixed in Astro 6 with Vite 7 support
-    // See: https://github.com/withastro/astro/issues/14030
     plugins: [tailwindcss()],
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
@@ -78,7 +74,7 @@ export default defineConfig({
     },
   },
   experimental: {
-    preserveScriptOrder: true,
-    svgo: true, // Automatically optimize SVG files during build
+    // Optimize imported SVG icons at build time
+    svgOptimizer: svgoOptimizer(),
   },
 });

@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2025-01-25T00:00:00Z
 title: XGBoost — The Art of Boosting Trees with Second-Order Gradients
-slug: xgboost-second-order-gradient-boosting
 featured: true
 draft: false
 tags:

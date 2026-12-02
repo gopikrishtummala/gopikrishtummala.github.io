@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-02-21T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Backpropagation: How a Network Knows Which Weight to Blame"
-slug: backpropagation-mlp-math-derivation
 featured: true
 draft: false
 tags:

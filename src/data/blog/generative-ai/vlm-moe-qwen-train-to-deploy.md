@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-05T00:00:00Z
 modDatetime: 2026-11-05T00:00:00Z
 title: "Qwen3-VL and Mixture of Experts: How a Big Model Runs Like a Small One"
-slug: vlm-moe-qwen-train-to-deploy
 featured: true
 draft: false
 tags:

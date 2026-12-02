@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-01-20T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Python Interview Patterns: The Tools and Traps Worth Knowing Cold"
-slug: python-interview-hacks-2026
 featured: true
 draft: false
 tags:

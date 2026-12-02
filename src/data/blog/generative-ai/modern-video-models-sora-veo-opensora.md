@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-11-08T00:00:00Z
 title: "Modern Video Models: What Sora, Veo, Movie Gen and the Open Models Show"
-slug: modern-video-models-sora-veo-opensora
 featured: true
 draft: false
 tags:

@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-06T00:00:00Z
 modDatetime: 2026-11-06T00:00:00Z
 title: "Vision-Language-Action Models: Data, Architecture and the Hard Part, Evaluation"
-slug: vla-models-data-architecture-evaluation
 featured: true
 draft: false
 tags:

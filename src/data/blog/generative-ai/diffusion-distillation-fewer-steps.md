@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-07T00:00:00Z
 modDatetime: 2026-11-07T00:00:00Z
 title: "Diffusion Distillation: Teaching a Fast Student to Paint Like a Slow Teacher"
-slug: diffusion-distillation-fewer-steps
 featured: true
 draft: false
 tags:

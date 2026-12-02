@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-11-09T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "When AI Sees and Speaks: How Vision-Language Models Came Together"
-slug: vision-language-models-explained
 featured: true
 draft: false
 tags:

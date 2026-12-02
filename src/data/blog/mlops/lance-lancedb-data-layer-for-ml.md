@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-09-20T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Beyond Parquet: Lance and the Data Layer for Machine Learning"
-slug: lance-lancedb-data-layer-for-ml
 featured: false
 draft: false
 tags:

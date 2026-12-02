@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-21T00:00:00Z
 modDatetime: 2025-01-21T00:00:00Z
 title: 'Book Recommendations: Personal Development, Philosophy, and Life Lessons'
-slug: book-recommendations
 featured: false
 draft: false
 tags:

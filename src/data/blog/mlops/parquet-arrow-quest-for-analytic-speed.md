@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-12-03T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Data DNA: Parquet, Arrow and Why Layout Decides Speed"
-slug: parquet-arrow-quest-for-analytic-speed
 featured: true
 draft: false
 tags:

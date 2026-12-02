@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2019-01-01T00:00:00Z
 modDatetime: 2024-01-01T00:00:00Z
 title: From Bits to Sight - A Journey from Wireless to Autonomous Vision
-slug: phd-research-publications
 featured: true
 draft: false
 tags:

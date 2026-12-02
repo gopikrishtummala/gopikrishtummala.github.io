@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-12-18T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Agentic MLOps: Running Models That Use Tools"
-slug: beyond-inference-agentic-mlops-mcp
 featured: true
 draft: false
 tags:

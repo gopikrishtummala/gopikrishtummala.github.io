@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-11-11T00:00:00Z
 title: "Module 3: Calibration and Time, the Part Nobody Notices Until It Breaks"
-slug: autonomous-stack-module-3-calibration
 featured: true
 draft: false
 tags:

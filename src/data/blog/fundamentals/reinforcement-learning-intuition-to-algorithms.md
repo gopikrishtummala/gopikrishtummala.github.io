@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-11-12T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Reinforcement Learning: From Intuition to Q-Learning"
-slug: reinforcement-learning-intuition-to-algorithms
 featured: true
 draft: false
 tags:

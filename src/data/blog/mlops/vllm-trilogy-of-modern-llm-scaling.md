@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-11-10T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "LLM Serving With vLLM: Why Memory Decides How Many Users Fit"
-slug: vllm-trilogy-of-modern-llm-scaling
 featured: true
 draft: false
 tags:

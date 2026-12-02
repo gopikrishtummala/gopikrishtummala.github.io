@@ -212,7 +212,10 @@
     const divs: HTMLElement[] = [];
     blocks.forEach(block => {
       if (block.closest(".mermaid")) return;
-      const source = (block.textContent ?? "").trim();
+      // Read only the <code> text: the <pre> may also hold UI such as the
+      // copy button, whose label would otherwise end up in the diagram source.
+      const code = block.matches("code") ? block : block.querySelector("code");
+      const source = ((code ?? block).textContent ?? "").trim();
       if (!source) return;
 
       const div = document.createElement("div");

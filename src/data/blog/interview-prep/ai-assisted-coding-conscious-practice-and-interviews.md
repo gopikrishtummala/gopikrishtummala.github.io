@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-10-21T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Coding With AI Without Losing Your Edge"
-slug: ai-assisted-coding-conscious-practice-and-interviews
 featured: true
 draft: false
 tags:

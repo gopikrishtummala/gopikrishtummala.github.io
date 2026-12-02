@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-10-21T00:00:00Z
 title: "Datasets & Dataloaders: The Art of Never Starving Your GPU"
-slug: datasets-and-dataloaders
 featured: true
 draft: false
 tags:

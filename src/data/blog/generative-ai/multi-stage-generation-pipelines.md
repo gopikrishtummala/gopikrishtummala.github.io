@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-07T00:00:00Z
 modDatetime: 2026-11-07T00:00:00Z
 title: "Behind the Generate Button: The Pipeline Around Image and Video Models"
-slug: multi-stage-generation-pipelines
 featured: true
 draft: false
 tags:

@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-15T00:00:00Z
 modDatetime: 2026-11-15T00:00:00Z
 title: "Craft Anything: Agents That Study Software and Rebuild It"
-slug: craft-anything-rebuilding-software
 featured: true
 draft: false
 tags:

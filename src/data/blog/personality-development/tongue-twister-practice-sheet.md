@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-11-11T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Tongue Twister Practice Sheet for Clearer Tech Talks"
-slug: tongue-twister-practice-sheet
 featured: false
 draft: false
 tags:

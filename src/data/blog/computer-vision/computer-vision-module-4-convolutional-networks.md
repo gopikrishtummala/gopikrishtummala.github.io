@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-19T00:00:00Z
 modDatetime: 2026-11-19T00:00:00Z
 title: "Computer Vision, Module 4: Convolutional Networks"
-slug: computer-vision-module-4-convolutional-networks
 featured: true
 draft: false
 tags:

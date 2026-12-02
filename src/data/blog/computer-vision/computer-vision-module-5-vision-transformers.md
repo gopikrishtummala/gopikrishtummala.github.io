@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-19T00:00:00Z
 modDatetime: 2026-11-19T00:00:00Z
 title: "Computer Vision, Module 5: Vision Transformers and Self-Supervised Learning"
-slug: computer-vision-module-5-vision-transformers
 featured: true
 draft: false
 tags:

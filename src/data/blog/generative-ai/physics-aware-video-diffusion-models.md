@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-20T00:00:00Z
 modDatetime: 2026-11-08T00:00:00Z
 title: "Physics-Aware Video Diffusion: Looking Right Versus Being Right"
-slug: physics-aware-video-diffusion-models
 featured: true
 draft: false
 tags:

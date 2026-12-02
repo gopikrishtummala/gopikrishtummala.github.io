@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-12-18T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Retrieval-Augmented Generation in Production"
-slug: building-production-rag-opensearch
 featured: true
 draft: false
 tags:

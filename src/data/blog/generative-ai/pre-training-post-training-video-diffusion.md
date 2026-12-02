@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-11-08T00:00:00Z
 title: "The Training Lifecycle: Data, Pre-Training and Post-Training for Diffusion Models"
-slug: pre-training-post-training-video-diffusion
 featured: true
 draft: false
 tags:

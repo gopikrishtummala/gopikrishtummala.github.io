@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-06T00:00:00Z
 modDatetime: 2026-11-06T00:00:00Z
 title: "Speculative Decoding: Guess Cheaply, Check in One Pass"
-slug: speculative-decoding-guess-and-verify
 featured: true
 draft: false
 tags:

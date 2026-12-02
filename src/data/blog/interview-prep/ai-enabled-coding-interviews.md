@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-10-25T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Preparing for AI-Enabled Coding Interviews"
-slug: ai-enabled-coding-interviews
 featured: false
 draft: false
 tags:

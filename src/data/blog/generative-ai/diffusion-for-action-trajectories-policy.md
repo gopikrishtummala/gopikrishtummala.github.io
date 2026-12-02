@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
 modDatetime: 2026-11-08T00:00:00Z
 title: "Diffusion for Action: Generating Robot and Vehicle Trajectories"
-slug: diffusion-for-action-trajectories-policy
 featured: true
 draft: false
 tags:

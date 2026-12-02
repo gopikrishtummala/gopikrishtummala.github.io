@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-10-20T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "The Multimodal Atlas: How Models That See, Paint and Film Are Built"
-slug: multimodal-foundation-models-end-to-end
 featured: true
 draft: false
 tags:

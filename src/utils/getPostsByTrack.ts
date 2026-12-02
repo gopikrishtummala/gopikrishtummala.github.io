@@ -36,12 +36,9 @@ function getSeriesBase(slug: string): string {
 }
 
 /**
- * Get identifier from post (slug or filename from id)
+ * Get identifier from post (the filename, from id)
  */
 function getPostIdentifier(post: CollectionEntry<"blog">): string {
-  if (post.data.slug) {
-    return post.data.slug;
-  }
   // Extract filename from post.id (handle paths like "subdir/file" or just "file")
   const idParts = post.id.split('/');
   const filename = idParts[idParts.length - 1];

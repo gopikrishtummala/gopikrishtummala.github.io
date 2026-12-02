@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-21T00:00:00Z
 modDatetime: 2026-11-21T00:00:00Z
 title: "Computer Vision, Module 3: Feature Detection and Matching"
-slug: computer-vision-module-3-features-and-matching
 featured: true
 draft: false
 tags:

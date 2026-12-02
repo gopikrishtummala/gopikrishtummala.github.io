@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-12-18T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "The MLOps Map: Infrastructure From Data to Agents"
-slug: infrastructure-first-mlops-roadmap
 featured: true
 draft: false
 tags:

@@ -16,7 +16,7 @@ if (post && !post.data && data) {
   (post as any).data = data;
 }
 
-const { title, description, pubDatetime, modDatetime, timezone, difficulty, track, estimated_read_time, slug } = data;
+const { title, description, pubDatetime, modDatetime, timezone, difficulty, track, estimated_read_time } = data;
 
 /**
  * Extract part/module number and format title with unified numbering
@@ -45,7 +45,7 @@ function formatTitleWithNumber(title: string, identifier: string): string {
   return title;
 }
 
-const identifier = slug || id.split('/').pop()?.replace(/\.(md|mdx)$/, '') || id;
+const identifier = id.split('/').pop()?.replace(/\.(md|mdx)$/, '') || id;
 const displayTitle = formatTitleWithNumber(title, identifier);
 
 const difficultyColors = {

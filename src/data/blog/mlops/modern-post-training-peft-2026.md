@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-01-15T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Post-Training: SFT, LoRA, DPO and GRPO in Plain Terms"
-slug: modern-post-training-peft-2026
 featured: true
 draft: false
 tags:

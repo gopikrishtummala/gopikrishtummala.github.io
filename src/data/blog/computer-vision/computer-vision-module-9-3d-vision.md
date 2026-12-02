@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-11-19T00:00:00Z
 modDatetime: 2026-11-19T00:00:00Z
 title: "Computer Vision, Module 9: 3D Vision"
-slug: computer-vision-module-9-3d-vision
 featured: true
 draft: false
 tags:

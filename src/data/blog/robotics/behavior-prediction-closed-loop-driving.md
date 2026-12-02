@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2024-12-01T00:00:00Z
 modDatetime: 2026-11-11T00:00:00Z
 title: The Role of Predictions in Closed-Loop Autonomous Driving
-slug: behavior-prediction-closed-loop-driving
 featured: true
 draft: false
 tags:

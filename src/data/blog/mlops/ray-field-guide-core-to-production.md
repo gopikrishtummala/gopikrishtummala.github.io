@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2026-10-18T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "The Ray Field Guide: When You Need It and How It Works"
-slug: ray-field-guide-core-to-production
 featured: false
 draft: false
 tags:

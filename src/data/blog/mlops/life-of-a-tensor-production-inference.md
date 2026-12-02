@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-28T00:00:00Z
 modDatetime: 2026-10-25T00:00:00Z
 title: "Life of a Request: Following One Prompt Through an Inference Server"
-slug: life-of-a-tensor-production-inference
 featured: true
 draft: false
 tags:

@@ -37,7 +37,8 @@ export function getPath(
 }
 
 /**
- * Get the URL path for a blog post, using frontmatter slug if available
+ * Get the URL path for a blog post. The URL is derived from the file location:
+ * src/data/blog/<folder>/<file>.md -> /posts/<folder>/<file>
  * @param post - the blog post entry
  * @param includeBase - whether to include `/posts` in return value
  * @returns blog post URL path
@@ -46,37 +47,8 @@ export function getPostPath(
   post: CollectionEntry<"blog"> | null | undefined,
   includeBase = true
 ) {
-  // Safety check for post
   if (!post) {
     throw new Error("Invalid post entry: post is null or undefined");
-  }
-  
-  // Check if post.data exists, if not try to use id and filePath
-  if (!post.data) {
-    if (post.id && post.filePath) {
-      return getPath(post.id, post.filePath, includeBase);
-    }
-    throw new Error("Invalid post entry: post.data is undefined and cannot generate path");
-  }
-  
-  // Use frontmatter slug if available, otherwise use path-based slug
-  // Use optional chaining for extra safety
-  const slug = post.data?.slug;
-  if (slug) {
-    const basePath = includeBase ? "/posts" : "";
-    // Include subdirectory path if file is in a subdirectory
-    const pathSegments = post.filePath
-      ?.replace(BLOG_PATH, "")
-      .split("/")
-      .filter(path => path !== "")
-      .filter(path => !path.startsWith("_"))
-      .slice(0, -1) // remove filename
-      .map(segment => slugifyStr(segment));
-    
-    if (pathSegments && pathSegments.length > 0) {
-      return [basePath, ...pathSegments, slug].filter(Boolean).join("/");
-    }
-    return [basePath, slug].filter(Boolean).join("/");
   }
   return getPath(post.id, post.filePath, includeBase);
 }

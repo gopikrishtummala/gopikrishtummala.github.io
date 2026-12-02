@@ -98,7 +98,7 @@ Three audiences, served without confusing them:
   - Self-closing non-void tags fixed for the v7 compiler (P2)
   - Inline series banner in datasets-and-dataloaders removed (P6)
   - `scripts/snapshot.mjs` records per-route invariants for proving the upgrade is non-visual
-- [ ] P1 Astro 6
+- [x] P1 Astro 6 (6.4.8). Routes identical (276); KaTeX, Mermaid, Shiki and heading-id counts unchanged; all 161 diagrams on 64 pages render. Explained diffs: Prev/Next order among same-date posts (post.id now includes the folder; P3 replaces date order with series order), and Mermaid source now read from `<code>` only (the copy button label was leaking into diagram source under Astro 6 script ordering). Local `node_modules` needed a clean reinstall: stale npm-era directories shadowed Astro's zod 4.
 - [ ] P2 Astro 7
 - [ ] P3 Content metadata
 - [ ] P4 Design system

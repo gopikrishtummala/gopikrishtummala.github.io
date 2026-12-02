@@ -3,7 +3,6 @@ author: Gopi Krishna Tummala
 pubDatetime: 2025-01-15T00:00:00Z
 modDatetime: 2026-11-15T00:00:00Z
 title: "Agentic AI, Part 5: Putting an Agent Into Production"
-slug: agentic-ai-design-patterns-part-5
 featured: true
 draft: false
 tags:
