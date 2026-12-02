@@ -13,15 +13,15 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@astrojs/mdx": "6.0.3",
-    "@astrojs/react": "5.0.7",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.1.11",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
-    "astro": "6.4.8",
+    "astro": "7.4.14",
     "dayjs": "^1.11.13",
     "lodash.kebabcase": "^4.1.1",
     "mermaid": "^10.9.5",
@@ -31,7 +31,8 @@
     "remark-math": "^6.0.0",
     "satori": "^0.15.2",
     "sharp": "^0.34.2",
-    "tailwindcss": "^4.1.11"
+    "tailwindcss": "^4.1.11",
+    "@astrojs/markdown-remark": "7.3.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -51,6 +52,6 @@
     "typescript-eslint": "^8.36.0"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   }
 }

@@ -99,7 +99,7 @@ Three audiences, served without confusing them:
   - Inline series banner in datasets-and-dataloaders removed (P6)
   - `scripts/snapshot.mjs` records per-route invariants for proving the upgrade is non-visual
 - [x] P1 Astro 6 (6.4.8). Routes identical (276); KaTeX, Mermaid, Shiki and heading-id counts unchanged; all 161 diagrams on 64 pages render. Explained diffs: Prev/Next order among same-date posts (post.id now includes the folder; P3 replaces date order with series order), and Mermaid source now read from `<code>` only (the copy button label was leaking into diagram source under Astro 6 script ordering). Local `node_modules` needed a clean reinstall: stale npm-era directories shadowed Astro's zod 4.
-- [ ] P2 Astro 7
+- [x] P2 Astro 7 (7.4.14) with `processor: unified()` from `@astrojs/markdown-remark` and `compressHTML: true`. Built with no markup errors (P0 fixed them). Routes identical; KaTeX, Mermaid, Shiki and heading-id counts unchanged; 161 of 161 diagrams render. Word-count diffs are explained: Shiki 4 tokenizes Mermaid source more finely (replaced client-side anyway), and a breadcrumb class string containing `>` no longer leaks into the page as text.
 - [ ] P3 Content metadata
 - [ ] P4 Design system
 - [ ] P5 Navigation and homepage

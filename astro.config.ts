@@ -12,10 +12,14 @@ import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
+import { unified } from "@astrojs/markdown-remark";
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
+  // Astro 7 changed the default to "jsx", which drops whitespace between
+  // adjacent inline elements. Keep the Astro 5/6 behavior.
+  compressHTML: true,
   redirects: {
     "/posts/computer-vision/computer-vision-module-2-convolutional-networks": "/posts/computer-vision/computer-vision-module-4-convolutional-networks",
     "/posts/computer-vision/computer-vision-module-3-vision-transformers": "/posts/computer-vision/computer-vision-module-5-vision-transformers",
@@ -35,8 +39,12 @@ export default defineConfig({
   markdown: {
     // The table of contents is generated at build time from render().headings
     // (see src/components/ArticleToc.astro), so no remark TOC plugin is needed.
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    // Astro 7 defaults to the Satteri processor, which does not run remark or
+    // rehype plugins. Keep the unified pipeline so KaTeX math keeps working.
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex],
+    }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes
       // Modern themes that look great with Fira Code:
