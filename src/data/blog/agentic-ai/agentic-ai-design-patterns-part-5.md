@@ -12,6 +12,8 @@ tags:
   - observability
 description: "How the patterns from this series fit together in a real agent, followed through one task from request to verified result, and what production adds: budgets, tracing every step, evaluating whole trajectories, controlling cost with smaller models, and a short list of what to ship and what to skip."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 5
 difficulty: Intermediate
 interview_relevance:
   - System Design

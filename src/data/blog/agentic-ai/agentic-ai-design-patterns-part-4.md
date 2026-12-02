@@ -12,6 +12,8 @@ tags:
   - prompt-injection
 description: "Agents fail in a small number of recognizable ways: overusing tools, forgetting what they did, drifting from the goal, inventing actions, looping, stopping too early, and being manipulated by what they read. What each failure looks like, why it happens, and the defenses that catch it, from budgets and verification to recovery reflexes and people in the loop."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - System Design

@@ -8,10 +8,11 @@ draft: false
 tags:
   - autonomous-vehicles
   - robotics
-  - motion-forecasting
   - behavior-prediction
 description: "A self-driving car has to guess what every car, cyclist and pedestrian nearby will do in the next several seconds, knowing there's usually more than one plausible answer. How prediction grew from physics to learned models that read the map, why it outputs several futures with probabilities, why predicting agents one at a time breaks down, and how the field measures success."
 track: Robotics
+series_id: autonomous-stack
+series_order: 7
 difficulty: Intermediate
 interview_relevance:
   - System Design

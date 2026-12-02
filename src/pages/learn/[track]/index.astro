@@ -8,115 +8,33 @@ import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import getPostsByTrack, { type Track } from "@/utils/getPostsByTrack";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getSeriesGroups } from "@/utils/getPostsByTrack";
+import { getPostPath } from "@/utils/getPath";
+import { TRACKS, renderPathStep, type TrackDef } from "@/data/tracks";
+import { SITE } from "@/config";
 
-export async function getStaticPaths() {
-  return [
-    { params: { track: "fundamentals" }, props: { track: "Fundamentals" as Track } },
-    { params: { track: "gen-ai" }, props: { track: "GenAI Systems" as Track } },
-    { params: { track: "mlops" }, props: { track: "MLOps & Production" as Track } },
-    { params: { track: "robotics" }, props: { track: "Robotics" as Track } },
-    { params: { track: "agentic-ai" }, props: { track: "Agentic AI" as Track } },
-    { params: { track: "computer-vision" }, props: { track: "Computer Vision" as Track } },
-  ];
+export function getStaticPaths() {
+  return TRACKS.map(track => ({ params: { track: track.id }, props: { info: track } }));
 }
 
-const { track } = Astro.props;
+const { info } = Astro.props as { info: TrackDef };
+const track = info.name;
 const posts = await getCollection("blog");
-const trackPosts = getPostsByTrack(posts, track);
-
-const trackInfo: Record<Track, { title: string; subtitle: string; description: string; syllabus: string[]; color: string }> = {
-  Fundamentals: {
-    title: "ML Fundamentals",
-    subtitle: "The Theory Round",
-    description: "Deep dives into core machine learning concepts—the mathematical foundations you need for theory interviews and research.",
-    syllabus: [
-      "Start with **XGBoost** to understand gradient boosting and optimization",
-      "Move to **Transformers** for attention mechanisms and modern architectures",
-      "Explore **VAEs** for probabilistic foundations and generative models",
-      "Finish with **Reinforcement Learning** for sequential decision-making"
-    ],
-    color: "from-green-500 to-emerald-600"
-  },
-  "GenAI Systems": {
-    title: "GenAI & LLM Systems",
-    subtitle: "The System Design Round",
-    description: "Production systems for generative AI—scaling, optimization, and serving large language models at scale.",
-    syllabus: [
-      "Start with **Transformers** to understand the architecture",
-      "Move to **Diffusion Models** for image and video generation",
-      "Explore **Vision-Language Models** for multimodal systems",
-      "Finish with **Video Diffusion** for temporal generation"
-    ],
-    color: "from-emerald-500 to-teal-600"
-  },
-  "MLOps & Production": {
-    title: "MLOps & Production",
-    subtitle: "The Infrastructure Round",
-    description: "Scaling, serving, and optimizing AI systems. Custom kernels, inference engines, and production infrastructure.",
-    syllabus: [
-      "Start with **Datasets and Dataloaders** for efficient data pipelines",
-      "Move to **Training Frameworks** for distributed training and resilience",
-      "Explore **vLLM** for serving infrastructure (PagedAttention, Continuous Batching)",
-      "Finish with **Custom Kernels** for GPU optimization (FlashAttention)"
-    ],
-    color: "from-sky-500 to-blue-600"
-  },
-  Robotics: {
-    title: "Autonomous & Real-World AI",
-    subtitle: "Your Unique Edge",
-    description: "How self-driving cars actually work—prediction, calibration, sensing, and closed-loop reasoning.",
-    syllabus: [
-      "Start with **Behavior Prediction** for closed-loop autonomous driving",
-      "Explore **Camera Calibration** (AutoCalib) for perception systems",
-      "Learn about **Physics-Aware Models** for simulation and robotics"
-    ],
-    color: "from-orange-500 to-red-600"
-  },
-  "Agentic AI": {
-    title: "Agentic AI",
-    subtitle: "The Cutting Edge",
-    description: "From ReAct loops to multi-agent societies—building intelligent systems that reason, plan, and act autonomously.",
-    syllabus: [
-      "Start with **Part 1: Foundations** (ReAct, LATS, MCP, Reflexion)",
-      "Move to **Part 2: Production** (Memory, Supervisor, Parallel Tools)",
-      "Explore **Part 3: Specialized** (Environment Loop, Imagination, Multi-Agent)",
-      "Finish with **Parts 4-5** for failure modes and production guides"
-    ],
-    color: "from-amber-500 to-orange-600"
-  },
-  "Computer Vision": {
-    title: "Computer Vision",
-    subtitle: "How Machines See",
-    description: "From image formation and filters to vision foundation models: classification, detection, segmentation, video, 3D and open-vocabulary vision, explained through intuition.",
-    syllabus: [
-      "Start with **Module 1** for the map of vision tasks and how the field evolved",
-      "Build the foundations: **Image Formation and Filtering**, then **Feature Detection and Matching**",
-      "Move through **CNNs** and **Vision Transformers** for the backbones",
-      "Then **Detection**, **Segmentation**, **Video** and **3D** for the core tasks",
-      "Finish with **Vision Foundation Models** for open-vocabulary vision and VLMs"
-    ],
-    color: "from-teal-500 to-cyan-600"
-  },
-} satisfies Record<Track, { title: string; subtitle: string; description: string; syllabus: string[]; color: string }>;
-
-const info = trackInfo[track];
+const inTrack = posts.filter(p => p.data.track === track);
+const groups = getSeriesGroups(inTrack, track);
+const standalone = getSortedPosts(inTrack.filter(p => !p.data.series_id));
+const total = groups.reduce((n, g) => n + g.parts.length + (g.hub ? 1 : 0), 0) + standalone.length;
 ---
 
-<Layout>
+<Layout title={`${info.title} | ${SITE.title}`} description={info.description}>
   <Header />
-  <main
-    id="main-content"
-    class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8"
-  >
+  <main id="main-content" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
     <section class="pt-16">
       <div class="mb-8">
-        <LinkButton href="/" class="mb-6">
-          ← Back to Home
-        </LinkButton>
+        <LinkButton href="/" class="mb-6">← Back to Home</LinkButton>
         <h1 class="text-4xl font-semibold leading-tight sm:text-5xl">
-          <span class={`bg-gradient-to-r ${info.color} bg-clip-text text-transparent`}>
+          <span class={`bg-gradient-to-r ${info.accent} bg-clip-text text-transparent`}>
             {info.title}
           </span>
         </h1>
@@ -126,10 +44,13 @@ const info = trackInfo[track];
         <p class="mt-4 max-w-3xl text-base leading-relaxed text-secondary-foreground sm:text-lg">
           {info.description}
         </p>
+        <p class="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-secondary-foreground">
+          {total} posts · {groups.length} series
+        </p>
       </div>
 
-      {track === "Agentic AI" && (
-        <div class="mb-8 overflow-hidden rounded-3xl border border-white/30 bg-white/70 shadow-lg dark:border-slate-700/40 dark:bg-slate-900/70">
+      {info.id === "agentic-ai" && (
+        <div class="mb-8 overflow-hidden rounded-3xl border border-border bg-element/70 shadow-lg">
           <Image
             src={agenticAiCover}
             alt="Agentic AI course cover"
@@ -140,43 +61,77 @@ const info = trackInfo[track];
         </div>
       )}
 
-      <div class="rounded-3xl border border-accent/20 bg-accent/5 p-6 shadow-sm backdrop-blur-sm">
-        <h2 class="mb-5 text-sm font-bold uppercase tracking-widest text-accent">Suggested Learning Path</h2>
+      <div class="rounded-3xl border border-accent/20 bg-accent/5 p-6 shadow-sm">
+        <h2 class="mb-5 text-sm font-bold uppercase tracking-widest text-accent">Suggested learning path</h2>
         <ol class="space-y-3 text-sm text-secondary-foreground">
-          {info.syllabus.map((item: string, i: number) => (
+          {info.path.map((step, i) => (
             <li class="flex items-start gap-4">
               <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white shadow-sm">
                 {i + 1}
               </span>
-              <span set:html={item} class="leading-relaxed"></span>
+              <span set:html={renderPathStep(step)} class="leading-relaxed" />
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <Hr />
+    {groups.map(group => (
+      <>
+        <Hr />
+        <section class="pt-12" id={`series-${group.series.id}`}>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Series</p>
+          <h2 class="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">{group.series.title}</h2>
+          <p class="mt-2 max-w-3xl text-sm text-secondary-foreground sm:text-base">
+            {group.series.description}
+          </p>
+          {group.hub && (
+            <a
+              href={getPostPath(group.hub)}
+              class="mt-6 flex items-center gap-4 rounded-2xl border border-accent/40 bg-accent/5 p-4 transition hover:border-accent"
+            >
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Start here</span>
+              <span class="font-medium text-foreground">{group.hub.data.title}</span>
+            </a>
+          )}
+          <ol class="mt-6 space-y-2 border-l border-border pl-0">
+            {group.parts.map(post => (
+              <li class="relative">
+                <a
+                  href={getPostPath(post)}
+                  class="group -ml-px flex items-baseline gap-4 border-l-2 border-transparent py-2 pl-5 transition hover:border-accent"
+                >
+                  <span class="w-8 shrink-0 font-mono text-sm text-secondary-foreground group-hover:text-accent">
+                    {String(post.data.series_order).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <span class="block font-medium text-foreground group-hover:text-accent">{post.data.title}</span>
+                    <span class="mt-1 line-clamp-2 block text-sm text-secondary-foreground">{post.data.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </>
+    ))}
 
-    <section class="pt-16">
-      <h2 class="text-2xl font-semibold text-foreground sm:text-3xl">
-        All Posts in This Track
-      </h2>
-      <p class="mt-2 text-sm text-secondary-foreground sm:text-base">
-        {trackPosts.length} {trackPosts.length === 1 ? "article" : "articles"} covering {track.toLowerCase()}
-      </p>
-      {trackPosts.length > 0 ? (
-        <ul class="mt-8 grid gap-6 md:grid-cols-2">
-          {trackPosts.map((data) => (
-            <Card variant="h3" {...data} />
-          ))}
-        </ul>
-      ) : (
-        <p class="mt-8 text-sm text-secondary-foreground">
-          No posts found in this track yet.
-        </p>
-      )}
-    </section>
+    {standalone.length > 0 && (
+      <>
+        <Hr />
+        <section class="pt-12">
+          <h2 class="text-2xl font-semibold text-foreground sm:text-3xl">
+            {groups.length > 0 ? "More in this track" : "All posts in this track"}
+          </h2>
+          <p class="mt-2 text-sm text-secondary-foreground sm:text-base">
+            Standalone posts, newest first.
+          </p>
+          <ul class="mt-8 grid gap-6 md:grid-cols-2">
+            {standalone.map(data => <Card variant="h3" {...data} />)}
+          </ul>
+        </section>
+      </>
+    )}
   </main>
   <Footer />
 </Layout>
-

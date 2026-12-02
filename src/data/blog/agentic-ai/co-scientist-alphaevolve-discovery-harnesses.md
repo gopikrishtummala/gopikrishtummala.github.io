@@ -12,6 +12,8 @@ tags:
   - multi-agent
 description: "Two Google systems show what a harness can do when the goal is discovery rather than chat: Co-Scientist, a team of agents that generate, debate and rank scientific hypotheses in a tournament, and AlphaEvolve, which evolves code against automated evaluators. How each loop works, what they've found, and the shared idea underneath: generate many candidates, test them hard, keep the best."
 track: Agentic AI
+series_id: agent-harnesses
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - System Design

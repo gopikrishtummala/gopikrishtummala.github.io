@@ -1,4 +1,5 @@
 ---
+import { TRACKS } from "@/data/tracks";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -281,32 +282,14 @@ const getCategories = (slug: string) => postSlugs.get(slug) ?? [];
       <h2 class="mb-3 text-xl font-semibold text-foreground sm:text-2xl">
         Explore by Learning Track
       </h2>
-      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <LinkButton href="/learn/fundamentals" class="h-full justify-start p-6 text-left">
-          <div class="mb-2 text-2xl">📚</div>
-          <div class="font-semibold">Fundamentals</div>
-          <div class="mt-1 text-xs text-secondary-foreground">Theory & Math</div>
-        </LinkButton>
-        <LinkButton href="/learn/gen-ai" class="h-full justify-start p-6 text-left">
-          <div class="mb-2 text-2xl">🧠</div>
-          <div class="font-semibold">GenAI Systems</div>
-          <div class="mt-1 text-xs text-secondary-foreground">Production & Scaling</div>
-        </LinkButton>
-        <LinkButton href="/learn/robotics" class="h-full justify-start p-6 text-left">
-          <div class="mb-2 text-2xl">🏎️</div>
-          <div class="font-semibold">Robotics</div>
-          <div class="mt-1 text-xs text-secondary-foreground">Autonomous Systems</div>
-        </LinkButton>
-        <LinkButton href="/learn/agentic-ai" class="h-full justify-start p-6 text-left">
-          <div class="mb-2 text-2xl">🤖</div>
-          <div class="font-semibold">Agentic AI</div>
-          <div class="mt-1 text-xs text-secondary-foreground">Cutting Edge</div>
-        </LinkButton>
-        <LinkButton href="/learn/computer-vision" class="h-full justify-start p-6 text-left">
-          <div class="mb-2 text-2xl">👁️</div>
-          <div class="font-semibold">Computer Vision</div>
-          <div class="mt-1 text-xs text-secondary-foreground">How Machines See</div>
-        </LinkButton>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {TRACKS.map(t => (
+          <LinkButton href={`/learn/${t.id}`} class="h-full justify-start p-6 text-left">
+            <div aria-hidden="true" class="mb-2 text-2xl">{t.icon}</div>
+            <div class="font-semibold">{t.name}</div>
+            <div class="mt-1 text-xs text-secondary-foreground">{t.subtitle}</div>
+          </LinkButton>
+        ))}
       </div>
     </section>
   </main>

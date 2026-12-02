@@ -12,6 +12,8 @@ tags:
   - autonomous-vehicles
 description: "The same denoising recipe that paints images can generate robot motions and driving trajectories. Why that handles 'two good ways to do it' better than ordinary regression, how Diffusion Policy works (action chunks, receding horizon), how it runs fast enough for control, and where it leads: flow-matching action experts in VLA models and diffusion planners for driving."
 track: GenAI Systems
+series_id: diffusion
+series_order: 6
 difficulty: Intermediate
 interview_relevance:
   - Theory

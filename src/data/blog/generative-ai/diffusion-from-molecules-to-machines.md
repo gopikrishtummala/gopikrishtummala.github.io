@@ -11,6 +11,8 @@ tags:
   - computer-vision
 description: "The core idea behind Stable Diffusion, FLUX, Veo and robot policies: destroy data with noise in small steps, then train a network to undo one step at a time. The forward process, what the network actually predicts, sampling, noise schedules, latent diffusion and flow matching, explained through one image."
 track: GenAI Systems
+series_id: diffusion
+series_order: 1
 difficulty: Intermediate
 interview_relevance:
   - Theory

@@ -8,7 +8,7 @@ draft: false
 tags:
   - generative-ai
   - video-generation
-  - safety
+  - ai-safety
   - agentic-ai
   - ml-infrastructure
 description: "When you type a prompt into an image or video generator, the model is only one stage. A map of what surrounds it: input safety checks, prompt rewriting and expansion, generation, output safety checks and watermarking, and the newer agentic pipelines that plan shots and call several models. Built from Google's documentation and open-source releases from Google, Alibaba and Tencent."

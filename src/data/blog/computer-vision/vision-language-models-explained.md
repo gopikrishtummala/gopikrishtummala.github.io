@@ -9,7 +9,7 @@ tags:
   - computer-vision
   - multimodal
   - deep-learning
-  - large-language-models
+  - llm
 description: "How models learned to look at a picture and talk about it, told as a short sequence of ideas: CLIP's shared space, BLIP's captions, Flamingo's frozen language model, LLaVA's thin adapter, and natively multimodal models."
 track: GenAI Systems
 difficulty: Intermediate

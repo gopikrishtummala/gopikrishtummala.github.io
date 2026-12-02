@@ -11,6 +11,8 @@ tags:
   - cnn
 description: "How convolutional networks learn to see: why sliding the same small filter everywhere is the right bias for images, how layers build from edges to objects, and the line of architectures from AlexNet and ResNet to MobileNet, EfficientNet and ConvNeXt, plus transfer learning and augmentation."
 track: Computer Vision
+series_id: computer-vision
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - Theory

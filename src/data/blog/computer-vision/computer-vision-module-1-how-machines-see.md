@@ -10,6 +10,8 @@ tags:
   - deep-learning
 description: "The map for the computer vision series. The ladder of vision tasks from classification to 3D, why vision is hard, how the field moved from hand-designed features to learned ones to foundation models, and how data and evaluation shape everything, followed through one self-checkout camera."
 track: Computer Vision
+series_id: computer-vision
+series_order: 1
 difficulty: Intermediate
 interview_relevance:
   - Theory

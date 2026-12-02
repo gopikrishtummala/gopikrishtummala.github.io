@@ -13,6 +13,8 @@ tags:
   - robotics
 description: "Video models produce motion that looks right far more often than motion that is physically right. What the research shows about how much physics they actually learn, the four ways people are adding it (physics losses, simulators in the loop, post-training on simulated data, and world foundation models), and how physical plausibility is measured."
 track: GenAI Systems
+series_id: diffusion
+series_order: 8
 difficulty: Intermediate
 interview_relevance:
   - Theory

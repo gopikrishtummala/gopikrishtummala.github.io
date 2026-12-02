@@ -12,6 +12,8 @@ tags:
   - post-training
 description: "How an image or video diffusion model goes from raw web data to a product: curating and re-captioning data, pre-training from low to high resolution, weighting noise levels, then quality tuning, preference tuning and reinforcement learning. Plus the training-health signals worth watching."
 track: GenAI Systems
+series_id: diffusion
+series_order: 5
 difficulty: Intermediate
 interview_relevance:
   - Theory

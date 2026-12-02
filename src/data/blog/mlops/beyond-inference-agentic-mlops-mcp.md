@@ -12,6 +12,8 @@ tags:
   - mcp
 description: "Serving a model that answers questions is one problem. Serving one that queries databases, runs code and sends messages is another. A map of what changes: the agent loop, tools through MCP, sandboxes, safety and versioning."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 8
 difficulty: Intermediate
 interview_relevance:
   - System Design
@@ -23,7 +25,7 @@ estimated_read_time: 9
 
 *Serving a model that answers questions is one problem. Serving one that queries databases, runs code and sends messages is another. A map of what changes: the agent loop, tools through MCP, sandboxes, safety and versioning.*
 
-Part 7 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Custom Kernels](/posts/mlops/custom-kernel-craze). Next: [Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers).
+Part 8 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Custom Kernels](/posts/mlops/custom-kernel-craze). Next: [Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers).
 
 ---
 

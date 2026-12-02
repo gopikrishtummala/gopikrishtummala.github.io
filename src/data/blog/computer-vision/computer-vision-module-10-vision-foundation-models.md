@@ -12,6 +12,8 @@ tags:
   - open-vocabulary
 description: "How vision moved from fixed category lists to recognizing anything you can describe: CLIP's shared image-text space, open-vocabulary detection with Grounding DINO, combining detectors with Segment Anything, general-purpose features from DINOv2, and vision-language models that answer questions about images. When to use them and where they still fail."
 track: Computer Vision
+series_id: computer-vision
+series_order: 10
 difficulty: Intermediate
 interview_relevance:
   - Theory

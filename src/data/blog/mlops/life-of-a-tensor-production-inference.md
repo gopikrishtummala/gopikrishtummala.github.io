@@ -12,6 +12,8 @@ tags:
   - ml-infrastructure
 description: "Where the time goes when you send a prompt to a model in production: the network, the queue, tokenization, batching, the two very different GPU phases, and streaming the answer back. Following one request from start to finish."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 6
 difficulty: Intermediate
 interview_relevance:
   - ML-Infra
@@ -23,7 +25,7 @@ estimated_read_time: 9
 
 *Where the time goes when you send a prompt to a model in production: the network, the queue, tokenization, batching, the two very different GPU phases, and streaming the answer back. Following one request from start to finish.*
 
-Part 5b of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling). Next: [Custom Kernels](/posts/mlops/custom-kernel-craze).
+Part 6 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling). Next: [Custom Kernels](/posts/mlops/custom-kernel-craze).
 
 ---
 

@@ -1,8 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content";
 import PostDetails from "@/layouts/PostDetails.astro";
-import getSortedPosts from "@/utils/getSortedPosts";
-import getPostsByTrack, { type Track } from "@/utils/getPostsByTrack";
 import { getPostPath } from "@/utils/getPath";
 
 export interface Props {
@@ -11,26 +9,16 @@ export interface Props {
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
-  const postResult = posts.map(post => ({
+  return posts.map(post => ({
     params: { slug: getPostPath(post, false) },
     props: { post },
   }));
-
-  return postResult;
 }
 
 const { post } = Astro.props;
 
+// PostDetails works out series and track neighbours itself (SeriesNav).
 const posts = await getCollection("blog");
-
-// If the post has a track, use track-based sorting to respect series/module order
-// Otherwise, use regular date-based sorting
-let sortedPosts;
-if (post.data.track) {
-  sortedPosts = getPostsByTrack(posts, post.data.track as Track);
-} else {
-  sortedPosts = getSortedPosts(posts);
-}
 ---
 
-<PostDetails post={post} posts={sortedPosts} />
+<PostDetails post={post} posts={posts} />

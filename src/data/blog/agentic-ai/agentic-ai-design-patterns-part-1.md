@@ -12,6 +12,8 @@ tags:
   - reasoning
 description: "The core of every agent is a loop: reason, act, observe, repeat. How that loop works, how planning and reflection make it more reliable, and how agents spend extra effort on hard problems by sampling several answers, searching over options as a tree or graph, and learning from their own mistakes within a task."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 1
 difficulty: Intermediate
 interview_relevance:
   - System Design

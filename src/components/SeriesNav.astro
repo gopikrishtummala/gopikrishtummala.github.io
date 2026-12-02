@@ -1,0 +1,112 @@
+---
+/**
+ * Previous/next navigation at the end of a post.
+ *
+ * In a series, it follows series order (hub, then parts 1..N) and says where
+ * the reader is. For a standalone post, it moves between the standalone posts
+ * of the same track, newest first.
+ */
+import type { CollectionEntry } from "astro:content";
+import getSortedPosts from "@/utils/getSortedPosts";
+import { getSeriesContext } from "@/utils/getPostsByTrack";
+import { getPostPath } from "@/utils/getPath";
+import { getTrackByName } from "@/data/tracks";
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
+
+type Post = CollectionEntry<"blog">;
+
+export interface Props {
+  post: Post;
+  posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+const ctx = getSeriesContext(posts, post);
+
+let prev: Post | undefined;
+let next: Post | undefined;
+let label = "";
+
+const partLabel = (p: Post) => {
+  const order = p.data.series_order ?? 0;
+  return order === 0 ? "Overview" : `Part ${order}`;
+};
+
+if (ctx) {
+  ({ prev, next } = ctx);
+  label =
+    ctx.order === 0
+      ? `Overview of ${ctx.series.title}, ${ctx.total} parts`
+      : `Part ${ctx.order} of ${ctx.total} in ${ctx.series.title}`;
+} else {
+  const standalone = getSortedPosts(
+    posts.filter(p => !p.data.series_id && p.data.track === post.data.track)
+  );
+  const i = standalone.findIndex(p => p.id === post.id);
+  if (i >= 0) {
+    prev = i > 0 ? standalone[i - 1] : undefined;
+    next = i < standalone.length - 1 ? standalone[i + 1] : undefined;
+  }
+  const track = getTrackByName(post.data.track ?? "");
+  if (track) label = `More in ${track.name}`;
+}
+---
+
+{
+  (prev || next) && (
+    <nav
+      data-pagefind-ignore
+      aria-label={ctx ? "Series navigation" : "More posts"}
+      class="mt-12"
+    >
+      {label && (
+        <p class="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-secondary-foreground">
+          {label}
+        </p>
+      )}
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {prev ? (
+          <a
+            href={getPostPath(prev)}
+            rel="prev"
+            class="group flex w-full items-center gap-3 rounded-2xl border border-border bg-element/70 p-4 text-start text-sm text-secondary-foreground transition hover:border-accent/60 hover:text-accent"
+          >
+            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent transition group-hover:bg-accent group-hover:text-white">
+              <IconChevronLeft class="inline-block rtl:rotate-180" />
+            </span>
+            <span>
+              <span class="block text-xs uppercase tracking-[0.2em] text-secondary-foreground">
+                {ctx ? `Previous · ${partLabel(prev)}` : "Previous"}
+              </span>
+              <span class="mt-1 block font-medium text-foreground group-hover:text-inherit">
+                {prev.data.title}
+              </span>
+            </span>
+          </a>
+        ) : (
+          <span class="hidden sm:block" />
+        )}
+        {next && (
+          <a
+            href={getPostPath(next)}
+            rel="next"
+            class="group flex w-full items-center justify-end gap-3 rounded-2xl border border-border bg-element/70 p-4 text-end text-sm text-secondary-foreground transition hover:border-accent/60 hover:text-accent"
+          >
+            <span>
+              <span class="block text-xs uppercase tracking-[0.2em] text-secondary-foreground">
+                {ctx ? `Next · ${partLabel(next)}` : "Next"}
+              </span>
+              <span class="mt-1 block font-medium text-foreground group-hover:text-inherit">
+                {next.data.title}
+              </span>
+            </span>
+            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent transition group-hover:bg-accent group-hover:text-white">
+              <IconChevronRight class="inline-block rtl:rotate-180" />
+            </span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}

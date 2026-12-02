@@ -12,6 +12,8 @@ tags:
   - multi-agent
 description: "Agents that operate computers and browsers like a person does, robots that plan with language and act with learned skills, 3D scene understanding, imagining the outcome of an action before taking it, and teams of agents that debate and divide work. What each adds, and what makes each hard."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 3
 difficulty: Intermediate
 interview_relevance:
   - System Design

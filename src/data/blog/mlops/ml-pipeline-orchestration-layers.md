@@ -11,9 +11,11 @@ tags:
   - airflow
   - kubeflow
   - ray
-  - systems-design
+  - system-design
 description: "Airflow, Kubeflow, Temporal and Ray all 'orchestrate,' but they sit at different layers and solve different problems. A map of the layers, using one daily retraining pipeline to show which tool owns which part."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 9
 difficulty: Intermediate
 interview_relevance:
   - System Design
@@ -25,7 +27,7 @@ estimated_read_time: 10
 
 *Airflow, Kubeflow, Temporal and Ray all "orchestrate," but they sit at different layers and solve different problems. A map of the layers, using one daily retraining pipeline to show which tool owns which part.*
 
-Part 8 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
+Part 9 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
 
 ---
 

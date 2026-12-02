@@ -12,6 +12,8 @@ tags:
   - ai-systems
 description: "The map for the agentic AI series. What makes a language model an agent, the difference between a workflow and an agent, the handful of ideas every agent is built from, where they go wrong, and the harness that holds it all together, with links to each part."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 0
 difficulty: Intermediate
 interview_relevance:
   - System Design

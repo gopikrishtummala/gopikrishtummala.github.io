@@ -12,6 +12,8 @@ tags:
   - slam
 description: "GPS alone puts a car somewhere within a few meters, which is the width of a lane. How self-driving cars get to centimeters by combining satellites, motion sensors, wheel odometry and map matching; why filters gave way to factor graphs; and what happens in tunnels, snow and other places where one source of position fails."
 track: Robotics
+series_id: autonomous-stack
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - System Design

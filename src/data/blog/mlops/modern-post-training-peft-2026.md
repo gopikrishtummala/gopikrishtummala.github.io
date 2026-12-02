@@ -14,6 +14,8 @@ tags:
   - rlhf
 description: "Pre-training gives a model knowledge; post-training gives it behavior. A map of the main steps (supervised fine-tuning, LoRA, preference tuning, and reinforcement learning with checkable rewards), following one model as it becomes a SQL assistant."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - System Design

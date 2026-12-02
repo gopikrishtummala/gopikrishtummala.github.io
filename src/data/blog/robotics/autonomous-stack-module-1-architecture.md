@@ -11,6 +11,8 @@ tags:
   - system-design
 description: "The map for the autonomous stack series. What the parts of a self-driving system do, why driving is harder than it looks, what an operational design domain is, why latency and rare events dominate the engineering, and how the architecture has moved from separate modules toward learned end-to-end systems with safety checks around them."
 track: Robotics
+series_id: autonomous-stack
+series_order: 1
 difficulty: Intermediate
 interview_relevance:
   - System Design

@@ -11,6 +11,8 @@ tags:
   - video-generation
 description: "A tour of the video generators that defined the field and what each one revealed: Sora's spacetime patches, Movie Gen's fully published recipe, Veo's native audio, and open models like HunyuanVideo, CogVideoX, Wan and Open-Sora that brought the recipe to anyone with GPUs."
 track: GenAI Systems
+series_id: diffusion
+series_order: 7
 difficulty: Intermediate
 interview_relevance:
   - Theory

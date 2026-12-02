@@ -11,6 +11,8 @@ tags:
   - computer-vision
 description: "A trained diffusion model is a direction-finder, not an image generator. Samplers decide how to walk from noise to an image, and guidance decides how hard to steer toward the prompt. DDPM, DDIM, ODE solvers, classifier and classifier-free guidance, negative prompts, and the knobs that trade speed, variety and prompt-following."
 track: GenAI Systems
+series_id: diffusion
+series_order: 3
 difficulty: Intermediate
 interview_relevance:
   - Theory

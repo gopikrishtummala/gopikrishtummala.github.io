@@ -13,6 +13,8 @@ tags:
   - embodied-ai
 description: "Self-driving stacks were built as a chain of specialist modules. Foundation models promise one model that sees, reasons and acts. Here's what that looks like, why teams keep a fast path and a safety layer around it, and what's still unsolved."
 track: Robotics
+series_id: autonomous-stack
+series_order: 9
 difficulty: Intermediate
 interview_relevance:
   - System Design

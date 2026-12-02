@@ -11,6 +11,8 @@ tags:
   - self-supervised-learning
 description: "How transformers came to vision by treating image patches as words, why they need more data than CNNs and scale better, and how self-supervised methods like MAE, DINO and CLIP let them learn from unlabeled images and web captions, producing general-purpose visual features."
 track: Computer Vision
+series_id: computer-vision
+series_order: 5
 difficulty: Intermediate
 interview_relevance:
   - Theory

@@ -11,6 +11,8 @@ tags:
   - tracking
 description: "What changes when images become video: optical flow and motion, recognizing actions with 3D convolutions and video transformers, and following objects over time with tracking-by-detection (SORT, DeepSORT, ByteTrack), plus the costs of processing video and how tracking is measured."
 track: Computer Vision
+series_id: computer-vision
+series_order: 8
 difficulty: Intermediate
 interview_relevance:
   - Theory

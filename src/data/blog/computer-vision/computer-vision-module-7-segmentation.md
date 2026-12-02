@@ -10,6 +10,8 @@ tags:
   - segmentation
 description: "Labeling images pixel by pixel. The three kinds of segmentation (semantic, instance, panoptic), the encoder-decoder idea behind FCN, U-Net and DeepLab, Mask R-CNN and mask-transformer models, and Segment Anything, the promptable foundation model that changed how segmentation is done."
 track: Computer Vision
+series_id: computer-vision
+series_order: 7
 difficulty: Intermediate
 interview_relevance:
   - Theory

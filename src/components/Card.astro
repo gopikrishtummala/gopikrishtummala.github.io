@@ -18,49 +18,19 @@ if (post && !post.data && data) {
 
 const { title, description, pubDatetime, modDatetime, timezone, difficulty, track, estimated_read_time } = data;
 
-/**
- * Extract part/module number and format title with unified numbering
- */
-function formatTitleWithNumber(title: string, identifier: string): string {
-  const partMatch = identifier.match(/-part-(\d+)$/);
-  if (partMatch) {
-    const partNum = parseInt(partMatch[1], 10);
-    const paddedNum = partNum.toString().padStart(2, '0');
-    if (title.match(/^Part \d+:/i)) {
-      return title.replace(/^Part \d+:/i, `Part ${paddedNum}:`);
-    }
-    return `Part ${paddedNum}: ${title}`;
-  }
-  
-  const moduleMatch = identifier.match(/-module-(\d+)$/);
-  if (moduleMatch) {
-    const moduleNum = parseInt(moduleMatch[1], 10);
-    const paddedNum = moduleNum.toString().padStart(2, '0');
-    if (title.match(/^Module \d+:/i)) {
-      return title.replace(/^Module \d+:/i, `Module ${paddedNum}:`);
-    }
-    return `Module ${paddedNum}: ${title}`;
-  }
-  
-  return title;
-}
-
-const identifier = id.split('/').pop()?.replace(/\.(md|mdx)$/, '') || id;
-const displayTitle = formatTitleWithNumber(title, identifier);
+const displayTitle = title;
+// Series position, shown as a chip: hub posts are the overview, parts are numbered.
+const seriesChip =
+  data.series_id === undefined
+    ? undefined
+    : (data.series_order ?? 0) === 0
+      ? "Overview"
+      : `Part ${data.series_order}`;
 
 const difficultyColors = {
   Beginner: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   Intermediate: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
   Advanced: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-};
-
-const trackGradients = {
-  Fundamentals: "from-blue-500 to-indigo-500",
-  "GenAI Systems": "from-purple-500 to-fuchsia-500",
-  "MLOps & Production": "from-cyan-500 to-blue-500",
-  Robotics: "from-orange-500 to-red-500",
-  "Agentic AI": "from-pink-500 to-rose-500",
-  "Computer Vision": "from-teal-500 to-cyan-500",
 };
 
 const titleGradients = [
@@ -101,6 +71,11 @@ const headerProps = {
         {track && (
           <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-accent/5 text-accent border border-accent/10">
             {track}
+          </span>
+        )}
+        {seriesChip && (
+          <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-secondary-foreground border border-border">
+            {seriesChip}
           </span>
         )}
       </div>

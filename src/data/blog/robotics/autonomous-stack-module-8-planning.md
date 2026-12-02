@@ -12,6 +12,8 @@ tags:
   - imitation-learning
 description: "Planning turns everything the car knows into a decision: go now, wait, or creep forward. How planners balance safety, legality, comfort and progress; how classical search and optimization work; why learning to plan from human driving is harder than it looks; why a simple rule-based planner once beat the learned ones; and where hybrid planners stand now."
 track: Robotics
+series_id: autonomous-stack
+series_order: 8
 difficulty: Intermediate
 interview_relevance:
   - System Design

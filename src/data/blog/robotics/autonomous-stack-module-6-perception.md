@@ -13,6 +13,8 @@ tags:
   - sensor-fusion
 description: "Perception turns millions of raw measurements per second into a short list of what's around the car, where it is and how it's moving. How fusion moved from combining boxes to combining features, why a bird's-eye view became the standard workspace, why occupancy matters for things that aren't boxes, and how perception copes with the open world."
 track: Robotics
+series_id: autonomous-stack
+series_order: 6
 difficulty: Intermediate
 interview_relevance:
   - System Design

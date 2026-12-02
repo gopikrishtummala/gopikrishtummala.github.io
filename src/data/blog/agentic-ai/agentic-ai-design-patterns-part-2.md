@@ -13,6 +13,8 @@ tags:
   - multi-agent
 description: "How agents reach the world through tools and the Model Context Protocol, what they remember and how, why their limited context window is the resource that matters most, how work is split between a supervisor and specialist agents, and how routine steps move to smaller, cheaper models."
 track: Agentic AI
+series_id: agentic-ai
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - System Design

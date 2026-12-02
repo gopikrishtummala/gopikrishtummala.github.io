@@ -12,6 +12,8 @@ tags:
   - sensor-fusion
 description: "Before sensors can be combined, the car must know exactly where each one is mounted, how each camera lens bends light, and when each measurement was taken. Why tiny errors become big ones at distance, how factory calibration and calibration trees work, how cars keep calibration correct while driving, and why time synchronization matters as much as position."
 track: Robotics
+series_id: autonomous-stack
+series_order: 3
 difficulty: Intermediate
 interview_relevance:
   - System Design

@@ -14,6 +14,8 @@ tags:
   - zero-copy
 description: "GPU utilization is a lagging indicator — the real battle is in the data pipeline. A practitioner's deep dive into PyTorch DataLoader internals, zero-copy data pumps, WebDataset streaming, and the exact questions this gets you in ML system design interviews."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 2
 difficulty: Advanced
 interview_relevance:
   - ML-Infra
@@ -25,7 +27,7 @@ estimated_read_time: 20
 
 ---
 
-Module 2 of 8 in [the Infrastructure-First MLOps map](/learn/mlops). Previous: [Module 1: Data DNA](/posts/mlops/parquet-arrow-quest-for-analytic-speed). Next: [Module 3: Training](/posts/mlops/hidden-engine-of-ai).
+Part 2 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Module 1: Data DNA](/posts/mlops/parquet-arrow-quest-for-analytic-speed). Next: [Module 3: Training](/posts/mlops/hidden-engine-of-ai).
 
 ---
 

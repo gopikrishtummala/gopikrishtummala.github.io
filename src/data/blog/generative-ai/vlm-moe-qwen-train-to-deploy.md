@@ -10,7 +10,7 @@ tags:
   - mixture-of-experts
   - multimodal
   - inference
-  - large-language-models
+  - llm
 description: "One support team, one screenshot, one model. How a Qwen-style vision-language model reads an image, how a mixture-of-experts layer routes each token to a few experts, how the router and experts are trained without collapsing, and what changes when you deploy it."
 track: GenAI Systems
 difficulty: Intermediate

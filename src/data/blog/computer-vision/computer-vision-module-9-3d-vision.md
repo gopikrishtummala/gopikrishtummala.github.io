@@ -13,6 +13,8 @@ tags:
   - gaussian-splatting
 description: "Recovering the third dimension from images: cameras and geometry, depth from stereo and from a single image, structure from motion, point clouds, and the new scene representations, NeRF and 3D Gaussian splatting, that render real places from new viewpoints."
 track: Computer Vision
+series_id: computer-vision
+series_order: 9
 difficulty: Intermediate
 interview_relevance:
   - Theory

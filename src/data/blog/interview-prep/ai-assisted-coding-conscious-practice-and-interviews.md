@@ -12,6 +12,7 @@ tags:
   - productivity
 description: "AI can now write a clean, tested change in seconds. This post is about the part it can't see: who owns the code, who depends on it, and how to stay the person who understands the system."
 track: Fundamentals
+type: interview
 difficulty: Intermediate
 interview_relevance:
   - Coding

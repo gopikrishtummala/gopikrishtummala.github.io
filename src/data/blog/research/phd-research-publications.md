@@ -10,6 +10,7 @@ tags:
   - publications
   - computer-vision
 description: My research journey from wireless communication foundations to solving the camera calibration bottleneck that enables autonomous vehicle vision.
+type: personal
 ---
 
 My PhD at The Ohio State University spanned wireless communication, collaborative vehicular systems, and computer vision. What began as improving wireless protocols gradually converged on a fundamental problem blocking autonomous vehicle perception: camera calibration. The progression was logical—first establishing how things communicate, then using that communication to see the world accurately.

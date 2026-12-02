@@ -11,6 +11,7 @@ tags:
   - productivity
   - practice
 description: A structured articulation and pacing warm-up designed to help technologists speak with clarity and confidence in high-stakes meetings.
+type: personal
 difficulty: Beginner
 interview_relevance:
   - Behavioral

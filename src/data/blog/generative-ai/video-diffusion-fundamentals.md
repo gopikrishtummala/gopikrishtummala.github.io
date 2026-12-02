@@ -11,6 +11,8 @@ tags:
   - video-generation
 description: "A video model is an image model that also has to keep things consistent and moving plausibly over time, at many times the cost. How video diffusion grew from image models with temporal layers to full space-time transformers, why video VAEs compress time, how long videos are made, and how video quality is measured."
 track: GenAI Systems
+series_id: diffusion
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - Theory

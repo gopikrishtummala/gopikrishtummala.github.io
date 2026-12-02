@@ -12,6 +12,8 @@ tags:
   - computer-vision
 description: "The network inside the denoising loop. Why diffusion started with convolutional U-Nets, why it moved to Diffusion Transformers, and how a transformer is told the noise level, the prompt and where each patch sits. U-Net, DiT, adaLN-Zero, cross-attention versus MMDiT, and the prediction targets."
 track: GenAI Systems
+series_id: diffusion
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - Theory

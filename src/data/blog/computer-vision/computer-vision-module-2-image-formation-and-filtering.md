@@ -10,6 +10,8 @@ tags:
   - image-processing
 description: "Where images come from and the first things we do to them: how a camera projects the 3D world onto a sensor, how light and color become pixel values, how filters blur, sharpen and find edges, and why thinking in frequencies explains blur, sharpening, aliasing and hybrid images. The foundations under every CNN."
 track: Computer Vision
+series_id: computer-vision
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - Theory

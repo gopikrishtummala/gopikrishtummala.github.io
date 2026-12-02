@@ -13,6 +13,8 @@ tags:
   - data-formats
 description: "How data is laid out on disk and in memory decides how fast everything above it can go. A map of Parquet (for storing) and Arrow (for computing), why ML pipelines use both, and the file-layout mistakes that quietly slow training down."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 1
 difficulty: Intermediate
 interview_relevance:
   - System Design

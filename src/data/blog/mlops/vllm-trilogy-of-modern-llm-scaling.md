@@ -6,12 +6,14 @@ title: "LLM Serving With vLLM: Why Memory Decides How Many Users Fit"
 featured: true
 draft: false
 tags:
-  - large-language-models
+  - llm
   - inference
   - vllm
   - paged-attention
 description: "When you serve a large language model, the GPU usually runs out of memory for conversations long before it runs out of compute. A map of the KV cache, PagedAttention, continuous batching and the other tricks that let one GPU serve many more people."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 5
 difficulty: Intermediate
 interview_relevance:
   - System Design

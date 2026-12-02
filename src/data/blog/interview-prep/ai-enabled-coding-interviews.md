@@ -11,6 +11,7 @@ tags:
   - ai-coding
 description: "Some coding interviews now put an AI assistant next to you. Here's what those rounds actually grade, how to spend the hour, and a four-week plan to prepare."
 track: Fundamentals
+type: interview
 difficulty: Intermediate
 interview_relevance:
   - Coding

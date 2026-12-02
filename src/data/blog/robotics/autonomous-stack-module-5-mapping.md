@@ -12,6 +12,8 @@ tags:
   - hd-maps
 description: "An HD map tells a self-driving car what the road looks like before its sensors can see it: exact lane geometry, stop lines, which lane leads where. What these maps contain, how they're built, why keeping them fresh is the hard part, and why the field is moving toward cars that draw much of the map themselves while they drive."
 track: Robotics
+series_id: autonomous-stack
+series_order: 5
 difficulty: Intermediate
 interview_relevance:
   - System Design

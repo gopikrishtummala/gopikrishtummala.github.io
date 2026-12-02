@@ -12,6 +12,8 @@ tags:
   - ransac
 description: "How to find the same point in two different images: interest points like Harris corners, descriptors like SIFT that survive changes in scale, rotation and lighting, matching with the ratio test, geometric transformations, and RANSAC for fitting models when many matches are wrong. Plus the learned features that replaced hand-designed ones."
 track: Computer Vision
+series_id: computer-vision
+series_order: 3
 difficulty: Intermediate
 interview_relevance:
   - Theory

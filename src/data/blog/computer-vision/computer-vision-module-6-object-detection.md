@@ -10,6 +10,8 @@ tags:
   - object-detection
 description: "Finding every object in an image and drawing a box around it. Why detection is harder than classification, how the field went from two-stage detectors (R-CNN family) to one-stage (YOLO, RetinaNet) to set prediction with transformers (DETR), plus IoU, non-maximum suppression, mAP and the practical trade-offs."
 track: Computer Vision
+series_id: computer-vision
+series_order: 6
 difficulty: Intermediate
 interview_relevance:
   - Theory

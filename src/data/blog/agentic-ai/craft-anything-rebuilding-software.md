@@ -11,6 +11,8 @@ tags:
   - coding-agents
 description: "Craft Anything, an open-source project that went viral in late 2026, wraps a coding agent in a harness that studies a website, app or game from the outside and rebuilds it in the framework you choose. How its study-build-check loop works, what its clean-room design means, the security and legal caveats its own README spells out, and what it says about where software value now lives."
 track: Agentic AI
+series_id: agent-harnesses
+series_order: 3
 difficulty: Intermediate
 interview_relevance:
   - System Design

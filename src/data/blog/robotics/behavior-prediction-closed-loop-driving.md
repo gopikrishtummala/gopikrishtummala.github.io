@@ -8,7 +8,7 @@ draft: false
 tags:
   - autonomous-vehicles
   - machine-learning
-  - prediction
+  - behavior-prediction
 description: "Reflections from building behavior prediction for autonomous vehicles: why prediction is a probability over futures, why the car's own actions change what everyone else does, and why that feedback loop is the real reason prediction and planning are hard to separate."
 track: Robotics
 difficulty: Intermediate

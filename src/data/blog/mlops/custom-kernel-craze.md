@@ -6,13 +6,15 @@ title: "Custom GPU Kernels: Why Moving Data Costs More Than Math"
 featured: true
 draft: false
 tags:
-  - gpu-optimization
+  - gpu
   - deep-learning
   - performance
   - triton
   - cuda
 description: "On a modern GPU, arithmetic is cheap and moving data is expensive. A map of why that's true, how fusion and tiling fix it, how FlashAttention works, and when it's worth writing your own kernel."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 7
 difficulty: Intermediate
 interview_relevance:
   - System Design
@@ -24,7 +26,7 @@ estimated_read_time: 8
 
 *On a modern GPU, arithmetic is cheap and moving data is expensive. A map of why that's true, how fusion and tiling fix it, how FlashAttention works, and when it's worth writing your own kernel.*
 
-Part 6 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference). Next: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
+Part 7 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference). Next: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
 
 ---
 

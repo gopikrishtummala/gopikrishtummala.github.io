@@ -13,6 +13,8 @@ tags:
   - radar
 description: "Cameras, lidar, radar, ultrasonics and microphones each measure something different and fail in different conditions. What each one is good and bad at, why robotaxis carry all of them while some carmakers use cameras only, and why the point of combining them is that they fail differently."
 track: Robotics
+series_id: autonomous-stack
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - System Design

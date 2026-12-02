@@ -10,7 +10,12 @@ import { SITE } from "@/config";
 
 const posts = await getCollection("blog");
 
-const tags = getUniqueTags(posts);
+const allTags = getUniqueTags(posts);
+// Tags shared by two or more posts are the useful ones for browsing. Tags on a
+// single post still have their own page (posts link to them), so they stay
+// reachable in a collapsed list instead of crowding the cloud.
+const tags = allTags.filter(t => t.count >= 2);
+const singleTags = allTags.filter(t => t.count < 2);
 
 const counts = tags.map(tag => tag.count);
 const maxCount = Math.max(...counts);
@@ -26,12 +31,24 @@ const weightForCount = (count: number): 1 | 2 | 3 | 4 | 5 => {
 
 <Layout title={`Tags | ${SITE.title}`}>
   <Header />
-  <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
+  <Main pageTitle="Tags" pageDesc="Topics shared by two or more posts.">
     <ul class="flex flex-wrap justify-center gap-4 sm:gap-6">
       {tags.map(({ tag, tagName, count }) => (
         <Tag tag={tag} tagName={tagName} weight={weightForCount(count)} count={count} />
       ))}
     </ul>
+    {singleTags.length > 0 && (
+      <details class="mt-12">
+        <summary class="cursor-pointer text-center text-sm text-secondary-foreground hover:text-accent">
+          {singleTags.length} more tags used on one post each
+        </summary>
+        <ul class="mt-6 flex flex-wrap justify-center gap-3">
+          {singleTags.map(({ tag, tagName, count }) => (
+            <Tag tag={tag} tagName={tagName} size="sm" count={count} />
+          ))}
+        </ul>
+      </details>
+    )}
   </Main>
   <Footer />
 </Layout>
