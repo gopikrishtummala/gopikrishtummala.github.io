@@ -1,0 +1,107 @@
+# Redesign and upgrade plan
+
+North star: **a personal engineering knowledge system that happens to be an exceptional portfolio.** The information architecture does the heavy lifting; the "Instrument Cluster" visual design reveals the content instead of distracting from it.
+
+Three audiences, served without confusing them:
+1. **ML engineers and researchers:** learning paths, diagrams, cheatsheets.
+2. **Senior hiring managers:** engineering case studies, production experience.
+3. **Returning readers:** new writing, a short "Engineering focus" list.
+
+## Owner decisions
+
+| Decision | Choice |
+|---|---|
+| Visual theme | Instrument Cluster: graphite ground, frosted panels used sparingly, hairline borders, large tabular numerals, small uppercase mono labels, one ice-blue accent. Original work. |
+| Color modes | Dark by default, light toggle. Delete `cyber` and `academic`. |
+| Scope | Redesign plus Astro 5 → 7 upgrade |
+| Homepage | Series and track first; `featured` stops driving layout |
+| Career timeline | Moves to `/about`; CV stays downloadable |
+| Not doing | Framework rewrite, backend or accounts, custom search engine, heavy animation, Sätteri migration, analytics dashboards |
+
+## Content model
+
+- **Track:** a subject area (Computer Vision). Metadata in `src/data/tracks.ts`.
+- **Series:** one ordered learning journey inside a track (Computer Vision Foundations). Metadata in `src/data/series.ts`: id, title, description, track, prerequisites, outcomes, related cheatsheet.
+- **Post frontmatter:** `track`, optional `series_id` + `series_order`, optional `type` (`deep-dive` default, `engineering-note`, `interview`). Standalone posts stay standalone.
+- **Cheatsheets:** each sheet declares its track (or `standalone`).
+- Build-time checks (a script run by `pnpm build`): every post has a valid track; series orders unique and contiguous from 1; every series has a track; every track has an entry point; every cheatsheet has a valid track; internal links resolve; routes unique.
+
+## Phases (each ends deployable)
+
+### P0 Repo hygiene (invisible)
+- Delete stale docs (`UPDATES.md`, `CLEANUP-SUMMARY.md`, `DESIGN_IMPROVEMENTS.md`, `NEON_ENHANCEMENTS_GUIDE.md`, `QUICK-START.md`, `README-PERSONAL.md`), folding anything true into `README.md`.
+- Delete `old-site-backup/`, AstroPaper sample images, unused `ScrollProgress.astro`, `package-lock.json`, `.DS_Store`.
+- Untrack `public/pagefind` (build output).
+- Compress the 5.7 MB agentic cover to WebP.
+
+### P1 Astro 5 → 6 (invisible)
+- Remove the `slug` schema field and the `slug:` line from all posts (it always equals the filename; URLs unchanged). Rewire `getPath.ts` and `getPostsByTrack.ts` to `post.id`.
+- Node 22.12+ in CI (`deploy.yml`) and `.nvmrc`; pnpm action current.
+- `z` from `astro/zod`; Shiki/transformers bump; drop the Vite `@ts-ignore` workaround.
+- Audit heading-ID anchor changes and responsive-image markup churn.
+
+### P2 Astro 6 → 7 (invisible, separate PR)
+- Keep the unified pipeline: `@astrojs/markdown-remark` + `processor: unified()`. Drop `remark-collapse` (one post uses it).
+- Fix markup the Rust compiler rejects; set `compressHTML` deliberately.
+- Pin versions, commit the lockfile. Treat compatibility (MDX, Shiki, images, satori, pagefind, check) as a release gate.
+
+**P1–P2 acceptance test:** route list identical to the baseline (276 HTML files), KaTeX page count unchanged (23), Mermaid renders, heading `id=` diff reviewed, `astro check` clean. Any visual change is a regression.
+
+### P3 Content metadata (navigation improves before visuals)
+- `tracks.ts` and `series.ts` replace the five scattered track definitions and the slug regex. Fix "MLOps & Scale" vs "MLOps & Production". Give Fundamentals a home tile and the track-less posts a home.
+- Script the `series_id`/`series_order` migration; add the build-time checks above.
+- Series prev/next component (fixes cross-series and date-order jumps and the off-by-one).
+- Tag cleanup: merge near-duplicates; single-use tags render as text.
+
+### P4 Design system
+- Two themes; delete the cyber/academic CSS, gradients, extra Mermaid palettes and the system-preference listener that overrides the user's choice.
+- Tokens in the existing `@theme` block: ground, surface, hairline border, signal accent, type scale (tabular numerals, mono labels), one radius and one shadow scale. WCAG AA checked in both modes.
+- Chrome uses tokens instead of literal `bg-white/70 dark:bg-slate-900/70`. Fold `neon-enhancements.css` into a few primitives (panel, button, reveal).
+- Self-host fonts, drop unused Space Grotesk, remove the build-time Google Fonts fetch for OG images.
+- Distinct, polished treatment for equations, code and diagrams.
+
+### P5 Navigation and homepage
+- Config-driven header: Learn (tracks and their series) · Posts · Cheatsheets · Projects · About · CV · Ctrl+K.
+- Ctrl+K search overlay on the existing Pagefind index: grouped results, keyboard navigation, Escape to close.
+- Homepage: short hero → counts (articles, cheatsheets, tracks) → track cards with real numbers and one "Start learning" action → latest writing → Engineering focus → contact.
+- Track pages: hero, prerequisites, outcomes, each series as an ordered module list with read time and local-storage progress (with reset), related cheatsheets; fix the literal `**` bug.
+- `/posts` as a library: filters for track, type, difficulty, series and topic; newest first; ordered view when a series is selected; keep pagination.
+- `/cheatsheets` rebuilt with the shared panel primitives, cross-linked to tracks.
+
+### P6 Post page decomposition
+- Split `PostDetails.astro` (about 1,500 lines) into components and `src/scripts/`. Target under 300 lines.
+- Replace the custom TOC machinery with a small build-time TOC generated from headings (sticky on wide screens).
+- Mermaid: prototype build-time SVG (`rehype-mermaid`) on five representative posts, checking theme switching, large diagrams, syntax compatibility, accessibility, CI time and responsiveness. Switch only if all pass; otherwise bundle Mermaid locally instead of loading it from a CDN.
+- Every article ends with a consistent block: What I'd remember, Where to go next, related cheatsheet, related engineering note.
+- Remove the inline series banner in `datasets-and-dataloaders.md`.
+
+### P7 Portfolio and polish
+- `/projects`: 4–6 NDA-safe engineering case studies (problem, architecture diagram, decisions and trade-offs, bottlenecks, lessons).
+- `/about` as a technical identity page: problems you like, engineering philosophy, specialties, research, production work, career timeline.
+- Verify job title, employer and career claims in the hero.
+- Update `style.md` and `writing.md`; a new default OG image; decide whether to keep the one-post mindmap component.
+
+## Verification
+- Per phase: `pnpm astro check && pnpm build`, plus the build-time content checks.
+- Upgrade phases: route-list and HTML diffs against the baseline snapshot.
+- Design phases, in dark and light at 375px and desktop width: home, `/posts`, a math post, a Mermaid post, `/learn/computer-vision`, `/cheatsheets`, `/cv`, `/404`; no console errors; Ctrl+K works everywhere.
+- Before calling the redesign done: Lighthouse on the home page and one post, compared with the current live site.
+
+## Status
+
+- [x] P0 Repo hygiene and de-risking (commit 0c7397d). Also done early from later phases:
+  - TOC machinery replaced by a build-time `ArticleToc.astro` (P6)
+  - Mermaid bundled locally via `Mermaid.astro`, palette from CSS tokens; the CDN loader and four hardcoded palettes are gone (P6). The build-time SVG prototype is still optional.
+  - Mindmap component and its d3/jspdf dependencies removed (P7)
+  - `remark-toc` and `remark-collapse` dropped (P2)
+  - Fonts vendored; OG generation no longer fetches Google Fonts; Space Grotesk dropped (P4)
+  - Self-closing non-void tags fixed for the v7 compiler (P2)
+  - Inline series banner in datasets-and-dataloaders removed (P6)
+  - `scripts/snapshot.mjs` records per-route invariants for proving the upgrade is non-visual
+- [ ] P1 Astro 6
+- [ ] P2 Astro 7
+- [ ] P3 Content metadata
+- [ ] P4 Design system
+- [ ] P5 Navigation and homepage
+- [ ] P6 Post page
+- [ ] P7 Portfolio and polish

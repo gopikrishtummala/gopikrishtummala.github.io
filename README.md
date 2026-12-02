@@ -62,6 +62,7 @@ node scripts/vendor-fonts.mjs
 - `style.md` — the editorial contract for posts (voice, structure, formatting, diagrams)
 - `writing.md` — cheatsheet-specific guide; takes precedence for `/cheatsheets`
 - `editorial-roadmap.md` — in-flight content and site plans
+- `REDESIGN-PLAN.md` — the redesign and Astro upgrade plan, with phase status
 
 ## Resume
 

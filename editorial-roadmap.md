@@ -57,7 +57,7 @@ An optional second format for investigation posts: problem → first principles 
 
 ## Site: navigation and design
 
-The plan is in `~/.claude/plans/greedy-enchanting-backus.md`.
+The full plan, which supersedes the items below, is in [REDESIGN-PLAN.md](REDESIGN-PLAN.md).
 
 - [ ] Series route map and "You are here" bar on posts; Prev/Next follow series order (today they follow publish date).
 - [ ] Track pages drawn as roads; fix the literal `**` in the learning path.
