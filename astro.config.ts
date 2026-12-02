@@ -51,7 +51,7 @@ export default defineConfig({
       // - catppuccin-latte / catppuccin-mocha (warm, modern)
       // - rose-pine-dawn / rose-pine-moon (elegant)
       // - one-light / one-dark-pro (VS Code style)
-      themes: { light: "catppuccin-latte", dark: "catppuccin-mocha" },
+      themes: { light: "github-light", dark: "github-dark-dimmed" },
       defaultColor: false,
       wrap: false,
       transformers: [

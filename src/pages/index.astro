@@ -114,24 +114,22 @@ const timeline = [
   >
     <section
       id="hero"
-      class="relative overflow-hidden rounded-[2.5rem] border border-white/20 bg-white/40 p-8 shadow-2xl backdrop-blur-3xl sm:p-12 lg:p-16 dark:border-white/10 dark:bg-slate-900/40"
+      class="relative overflow-hidden rounded-2xl border border-border bg-element p-8 backdrop-blur-md sm:p-12 lg:p-16"
     >
-      <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-accent/10 blur-[100px] pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-cyan-500/10 blur-[100px] pointer-events-none"></div>
       
       <div class="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
         <div class="max-w-2xl space-y-8 reveal visible">
           <div class="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent">
             <span class="relative flex h-2 w-2">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span>
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden"></span>
               <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
             </span>
             Available for collaborations
           </div>
           
-          <h1 class="text-4xl font-extrabold leading-[1.1] sm:text-6xl tracking-tight">
+          <h1 class="text-4xl font-semibold leading-[1.1] sm:text-6xl tracking-tight">
             <span class="block text-foreground mb-2">Architecting</span>
-            <span class="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 bg-clip-text text-transparent italic">
+            <span class="text-accent">
               Future Intelligence.
             </span>
           </h1>
@@ -143,8 +141,8 @@ const timeline = [
           </p>
           
           <div class="flex flex-wrap gap-4 pt-4">
-            <LinkButton href="/about" class="btn-tech">About My Work</LinkButton>
-            <LinkButton href="/posts" class="group flex items-center gap-2 px-6 py-2.5 rounded-xl border border-accent/40 bg-accent/5 text-accent font-semibold hover:bg-accent hover:text-white transition-all duration-200">
+            <a href="/about" class="btn-primary">About My Work</a>
+            <LinkButton href="/posts" class="group flex items-center gap-2 px-6 py-2.5 rounded-xl border border-accent/40 bg-accent/5 text-accent font-semibold hover:bg-accent hover:text-accent-foreground transition-all duration-200">
               Browse All Posts
               <IconArrowRight class="transition-transform group-hover:translate-x-1" />
             </LinkButton>
@@ -155,7 +153,7 @@ const timeline = [
               <div class="pt-8 flex flex-col gap-4">
                 <div class="flex items-center gap-4">
                   <div class="h-px flex-1 bg-border/50"></div>
-                  <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary-foreground/50">Connect</span>
+                  <span class="label">Connect</span>
                   <div class="h-px flex-1 bg-border/50"></div>
                 </div>
                 <Socials centered />
@@ -166,8 +164,7 @@ const timeline = [
         
         <div class="mx-auto flex flex-col items-center gap-6 reveal visible delay-200">
           <div class="relative group">
-            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-accent/40 via-cyan-500/40 to-emerald-500/40 blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <div class="relative h-56 w-56 overflow-hidden rounded-full border-4 border-white/20 bg-slate-800 shadow-2xl transition-transform duration-500 group-hover:scale-105 sm:h-72 sm:w-72">
+            <div class="relative h-56 w-56 overflow-hidden rounded-full border border-border bg-muted sm:h-72 sm:w-72">
               <img
                 src="/gokul.jpg"
                 alt="Gopi Krishna Tummala"
@@ -175,7 +172,7 @@ const timeline = [
               />
             </div>
             <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-md border border-border px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
-              <span class="text-sm font-bold tracking-tight text-foreground italic">Gopi Krishna Tummala</span>
+              <span class="text-sm font-semibold tracking-tight text-foreground">Gopi Krishna Tummala</span>
             </div>
           </div>
         </div>
@@ -206,7 +203,7 @@ const timeline = [
       <div id="tiles-container" class="overflow-x-auto pb-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <div id="tiles-wrapper" class="flex gap-8 min-w-max">
           {TRACKS.map(t => ({ id: t.id, emoji: t.icon, title: t.name, desc: t.blurb })).map(path => (
-            <a href={`/learn/${path.id}`} class="glass-card group w-80 p-8 rounded-[2rem] flex-shrink-0 flex flex-col gap-4">
+            <a href={`/learn/${path.id}`} class="panel group w-80 p-8 flex-shrink-0 flex flex-col gap-4">
               <div aria-hidden="true" class="text-5xl group-hover:scale-110 transition-transform duration-500">{path.emoji}</div>
               <h3 class="text-2xl font-bold text-foreground group-hover:text-accent transition-colors">{path.title}</h3>
               <p class="text-sm text-secondary-foreground leading-relaxed flex-1">{path.desc}</p>
@@ -223,7 +220,7 @@ const timeline = [
       <div class="text-center mb-16">
         <h2 class="text-3xl font-bold text-foreground sm:text-4xl">Career Timeline</h2>
         <div class="mt-4 flex justify-center">
-          <div class="h-1.5 w-24 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+          <div class="h-px w-24 bg-accent"></div>
         </div>
       </div>
       
@@ -233,7 +230,7 @@ const timeline = [
         {timeline.map((item, index) => (
           <div class={`relative flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 ${index % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'}`}>
             <div class="flex-1 w-full sm:w-auto">
-              <div class={`glass-card p-6 rounded-3xl hover:border-accent/30 transition-all ${index % 2 !== 0 ? 'sm:text-right' : ''}`}>
+              <div class={`panel p-6 transition-all ${index % 2 !== 0 ? 'sm:text-right' : ''}`}>
                 <span class="text-xs font-bold text-accent uppercase tracking-widest">{item.meta}</span>
                 <h3 class="text-xl font-bold text-foreground mt-2">{item.title}</h3>
                 <p class="text-sm font-medium text-secondary-foreground mb-3">{item.subtitle}</p>
@@ -290,7 +287,7 @@ const timeline = [
   @reference "../styles/global.css";
   
   .view-option.active {
-    @apply bg-accent text-white shadow-lg;
+    @apply bg-accent text-accent-foreground shadow-lg;
   }
   
   /* Reveal on scroll observer will handle this */

@@ -52,7 +52,7 @@ const getCategories = (slug: string) => postSlugs.get(slug) ?? [];
           ← Back to Home
         </LinkButton>
         <h1 class="text-3xl font-semibold leading-tight sm:text-4xl">
-          <span class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
+          <span>
             🎓 The Interview Vault
           </span>
         </h1>
@@ -60,23 +60,23 @@ const getCategories = (slug: string) => postSlugs.get(slug) ?? [];
           Curated content organized by interview round. Prep for your ML System Design & Theory interviews with content that bridges research papers and production systems.
         </p>
         <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
-          <div class="rounded-lg border border-white/30 bg-white/70 px-2.5 py-1.5 text-center dark:border-slate-700/40 dark:bg-slate-900/70">
+          <div class="rounded-lg border border-border bg-element px-2.5 py-1.5 text-center">
             <div class="text-base font-semibold text-foreground">{theoryPosts.length}</div>
             <div class="text-[10px] text-secondary-foreground">Theory</div>
           </div>
-          <div class="rounded-lg border border-white/30 bg-white/70 px-2.5 py-1.5 text-center dark:border-slate-700/40 dark:bg-slate-900/70">
+          <div class="rounded-lg border border-border bg-element px-2.5 py-1.5 text-center">
             <div class="text-base font-semibold text-foreground">{systemDesignPosts.length}</div>
             <div class="text-[10px] text-secondary-foreground">System Design</div>
           </div>
-          <div class="rounded-lg border border-white/30 bg-white/70 px-2.5 py-1.5 text-center dark:border-slate-700/40 dark:bg-slate-900/70">
+          <div class="rounded-lg border border-border bg-element px-2.5 py-1.5 text-center">
             <div class="text-base font-semibold text-foreground">{mlInfraPosts.length}</div>
             <div class="text-[10px] text-secondary-foreground">ML-Infra</div>
           </div>
-          <div class="rounded-lg border border-white/30 bg-white/70 px-2.5 py-1.5 text-center dark:border-slate-700/40 dark:bg-slate-900/70">
+          <div class="rounded-lg border border-border bg-element px-2.5 py-1.5 text-center">
             <div class="text-base font-semibold text-foreground">{codingPosts.length}</div>
             <div class="text-[10px] text-secondary-foreground">Coding</div>
           </div>
-          <div class="rounded-lg border border-white/30 bg-white/70 px-2.5 py-1.5 text-center dark:border-slate-700/40 dark:bg-slate-900/70">
+          <div class="rounded-lg border border-border bg-element px-2.5 py-1.5 text-center">
             <div class="text-base font-semibold text-foreground">{behavioralPosts.length}</div>
             <div class="text-[10px] text-secondary-foreground">Behavioral</div>
           </div>

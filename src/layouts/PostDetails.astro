@@ -88,9 +88,8 @@ const layoutProps = {
     data-pagefind-body
   >
     <div
-      class="relative overflow-hidden rounded-3xl border border-white/40 bg-white/80 px-6 py-10 shadow-[var(--shadow-xl-soft)] backdrop-blur-xl sm:px-10 sm:py-14 dark:border-slate-700/40 dark:bg-slate-900/70"
+      class="relative overflow-hidden rounded-2xl border border-border bg-element px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-14"
     >
-      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-accent/18 via-transparent to-transparent opacity-90"></div>
       {(track || difficulty || estimated_read_time) && (
         <div class="mb-5 flex flex-wrap items-center gap-2">
           {difficulty && (
@@ -116,9 +115,7 @@ const layoutProps = {
         transition:name={slugifyStr(title)}
         class="text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
       >
-        <span class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
-          {title}
-        </span>
+        {title}
       </h1>
       <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-secondary-foreground">
         <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
@@ -134,13 +131,13 @@ const layoutProps = {
         <EditPost
           {hideEditPost}
           {post}
-          class="hidden rounded-full border border-white/40 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:inline-flex dark:border-slate-700/40 dark:bg-slate-900/70"
+          class="hidden rounded-full border border-border bg-element px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:inline-flex"
         />
       </div>
       <div class="article-wrapper mt-10">
         <article
           id="article"
-          class="app-prose prose prose-slate max-w-none text-base leading-8 text-foreground prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:text-foreground prose-a:text-accent prose-blockquote:border-accent prose-blockquote:bg-accent/10 dark:prose-invert lg:text-lg"
+          class="app-prose prose prose-slate max-w-none text-base leading-8 text-foreground prose-headings:scroll-mt-24 prose-headings:font-semibold prose-headings:text-foreground prose-a:text-accent prose-blockquote:border-accent dark:prose-invert lg:text-lg"
         >
           <Content />
         </article>
@@ -148,7 +145,7 @@ const layoutProps = {
       </div>
 
       <EditPost
-        class="mt-8 inline-flex rounded-full border border-white/40 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:hidden dark:border-slate-700/40 dark:bg-slate-900/70"
+        class="mt-8 inline-flex rounded-full border border-border bg-element px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:hidden"
         {hideEditPost}
         {post}
       />
@@ -318,7 +315,9 @@ const layoutProps = {
   /* Article body plus a sticky table-of-contents rail on wide screens. */
   .article-wrapper {
     display: grid;
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a wide equation or table scrolls inside its own box
+       instead of widening the column past the screen on phones. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }

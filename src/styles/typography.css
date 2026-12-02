@@ -19,10 +19,6 @@
       font-weight: 600;
     }
 
-    h3 {
-      @apply italic;
-    }
-
     p {
       @apply text-foreground;
       line-height: 1.75;
@@ -91,7 +87,12 @@
     }
 
     blockquote {
-      @apply border-s-accent/80 break-words opacity-80;
+      @apply border-s-2 border-s-accent/60 font-normal not-italic break-words text-secondary-foreground;
+    }
+
+    /* Display equations scroll on narrow screens instead of overflowing. */
+    .katex-display {
+      @apply my-6 overflow-x-auto overflow-y-hidden py-2;
     }
 
     details {
@@ -107,18 +108,37 @@
     }
   }
 
+  /* Code blocks: a hairline panel, the language as a small label, and Shiki's
+     dual-theme colours applied per theme (Shiki emits them as CSS variables
+     because defaultColor is false). */
   .astro-code {
-    @apply relative overflow-hidden rounded-2xl border border-(--code-border) bg-(--code-bg) text-(--code-text) shadow-[0_35px_70px_-32px_rgba(15,23,42,0.35)] transition;
+    @apply relative overflow-x-auto rounded-xl border border-(--code-border) bg-(--code-bg) py-4 text-sm leading-relaxed text-(--code-text);
     font-family: var(--code-font);
   }
 
-  .astro-code::before {
-    content: "";
+  .astro-code[data-language]:not([data-language="plaintext"]):not([data-language="text"])::before {
+    content: attr(data-language);
     position: absolute;
-    inset: 0;
+    top: 0.75rem;
+    left: 1.25rem;
+    font-family: var(--label-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--secondary-foreground);
     pointer-events: none;
-    background-image: radial-gradient(600px circle at 10% 0%, rgba(56, 189, 248, 0.16), transparent 55%);
-    opacity: 0.35;
+  }
+
+  .astro-code span {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style);
+    font-weight: var(--shiki-light-font-weight);
+  }
+
+  html[data-theme="dark"] .astro-code span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
   }
 
   .astro-code code {
@@ -134,32 +154,6 @@
     background: var(--code-line-highlight);
   }
 
-  .astro-code span[style*="color:#C792EA"],
-  .astro-code .token.keyword {
-    color: var(--code-token-keyword) !important;
-  }
-
-  .astro-code span[style*="color:#ECC48D"],
-  .astro-code .token.function {
-    color: var(--code-token-function) !important;
-  }
-
-  .astro-code span[style*="color:#C3E88D"],
-  .astro-code .token.string {
-    color: var(--code-token-string) !important;
-  }
-
-  .astro-code span[style*="color:#C17E70"],
-  .astro-code .token.number {
-    color: var(--code-token-number) !important;
-  }
-
-  .astro-code span[style*="color:#5C6773"],
-  .astro-code .token.comment {
-    color: var(--code-token-comment) !important;
-    font-style: italic;
-  }
-
   /* Styles for Shiki transformers */
   /* https://shiki.style/packages/transformers */
   .astro-code {
@@ -170,7 +164,7 @@
       @apply relative inline-block w-full bg-red-500/20 before:absolute before:-left-3 before:text-red-500 before:content-['-'];
     }
     .line.highlighted {
-      @apply inline-block w-full bg-slate-400/20;
+      @apply inline-block w-full;
     }
     .highlighted-word {
       @apply rounded-sm border border-border px-0.5 py-px;
@@ -196,4 +190,20 @@
 
 .app-prose a > code {
   color: inherit;
+}
+
+/* Code block box. Unlayered so it beats the typography plugin's `pre`
+   padding and margins. The language label sits top-left inside the extra top
+   padding, clear of the copy button over the top-right corner. */
+.app-prose pre.astro-code {
+  padding: 1rem 0;
+  margin-block: 1.75rem;
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--code-border);
+  border-radius: 0.75rem;
+}
+
+.app-prose pre.astro-code[data-language]:not([data-language="plaintext"]):not([data-language="text"]) {
+  padding-top: 2.25rem;
 }

@@ -33,25 +33,7 @@ const difficultyColors = {
   Advanced: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
 };
 
-const titleGradients = [
-  "from-emerald-500 to-teal-500",
-  "from-amber-500 to-orange-500",
-  "from-violet-500 to-indigo-500",
-  "from-blue-500 to-cyan-500",
-  "from-sky-500 to-blue-500",
-];
-
-function getTitleGradient(slug: string): string {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = ((hash << 5) - hash) + slug.charCodeAt(i);
-    hash = hash & hash;
-  }
-  return titleGradients[Math.abs(hash) % titleGradients.length];
-}
-
-const titleGradient = getTitleGradient(id);
-const headerClass = `bg-gradient-to-r ${titleGradient} bg-clip-text text-transparent transition-all duration-300 group-hover:brightness-110`;
+const headerClass = "text-foreground transition-colors group-hover:text-accent";
 
 const headerProps = {
   style: { viewTransitionName: slugifyStr(title) },
@@ -60,7 +42,7 @@ const headerProps = {
 ---
 
 <li class="group reveal">
-  <article class="glass-card p-6 rounded-3xl h-full flex flex-col relative overflow-hidden group-hover:border-accent/30">
+  <article class="panel panel-interactive p-6 h-full flex flex-col relative overflow-hidden group-hover:border-accent/30">
     <div class="flex items-center justify-between gap-4 mb-4">
       <div class="flex flex-wrap gap-2">
         {difficulty && difficulty in difficultyColors && (
@@ -102,7 +84,7 @@ const headerProps = {
       <time class="text-[10px] font-bold text-secondary-foreground/50 uppercase tracking-widest" datetime={new Date(pubDatetime).toISOString()}>
         {new Date(pubDatetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
       </time>
-      <div class="size-8 rounded-full bg-accent/5 border border-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+      <div class="size-8 rounded-full bg-accent/5 border border-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
       </div>
     </div>
