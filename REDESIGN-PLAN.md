@@ -15,7 +15,7 @@ Three audiences, served without confusing them:
 | Color modes | Dark by default, light toggle. Delete `cyber` and `academic`. |
 | Scope | Redesign plus Astro 5 → 7 upgrade |
 | Homepage | Series and track first; `featured` stops driving layout |
-| Career timeline | Moves to `/about`; CV stays downloadable |
+| Career timeline | Stays on the homepage (owner request, P5); also on `/about`. CV stays downloadable |
 | Not doing | Framework rewrite, backend or accounts, custom search engine, heavy animation, Sätteri migration, analytics dashboards |
 
 ## Content model

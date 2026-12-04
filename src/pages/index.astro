@@ -12,6 +12,8 @@ import { getPostPath } from "@/utils/getPath";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SOCIALS } from "@/constants";
 import { TRACKS } from "@/data/tracks";
+import { CAREER } from "@/data/career";
+import OrgIcon from "@/components/OrgIcon.astro";
 
 const posts = (await getCollection("blog")).filter(postFilter);
 const sorted = getSortedPosts(posts);
@@ -138,6 +140,36 @@ const focus = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <!-- Career timeline -->
+    <section id="timeline" class="reveal !px-0 pt-24">
+      <div class="mb-12 text-center">
+        <p class="label">Career</p>
+        <h2 class="mt-1 text-3xl font-semibold text-foreground sm:text-4xl">Career timeline</h2>
+        <div class="mt-4 flex justify-center"><div class="h-px w-24 bg-accent"></div></div>
+      </div>
+      <div class="relative">
+      <div aria-hidden="true" class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-border sm:block"></div>
+      <ol class="relative space-y-10">
+        {CAREER.map((item, index) => (
+          <li class={`relative flex flex-col items-start gap-6 sm:items-center sm:gap-8 ${index % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"}`}>
+            <div class="w-full flex-1 sm:w-auto">
+              <div class={`panel p-6 ${index % 2 !== 0 ? "sm:text-right" : ""}`}>
+                <span class="label !text-accent">{item.meta}</span>
+                <h3 class="mt-2 text-xl font-semibold text-foreground">{item.title}</h3>
+                <p class="mb-3 text-sm font-medium text-secondary-foreground">{item.subtitle}</p>
+                <p class="text-sm leading-relaxed text-secondary-foreground">{item.description}</p>
+              </div>
+            </div>
+            <div class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl border border-accent/60 bg-background">
+              <OrgIcon name={item.icon} size={28} />
+            </div>
+            <div class="hidden flex-1 sm:block"></div>
+          </li>
+        ))}
+      </ol>
+      </div>
     </section>
 
     <!-- Latest writing -->
