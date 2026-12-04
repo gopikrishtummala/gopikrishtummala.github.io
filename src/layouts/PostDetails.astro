@@ -311,6 +311,18 @@ const layoutProps = {
   }
 </script>
 
+<script>
+  import { watchArticle } from "@/scripts/progress";
+
+  // Record the post as read (in this browser only) once most of it is seen.
+  let stop: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    stop?.();
+    const article = document.querySelector<HTMLElement>("#article");
+    stop = article ? watchArticle(article, location.pathname) : undefined;
+  });
+</script>
+
 <style>
   /* Article body plus a sticky table-of-contents rail on wide screens. */
   .article-wrapper {

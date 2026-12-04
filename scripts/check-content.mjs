@@ -13,6 +13,8 @@
  *   - A post's track matches the track its series belongs to.
  *   - Every track has at least one post, so no /learn page is empty.
  *   - No two posts resolve to the same URL.
+ *   - Every cheatsheet page is listed in src/data/cheatsheets.ts with a valid
+ *     track (or null), and every listed sheet has a page.
  *
  * Exit code 1 on any error, so the build stops.
  * Needs Node >= 22.18 (it imports the .ts data files with type stripping).
@@ -22,6 +24,7 @@ import { join, relative, sep } from "node:path";
 import { parse } from "yaml";
 import { TRACKS } from "../src/data/tracks.ts";
 import { SERIES } from "../src/data/series.ts";
+import { CHEATSHEETS } from "../src/data/cheatsheets.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const BLOG = join(ROOT, "src", "data", "blog");
@@ -141,6 +144,23 @@ for (const { rel } of posts) {
   routes.set(r, rel);
 }
 
+// Cheatsheets.
+const SHEET_DIR = join(ROOT, "src", "pages", "cheatsheets");
+const sheetFiles = new Set(
+  readdirSync(SHEET_DIR).filter(f => f.endsWith(".md")).map(f => f.replace(/\.md$/, ""))
+);
+const trackIds = new Set(TRACKS.map(t => t.id));
+const listed = new Set();
+for (const c of CHEATSHEETS) {
+  if (listed.has(c.id)) errors.push(`cheatsheet "${c.id}": listed twice in src/data/cheatsheets.ts`);
+  listed.add(c.id);
+  if (!sheetFiles.has(c.id)) errors.push(`cheatsheet "${c.id}": listed but src/pages/cheatsheets/${c.id}.md does not exist`);
+  if (c.track !== null && !trackIds.has(c.track)) errors.push(`cheatsheet "${c.id}": unknown track "${c.track}"`);
+}
+for (const f of sheetFiles) {
+  if (!listed.has(f)) errors.push(`cheatsheet "${f}": page exists but is not listed in src/data/cheatsheets.ts`);
+}
+
 const unique = [...new Set(errors)];
 if (unique.length) {
   console.error(`check-content: ${unique.length} problem(s)\n`);
@@ -148,5 +168,5 @@ if (unique.length) {
   process.exit(1);
 }
 console.log(
-  `check-content: ${posts.length} posts, ${SERIES.length} series, ${TRACKS.length} tracks OK`
+  `check-content: ${posts.length} posts, ${SERIES.length} series, ${TRACKS.length} tracks, ${CHEATSHEETS.length} cheatsheets OK`
 );

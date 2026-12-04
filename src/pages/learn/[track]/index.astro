@@ -7,11 +7,12 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
+import postFilter from "@/utils/postFilter";
 import { getSeriesGroups } from "@/utils/getPostsByTrack";
 import { getPostPath } from "@/utils/getPath";
 import { TRACKS, renderPathStep, type TrackDef } from "@/data/tracks";
+import { getCheatsheetsForTrack } from "@/data/cheatsheets";
 import { SITE } from "@/config";
 
 export function getStaticPaths() {
@@ -20,37 +21,47 @@ export function getStaticPaths() {
 
 const { info } = Astro.props as { info: TrackDef };
 const track = info.name;
-const posts = await getCollection("blog");
+const posts = (await getCollection("blog")).filter(postFilter);
 const inTrack = posts.filter(p => p.data.track === track);
 const groups = getSeriesGroups(inTrack, track);
 const standalone = getSortedPosts(inTrack.filter(p => !p.data.series_id));
-const total = groups.reduce((n, g) => n + g.parts.length + (g.hub ? 1 : 0), 0) + standalone.length;
+const sheets = getCheatsheetsForTrack(info.id);
+const trackPaths = inTrack.map(p => getPostPath(p));
+const minutes = inTrack.reduce((n, p) => n + (p.data.estimated_read_time ?? 0), 0);
 ---
 
 <Layout title={`${info.title} | ${SITE.title}`} description={info.description}>
   <Header />
   <main id="main-content" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
-    <section class="pt-16">
-      <div class="mb-8">
-        <LinkButton href="/" class="mb-6">← Back to Home</LinkButton>
-        <h1 class="text-4xl font-semibold leading-tight sm:text-5xl">
-          <span>
-            {info.title}
-          </span>
-        </h1>
-        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-secondary-foreground/70">
-          {info.subtitle}
-        </p>
-        <p class="mt-4 max-w-3xl text-base leading-relaxed text-secondary-foreground sm:text-lg">
-          {info.description}
-        </p>
-        <p class="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-secondary-foreground">
-          {total} posts · {groups.length} series
-        </p>
+    <section class="!px-0 pt-12">
+      <nav aria-label="Breadcrumb" class="label mb-6">
+        <a href="/" class="hover:text-accent">Home</a> / <span>Learn</span> / <span class="text-foreground">{info.name}</span>
+      </nav>
+      <div class="flex items-start gap-4">
+        <span aria-hidden="true" class="text-4xl">{info.icon}</span>
+        <div>
+          <h1 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{info.title}</h1>
+          <p class="label mt-2">{info.subtitle}</p>
+        </div>
       </div>
+      <p class="mt-6 max-w-3xl text-base leading-relaxed text-secondary-foreground sm:text-lg">
+        {info.description}
+      </p>
+      <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+        <div><dt class="label">Posts</dt><dd class="readout text-2xl">{inTrack.length}</dd></div>
+        <div><dt class="label">Series</dt><dd class="readout text-2xl">{groups.length}</dd></div>
+        {minutes > 0 && <div><dt class="label">Reading</dt><dd class="readout text-2xl">{Math.round(minutes / 60)}<span class="text-base text-secondary-foreground"> h</span></dd></div>}
+        <div id="track-progress" hidden data-paths={JSON.stringify(trackPaths)}>
+          <dt class="label">Read</dt>
+          <dd class="readout text-2xl"><span id="track-progress-count">0</span><span class="text-base text-secondary-foreground"> / {inTrack.length}</span></dd>
+        </div>
+      </dl>
+      <button id="reset-progress" type="button" hidden class="mt-3 text-xs text-secondary-foreground underline hover:text-accent">
+        Reset reading progress for this track
+      </button>
 
       {info.id === "agentic-ai" && (
-        <div class="mb-8 overflow-hidden rounded-3xl border border-border bg-element/70 shadow-lg">
+        <div class="mt-8 overflow-hidden rounded-2xl border border-border">
           <Image
             src={agenticAiCover}
             alt="Agentic AI course cover"
@@ -61,14 +72,12 @@ const total = groups.reduce((n, g) => n + g.parts.length + (g.hub ? 1 : 0), 0) +
         </div>
       )}
 
-      <div class="rounded-3xl border border-accent/20 bg-accent/5 p-6 shadow-sm">
-        <h2 class="mb-5 text-sm font-bold uppercase tracking-widest text-accent">Suggested learning path</h2>
+      <div class="panel mt-8 p-6">
+        <h2 class="label mb-4 !text-accent">Suggested learning path</h2>
         <ol class="space-y-3 text-sm text-secondary-foreground">
           {info.path.map((step, i) => (
             <li class="flex items-start gap-4">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-accent-foreground shadow-sm">
-                {i + 1}
-              </span>
+              <span class="readout mt-0.5 w-6 shrink-0 text-sm !text-accent">{String(i + 1).padStart(2, "0")}</span>
               <span set:html={renderPathStep(step)} class="leading-relaxed" />
             </li>
           ))}
@@ -76,58 +85,96 @@ const total = groups.reduce((n, g) => n + g.parts.length + (g.hub ? 1 : 0), 0) +
       </div>
     </section>
 
-    {groups.map(group => (
-      <>
-        <Hr />
-        <section class="pt-12" id={`series-${group.series.id}`}>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Series</p>
-          <h2 class="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">{group.series.title}</h2>
-          <p class="mt-2 max-w-3xl text-sm text-secondary-foreground sm:text-base">
-            {group.series.description}
-          </p>
-          {group.hub && (
-            <a
-              href={getPostPath(group.hub)}
-              class="mt-6 flex items-center gap-4 rounded-2xl border border-accent/40 bg-accent/5 p-4 transition hover:border-accent"
-            >
-              <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Start here</span>
-              <span class="font-medium text-foreground">{group.hub.data.title}</span>
-            </a>
-          )}
-          <ol class="mt-6 space-y-2 border-l border-border pl-0">
-            {group.parts.map(post => (
-              <li class="relative">
-                <a
-                  href={getPostPath(post)}
-                  class="group -ml-px flex items-baseline gap-4 border-l-2 border-transparent py-2 pl-5 transition hover:border-accent"
-                >
-                  <span class="w-8 shrink-0 font-mono text-sm text-secondary-foreground group-hover:text-accent">
-                    {String(post.data.series_order).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span class="block font-medium text-foreground group-hover:text-accent">{post.data.title}</span>
-                    <span class="mt-1 line-clamp-2 block text-sm text-secondary-foreground">{post.data.description}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </>
-    ))}
+    {groups.map(group => {
+      const all = [...(group.hub ? [group.hub] : []), ...group.parts];
+      const start = all[0];
+      return (
+        <>
+          <Hr />
+          <section class="!px-0 pt-12" id={`series-${group.series.id}`}>
+            <p class="label !text-accent">Series · {group.parts.length} parts</p>
+            <h2 class="mt-1 text-2xl font-semibold text-foreground sm:text-3xl">{group.series.title}</h2>
+            <p class="mt-2 max-w-3xl text-sm text-secondary-foreground sm:text-base">{group.series.description}</p>
+
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 class="label mb-2">Before you start</h3>
+                <ul class="space-y-1.5 text-sm text-secondary-foreground">
+                  {group.series.prerequisites.map(p => <li class="flex gap-2"><span aria-hidden="true" class="text-accent">·</span>{p}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3 class="label mb-2">You'll be able to</h3>
+                <ul class="space-y-1.5 text-sm text-secondary-foreground">
+                  {group.series.outcomes.map(o => <li class="flex gap-2"><span aria-hidden="true" class="text-accent">✓</span>{o}</li>)}
+                </ul>
+              </div>
+            </div>
+
+            {start && (
+              <a href={getPostPath(start)} class="btn-primary mt-6 text-sm" data-series-start={JSON.stringify(all.map(p => getPostPath(p)))}>
+                <span class="start-label">Start with {group.hub ? "the overview" : "Part 1"}</span>
+              </a>
+            )}
+
+            <ol class="mt-6 divide-y divide-border rounded-2xl border border-border bg-element">
+              {all.map(post => {
+                const order = post.data.series_order ?? 0;
+                return (
+                  <li>
+                    <a href={getPostPath(post)} data-post-path={getPostPath(post)} class="group flex items-start gap-4 p-4 transition hover:bg-secondary">
+                      <span class="readout w-8 shrink-0 pt-0.5 text-sm !text-secondary-foreground group-hover:!text-accent">
+                        {order === 0 ? "00" : String(order).padStart(2, "0")}
+                      </span>
+                      <span class="min-w-0 flex-1">
+                        <span class="block font-medium text-foreground group-hover:text-accent">
+                          {order === 0 && <span class="label me-2 !text-accent">Overview</span>}
+                          {post.data.title}
+                        </span>
+                        <span class="mt-1 line-clamp-2 block text-sm text-secondary-foreground">{post.data.description}</span>
+                      </span>
+                      <span class="flex shrink-0 flex-col items-end gap-1 pt-0.5">
+                        {post.data.estimated_read_time && <span class="label !text-[0.65rem]">{post.data.estimated_read_time} min</span>}
+                        <span class="read-mark label hidden !text-[0.65rem] !text-accent">✓ Read</span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </>
+      );
+    })}
 
     {standalone.length > 0 && (
       <>
         <Hr />
-        <section class="pt-12">
+        <section class="!px-0 pt-12">
           <h2 class="text-2xl font-semibold text-foreground sm:text-3xl">
             {groups.length > 0 ? "More in this track" : "All posts in this track"}
           </h2>
-          <p class="mt-2 text-sm text-secondary-foreground sm:text-base">
-            Standalone posts, newest first.
-          </p>
+          <p class="mt-2 text-sm text-secondary-foreground sm:text-base">Standalone posts, newest first.</p>
           <ul class="mt-8 grid gap-6 md:grid-cols-2">
             {standalone.map(data => <Card variant="h3" {...data} />)}
+          </ul>
+        </section>
+      </>
+    )}
+
+    {sheets.length > 0 && (
+      <>
+        <Hr />
+        <section class="!px-0 pt-12">
+          <h2 class="text-2xl font-semibold text-foreground">Related cheatsheets</h2>
+          <p class="mt-2 text-sm text-secondary-foreground">Two-minute refreshers on the same ideas.</p>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {sheets.map(c => (
+              <li class="panel panel-interactive relative p-5">
+                <a href={`/cheatsheets/${c.id}`} class="font-semibold text-foreground after:absolute after:inset-0 after:content-[''] hover:text-accent">{c.title}</a>
+                <p class="mt-1 text-sm text-secondary-foreground">{c.description}</p>
+              </li>
+            ))}
           </ul>
         </section>
       </>
@@ -135,3 +182,46 @@ const total = groups.reduce((n, g) => n + g.parts.length + (g.hub ? 1 : 0), 0) +
   </main>
   <Footer />
 </Layout>
+
+<script>
+  import { getRead, isRead, clearRead } from "@/scripts/progress";
+
+  function showTrackProgress() {
+    const box = document.querySelector<HTMLElement>("#track-progress");
+    if (!box) return;
+    const paths: string[] = JSON.parse(box.dataset.paths ?? "[]");
+    const read = getRead();
+    const done = paths.filter(p => isRead(read, p));
+    const reset = document.querySelector<HTMLButtonElement>("#reset-progress")!;
+
+    box.hidden = done.length === 0;
+    reset.hidden = done.length === 0;
+    document.querySelector("#track-progress-count")!.textContent = String(done.length);
+
+    document.querySelectorAll<HTMLElement>("[data-post-path]").forEach(a => {
+      a.querySelector(".read-mark")?.classList.toggle("hidden", !isRead(read, a.dataset.postPath!));
+    });
+
+    // "Start" becomes "Continue" at the first unread post of a series.
+    document.querySelectorAll<HTMLAnchorElement>("[data-series-start]").forEach(btn => {
+      const order: string[] = JSON.parse(btn.dataset.seriesStart!);
+      const label = btn.querySelector(".start-label")!;
+      const doneHere = order.filter(p => isRead(read, p)).length;
+      const next = order.find(p => !isRead(read, p));
+      if (doneHere > 0 && next) {
+        btn.href = next;
+        label.textContent = `Continue · ${doneHere} of ${order.length} read`;
+      } else if (doneHere === order.length && order.length) {
+        label.textContent = "Series complete · read again";
+      }
+    });
+
+    reset.onclick = () => {
+      clearRead(paths);
+      showTrackProgress();
+      location.reload();
+    };
+  }
+
+  document.addEventListener("astro:page-load", showTrackProgress);
+</script>

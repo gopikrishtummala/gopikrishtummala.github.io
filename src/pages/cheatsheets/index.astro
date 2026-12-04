@@ -3,62 +3,9 @@ import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import { CHEATSHEET_GROUPS } from "@/data/cheatsheets";
+import { getTrackById } from "@/data/tracks";
 import { SITE } from "@/config";
-
-const groups = [
-  {
-    name: "Foundations",
-    sheets: [
-      { id: "intro-to-ml", title: "ML Foundations", description: "Learning paradigms, generalization, overfitting, bias-variance, leakage" },
-      { id: "stats-learning-theory", title: "Probability, Stats & Learning Theory", description: "Bayes, MLE vs MAP, p-values, A/B tests, entropy, calibration" },
-      { id: "data-evaluation", title: "Data & Evaluation", description: "Scaling, imbalance, precision vs recall, ROC vs PR, drift" },
-      { id: "optimization-ml", title: "Optimization", description: "Gradient descent, backprop, Adam, learning rates, debugging training" },
-    ],
-  },
-  {
-    name: "Classical ML",
-    sheets: [
-      { id: "classical-supervised", title: "Classical Supervised Learning", description: "Linear and logistic regression, k-NN, Naive Bayes, trees" },
-      { id: "advanced-classical", title: "SVMs & Bayesian Methods", description: "Margins, kernels, priors, Gaussian processes, MCMC" },
-      { id: "ensemble-methods", title: "Trees & Ensembles", description: "Random forests, boosting, XGBoost, LightGBM, CatBoost" },
-      { id: "unsupervised-learning", title: "Unsupervised Learning", description: "Clustering, PCA, t-SNE / UMAP, anomaly detection" },
-      { id: "probabilistic-graphical", title: "Probabilistic & Graphical Models", description: "Bayesian networks, EM, HMMs, Kalman filters" },
-    ],
-  },
-  {
-    name: "Deep Learning",
-    sheets: [
-      { id: "modern-deep-learning", title: "Deep Learning", description: "Activations, normalization, residuals, CNNs, RNNs, embeddings" },
-      { id: "computer-vision", title: "Computer Vision", description: "CNNs, ViT, detection, segmentation, 3D, CLIP" },
-      { id: "modern-topics", title: "Learning Paradigms", description: "Self-supervised, transfer, few-shot, federated, continual learning" },
-    ],
-  },
-  {
-    name: "LLMs & Generative AI",
-    sheets: [
-      { id: "transformers-llms", title: "Transformers & LLMs", description: "Attention, tokenization, scaling, decoding, KV cache, MoE" },
-      { id: "post-training", title: "Post-Training & Alignment", description: "SFT, LoRA, RLHF, DPO, GRPO, distillation, prompting" },
-      { id: "retrieval-rag", title: "Embeddings, Search & RAG", description: "Vector search, hybrid search, reranking, chunking" },
-      { id: "agents", title: "Agents", description: "Agent loop, tools, MCP, memory, harnesses, failure modes" },
-      { id: "generative-models", title: "Generative Models", description: "VAEs, GANs, diffusion, guidance, flow matching" },
-    ],
-  },
-  {
-    name: "Acting in the World",
-    sheets: [
-      { id: "reinforcement-learning", title: "Reinforcement Learning", description: "Value functions, Q-learning, policy gradients, PPO" },
-      { id: "autonomous-driving", title: "Autonomous Driving", description: "Sensors, localization, perception, prediction, planning" },
-    ],
-  },
-  {
-    name: "Production & Practice",
-    sheets: [
-      { id: "scaling-production", title: "Scaling & Production ML", description: "Parallelism, quantization, serving, monitoring, MLOps" },
-      { id: "interpretability-fairness", title: "Interpretability & Fairness", description: "SHAP, counterfactuals, fairness definitions" },
-      { id: "project-research-skills", title: "Project & Research Skills", description: "Framing, baselines, ablations, error analysis" },
-    ],
-  },
-];
 ---
 
 <Layout title={`Cheatsheets | ${SITE.title}`}>
@@ -67,32 +14,31 @@ const groups = [
     pageTitle="Cheatsheets"
     pageDesc="Quick refreshers for people who already work in ML: each concept's intuition, trade-offs and gotchas in about two minutes, with links to the full posts."
   >
-    {groups.map((g) => (
-      <section class="cheatsheet-group">
-        <h2 class="text-lg font-semibold">{g.name}</h2>
-        <ul class="cheatsheet-list">
-          {g.sheets.map((c) => (
-            <li>
-              <a href={`/cheatsheets/${c.id}`} class="font-semibold underline">{c.title}</a>
-              <span class="text-secondary-foreground"> — {c.description}</span>
-            </li>
-          ))}
+    {CHEATSHEET_GROUPS.map(g => (
+      <section class="!px-0 pb-10">
+        <h2 class="label mb-4">{g.name}</h2>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {g.sheets.map(c => {
+            const track = c.track ? getTrackById(c.track) : undefined;
+            return (
+              <li class="panel panel-interactive relative flex flex-col p-5">
+                <h3 class="text-base font-semibold text-foreground">
+                  <a href={`/cheatsheets/${c.id}`} class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+                    {c.title}
+                  </a>
+                </h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">{c.description}</p>
+                {track && (
+                  <a href={`/learn/${track.id}`} class="label relative z-10 mt-4 self-start !text-[0.65rem] hover:!text-accent">
+                    {track.name} track →
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))}
   </Main>
   <Footer />
 </Layout>
-
-<style>
-  .cheatsheet-group {
-    margin-bottom: 1.25rem;
-  }
-  .cheatsheet-list {
-    list-style: disc;
-    padding-left: 1.25rem;
-  }
-  .cheatsheet-list li {
-    margin: 0.35rem 0;
-  }
-</style>

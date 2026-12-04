@@ -1,0 +1,21 @@
+---
+import OrgIcon from "./OrgIcon.astro";
+import { CAREER } from "@/data/career";
+---
+
+<section aria-labelledby="career-heading" class="not-prose mt-16 !px-0">
+  <h2 id="career-heading" class="text-2xl font-semibold text-foreground">Career timeline</h2>
+  <ol class="relative mt-8 space-y-6 border-s border-border ps-8">
+    {CAREER.map(item => (
+      <li class="relative">
+        <span class="absolute -start-[3.15rem] top-1 flex size-9 items-center justify-center rounded-xl border border-border bg-background">
+          <OrgIcon name={item.icon} size={22} />
+        </span>
+        <p class="label !text-accent">{item.meta}</p>
+        <h3 class="mt-1 text-lg font-semibold text-foreground">{item.title}</h3>
+        <p class="text-sm font-medium text-secondary-foreground">{item.subtitle}</p>
+        <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">{item.description}</p>
+      </li>
+    ))}
+  </ol>
+</section>

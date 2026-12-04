@@ -1,0 +1,194 @@
+---
+/**
+ * Ctrl+K / Cmd+K search overlay on the site's Pagefind index.
+ *
+ * Uses Pagefind's JS API (not its default UI) so results can be grouped
+ * (Posts, Cheatsheets, Pages) and driven from the keyboard:
+ * Up/Down to move, Enter to open, Escape to close. Pagefind loads on first
+ * open, so pages that never search never download it.
+ *
+ * The index exists only after `pnpm build`; in `astro dev` the overlay says so.
+ */
+---
+
+<dialog
+  id="search-dialog"
+  aria-label="Search the site"
+  class="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-2rem))] max-w-none rounded-2xl border border-border bg-background p-0 text-foreground shadow-[var(--shadow-xl-soft)] backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+>
+  <div class="flex items-center gap-3 border-b border-border px-4">
+    <svg class="size-4 shrink-0 text-secondary-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    <input
+      id="search-input"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Search posts and cheatsheets"
+      aria-controls="search-results"
+      aria-autocomplete="list"
+      role="combobox"
+      aria-expanded="false"
+      class="h-14 w-full bg-transparent text-base text-foreground placeholder:text-secondary-foreground focus:outline-none"
+    />
+    <kbd class="rounded border border-border px-1.5 font-mono text-[0.65rem] text-secondary-foreground">Esc</kbd>
+  </div>
+  <div id="search-results" role="listbox" aria-label="Results" class="max-h-[60vh] overflow-y-auto p-2"></div>
+  <p id="search-status" class="px-4 pb-3 text-xs text-secondary-foreground" aria-live="polite"></p>
+</dialog>
+
+<style>
+  @reference "../styles/global.css";
+
+  #search-results :global(mark) {
+    @apply rounded-sm bg-accent-soft px-0.5 text-foreground;
+  }
+
+  #search-results :global([aria-selected="true"]) {
+    @apply bg-accent-soft;
+  }
+</style>
+
+<script>
+  type Result = { url: string; title: string; excerpt: string; group: string };
+  type Pagefind = {
+    init: () => Promise<void>;
+    debouncedSearch: (q: string, opts?: object, ms?: number) => Promise<{
+      results: { data: () => Promise<{ url: string; meta: { title?: string }; excerpt: string }> }[];
+    } | null>;
+  };
+
+  let pagefind: Pagefind | null = null;
+  let active = -1;
+  let items: HTMLAnchorElement[] = [];
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+
+  async function loadPagefind() {
+    if (pagefind) return pagefind;
+    // Built by `pagefind --site dist`; not a Vite module.
+    const path = "/pagefind/pagefind.js";
+    pagefind = (await import(/* @vite-ignore */ path)) as Pagefind;
+    await pagefind.init();
+    return pagefind;
+  }
+
+  const groupOf = (url: string) =>
+    url.startsWith("/posts/") ? "Posts" : url.startsWith("/cheatsheets/") ? "Cheatsheets" : "Pages";
+
+  function escapeHtml(s: string) {
+    return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  }
+
+  function render(results: Result[], query: string) {
+    const box = $("#search-results")!;
+    const status = $("#search-status")!;
+    const input = $<HTMLInputElement>("#search-input")!;
+    box.innerHTML = "";
+    items = [];
+    active = -1;
+
+    if (!query) {
+      status.textContent = "";
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    status.textContent = results.length
+      ? `${results.length} result${results.length === 1 ? "" : "s"}`
+      : "No results";
+    input.setAttribute("aria-expanded", String(results.length > 0));
+
+    for (const group of ["Posts", "Cheatsheets", "Pages"]) {
+      const inGroup = results.filter(r => r.group === group);
+      if (!inGroup.length) continue;
+      const heading = document.createElement("p");
+      heading.className = "label px-3 pb-1 pt-3";
+      heading.textContent = group;
+      box.appendChild(heading);
+      for (const r of inGroup) {
+        const a = document.createElement("a");
+        a.href = r.url;
+        a.id = `search-opt-${items.length}`;
+        a.setAttribute("role", "option");
+        a.className = "block rounded-xl px-3 py-2.5 transition hover:bg-secondary";
+        // Pagefind excerpts contain only <mark> tags around matched words.
+        a.innerHTML = `<span class="block font-medium text-foreground">${escapeHtml(r.title)}</span><span class="mt-0.5 line-clamp-2 block text-sm text-secondary-foreground">${r.excerpt}</span>`;
+        box.appendChild(a);
+        items.push(a);
+      }
+    }
+    if (items.length) select(0);
+  }
+
+  function select(i: number) {
+    items[active]?.setAttribute("aria-selected", "false");
+    active = (i + items.length) % items.length;
+    const el = items[active];
+    el.setAttribute("aria-selected", "true");
+    el.scrollIntoView({ block: "nearest" });
+    $("#search-input")?.setAttribute("aria-activedescendant", el.id);
+  }
+
+  async function onInput() {
+    const input = $<HTMLInputElement>("#search-input")!;
+    const query = input.value.trim();
+    if (!query) return render([], "");
+    try {
+      const pf = await loadPagefind();
+      const search = await pf.debouncedSearch(query, {}, 150);
+      if (search === null) return; // superseded by a newer keystroke
+      const data = await Promise.all(search.results.slice(0, 12).map(r => r.data()));
+      if (input.value.trim() !== query) return;
+      render(
+        data.map(d => {
+          const url = d.url.replace(/\.html$/, "").replace(/\/index$/, "/");
+          return { url, title: d.meta.title ?? url, excerpt: d.excerpt, group: groupOf(url) };
+        }),
+        query
+      );
+    } catch {
+      $("#search-status")!.textContent =
+        "Search is not available here (the index is built by pnpm build).";
+    }
+  }
+
+  function open() {
+    const dialog = $<HTMLDialogElement>("#search-dialog");
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    const input = $<HTMLInputElement>("#search-input")!;
+    input.select();
+    void loadPagefind().catch(() => {});
+  }
+
+  function initSearchModal() {
+    const dialog = $<HTMLDialogElement>("#search-dialog");
+    const input = $<HTMLInputElement>("#search-input");
+    if (!dialog || !input) return;
+
+    $("#search-btn")?.addEventListener("click", open);
+    input.addEventListener("input", () => void onInput());
+    input.addEventListener("keydown", e => {
+      if (!items.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); select(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); select(active - 1); }
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); items[active].click(); }
+    });
+    // Click on the backdrop (the dialog element itself) closes it.
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => { input.value = ""; render([], ""); });
+  }
+
+  // Global shortcut, registered once (the document persists across view transitions).
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      open();
+    } else if (e.key === "/" && !(e.target as HTMLElement)?.closest("input, textarea, [contenteditable]")) {
+      e.preventDefault();
+      open();
+    }
+  });
+  // Close before navigating away so the dialog never persists into the next page.
+  document.addEventListener("astro:before-preparation", () => $<HTMLDialogElement>("#search-dialog")?.close());
+  document.addEventListener("astro:page-load", initSearchModal);
+</script>

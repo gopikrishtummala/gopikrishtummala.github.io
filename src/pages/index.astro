@@ -4,324 +4,201 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import Card from "@/components/Card.astro";
-import Hr from "@/components/Hr.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import IconRss from "@/assets/icons/IconRss.svg";
+import postFilter from "@/utils/postFilter";
+import { getSeriesGroups } from "@/utils/getPostsByTrack";
+import { getPostPath } from "@/utils/getPath";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import OrgIcon from "@/components/OrgIcon.astro";
-import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
 import { TRACKS } from "@/data/tracks";
 
-const posts = await getCollection("blog");
+const posts = (await getCollection("blog")).filter(postFilter);
+const sorted = getSortedPosts(posts);
+const latest = sorted.slice(0, 3);
 
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const cheatsheetCount = Object.keys(import.meta.glob("./cheatsheets/*.md")).length;
 
-const timeline = [
+// Each track card: real counts, and one "Start learning" link to the first
+// post a newcomer should read (the first series' hub or part 1).
+const trackCards = TRACKS.map(track => {
+  const inTrack = posts.filter(p => p.data.track === track.name);
+  const groups = getSeriesGroups(inTrack, track.name);
+  const first = groups[0];
+  const start = first?.hub ?? first?.parts[0] ?? getSortedPosts(inTrack)[0];
+  return {
+    track,
+    postCount: inTrack.length,
+    seriesCount: groups.length,
+    start: start ? getPostPath(start) : `/learn/${track.id}`,
+    paths: inTrack.map(p => getPostPath(p)),
+  };
+});
+
+const stats = [
+  { value: posts.length, label: "Articles" },
+  { value: TRACKS.length, label: "Learning tracks" },
+  { value: cheatsheetCount, label: "Cheatsheets" },
+];
+
+const focus = [
   {
-    title: "Staff Machine Learning Engineer",
-    subtitle: "Latitude AI · Autonomous Driving",
-    meta: "2026 — Present",
-    icon: "latitude" as const,
-    description:
-      "Responsible for the training ecosystem powering Ford's vision and behavioral prediction models for autonomous driving.",
+    title: "Training infrastructure for autonomous driving",
+    body: "Data, dataloaders and distributed training for vision and behavior prediction models at Latitude AI.",
+    href: "/learn/mlops",
+    link: "The MLOps track",
   },
   {
-    title: "Staff Machine Learning Engineer",
-    subtitle: "Adobe · Creative Cloud & Firefly",
-    meta: "2024 — 2026",
-    icon: "adobe" as const,
-    description:
-      "Led large-scale data pipelines, training infrastructure, and responsible generative AI initiatives that power Firefly and Creative Cloud surfaces.",
+    title: "Knowing when a model is actually better",
+    body: "Evaluation sets, LLM judges, error bars and the traps that make a worse model look good.",
+    href: "/posts/generative-ai/llm-evaluation-is-it-actually-better",
+    link: "LLM evaluation",
   },
   {
-    title: "Software Engineer, Prediction",
-    subtitle: "Autonomous Vehicle Systems",
-    meta: "2022 — 2024",
-    icon: "zoox" as const,
-    description:
-      "Shipped multi-agent prediction models for L3/L4/L5 autonomous vehicle fleets and co-designed the training framework and dataloaders that kept the stack fed with fresh data.",
-  },
-  {
-    title: "Senior Systems Engineer",
-    subtitle: "Qualcomm Research",
-    meta: "2018 — 2022",
-    icon: "qualcomm" as const,
-    description:
-      "Led prediction for Qualcomm's L3 highway autonomous driving stack—owning forecasting models, simulation harnesses, and post-drive analytics. Earlier built integration and test automation for the stack.",
-  },
-  {
-    title: "Graduated from The Ohio State University",
-    subtitle: "Ph.D. Computer Science & Engineering",
-    meta: "2018",
-    icon: "osu" as const,
-    description:
-      "Dissertation on collaborative perception and behavior prediction for intelligent transportation systems.",
-  },
-  {
-    title: "Research Intern",
-    subtitle: "Microsoft Research",
-    meta: "2016",
-    icon: "microsoft" as const,
-    description:
-      "Designed AutoCalib—large-scale traffic camera calibration with <10% speed error—in Microsoft's video analytics platform.",
-  },
-  {
-    title: "Graduate Research Assistant",
-    subtitle: "The Ohio State University",
-    meta: "2013 — 2018",
-    icon: "osu" as const,
-    description:
-      "Built SmartDashCam, Soft-Swipe, RoadView, and RoadMap; taught introductory programming; collaborated with Honda on live calibration and lane-level localization.",
-  },
-  {
-    title: "Software Analyst",
-    subtitle: "Standard Chartered Bank",
-    meta: "2012 — 2013",
-    icon: "standard-chartered" as const,
-    description:
-      "Developed reporting systems and automation scripts for global private banking infrastructure.",
-  },
-  {
-    title: "Project Intern",
-    subtitle: "Tata Elxsi",
-    meta: "2011",
-    icon: "tata-elxsi" as const,
-    description:
-      "Optimized LTE PDCCH blind decoding algorithms and explored DSP-based radio prototyping.",
-  },
-  {
-    title: "B.Tech Electrical Engineering & Minor in Mathematics",
-    subtitle: "Indian Institute of Technology Madras",
-    meta: "2008 — 2012",
-    icon: "iit-madras" as const,
-    description:
-      "Graduated with honors; led hostel council committees.",
+    title: "The code around the model",
+    body: "Agent harnesses: the loops, tools and checks that turn a model into a system that does work.",
+    href: "/posts/agentic-ai/agent-harness-engineering",
+    link: "Agent harness engineering",
   },
 ];
 ---
 
 <Layout>
   <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8"
-  >
-    <section
-      id="hero"
-      class="relative overflow-hidden rounded-2xl border border-border bg-element p-8 backdrop-blur-md sm:p-12 lg:p-16"
-    >
-      
-      <div class="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div class="max-w-2xl space-y-8 reveal visible">
-          <div class="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-accent">
-            <span class="relative flex h-2 w-2">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:hidden"></span>
-              <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
-            </span>
-            Available for collaborations
-          </div>
-          
-          <h1 class="text-4xl font-semibold leading-[1.1] sm:text-6xl tracking-tight">
-            <span class="block text-foreground mb-2">Architecting</span>
-            <span class="text-accent">
-              Future Intelligence.
-            </span>
+  <main id="main-content" data-layout="index" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+    <!-- Hero -->
+    <section id="hero" class="!px-0 pt-12 sm:pt-16">
+      <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div class="max-w-2xl">
+          <p class="label !text-accent">Staff ML Engineer · Ph.D. Computer Vision</p>
+          <h1 class="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
+            How machine learning systems actually work.
           </h1>
-          
-          <p class="text-lg leading-relaxed text-secondary-foreground/90 sm:text-xl max-w-xl">
-            Staff ML Engineer at <span class="text-foreground font-bold">Latitude AI</span>, powering Ford's vision and behavioral prediction models.
-            Ph.D. in Computer Vision. Bridging the gap between
-            <span class="text-accent font-medium">Deep Research</span> and <span class="text-accent font-medium">Production Systems</span>.
+          <p class="mt-6 text-lg leading-relaxed text-secondary-foreground">
+            I'm Gopi Krishna Tummala. I work on the training ecosystem behind Ford's vision
+            and behavior prediction models at <span class="font-semibold text-foreground">Latitude AI</span>.
+            Here I write intuition-first guides, from how cameras form images to how GPUs serve models.
           </p>
-          
-          <div class="flex flex-wrap gap-4 pt-4">
-            <a href="/about" class="btn-primary">About My Work</a>
-            <LinkButton href="/posts" class="group flex items-center gap-2 px-6 py-2.5 rounded-xl border border-accent/40 bg-accent/5 text-accent font-semibold hover:bg-accent hover:text-accent-foreground transition-all duration-200">
-              Browse All Posts
-              <IconArrowRight class="transition-transform group-hover:translate-x-1" />
-            </LinkButton>
-          </div>
-          
-          {
-            SOCIALS.length > 0 && (
-              <div class="pt-8 flex flex-col gap-4">
-                <div class="flex items-center gap-4">
-                  <div class="h-px flex-1 bg-border/50"></div>
-                  <span class="label">Connect</span>
-                  <div class="h-px flex-1 bg-border/50"></div>
-                </div>
-                <Socials centered />
-              </div>
-            )
-          }
-        </div>
-        
-        <div class="mx-auto flex flex-col items-center gap-6 reveal visible delay-200">
-          <div class="relative group">
-            <div class="relative h-56 w-56 overflow-hidden rounded-full border border-border bg-muted sm:h-72 sm:w-72">
-              <img
-                src="/gokul.jpg"
-                alt="Gopi Krishna Tummala"
-                class="h-full w-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700"
-              />
-            </div>
-            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-md border border-border px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
-              <span class="text-sm font-semibold tracking-tight text-foreground">Gopi Krishna Tummala</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mt-24 reveal">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
-        <div>
-          <h2 class="text-3xl font-bold text-foreground">
-            Choose Your Path
-          </h2>
-          <p class="mt-2 max-w-2xl text-secondary-foreground/80">
-            Structured learning modules curated for practitioners and researchers.
-          </p>
-        </div>
-        
-        <div class="flex items-center gap-1 rounded-2xl border border-border bg-element/50 p-1 backdrop-blur-sm">
-          <button id="view-scroll" class="view-option p-2 rounded-xl transition-all" aria-label="Scroll view">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          </button>
-          <button id="view-grid" class="view-option p-2 rounded-xl transition-all" aria-label="Grid view">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="tiles-container" class="overflow-x-auto pb-8 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <div id="tiles-wrapper" class="flex gap-8 min-w-max">
-          {TRACKS.map(t => ({ id: t.id, emoji: t.icon, title: t.name, desc: t.blurb })).map(path => (
-            <a href={`/learn/${path.id}`} class="panel group w-80 p-8 flex-shrink-0 flex flex-col gap-4">
-              <div aria-hidden="true" class="text-5xl group-hover:scale-110 transition-transform duration-500">{path.emoji}</div>
-              <h3 class="text-2xl font-bold text-foreground group-hover:text-accent transition-colors">{path.title}</h3>
-              <p class="text-sm text-secondary-foreground leading-relaxed flex-1">{path.desc}</p>
-              <div class="flex items-center gap-2 text-accent font-bold text-xs uppercase tracking-widest mt-4">
-                Explore <IconArrowRight class="w-4 h-4" />
-              </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#tracks" class="btn-primary">Start learning</a>
+            <a href="/posts" class="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-2.5 font-semibold text-foreground transition hover:border-accent hover:text-accent">
+              Browse all posts <IconArrowRight class="size-4" />
             </a>
-          ))}
+          </div>
         </div>
+        <img
+          src="/gokul.jpg"
+          alt="Gopi Krishna Tummala"
+          width="224"
+          height="224"
+          class="mx-auto size-40 rounded-full border border-border object-cover sm:size-56"
+        />
       </div>
-    </section>
 
-    <section class="mt-32 reveal">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-foreground sm:text-4xl">Career Timeline</h2>
-        <div class="mt-4 flex justify-center">
-          <div class="h-px w-24 bg-accent"></div>
-        </div>
-      </div>
-      
-      <div class="relative space-y-12">
-        <div class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-border/50 hidden sm:block"></div>
-        
-        {timeline.map((item, index) => (
-          <div class={`relative flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 ${index % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'}`}>
-            <div class="flex-1 w-full sm:w-auto">
-              <div class={`panel p-6 transition-all ${index % 2 !== 0 ? 'sm:text-right' : ''}`}>
-                <span class="text-xs font-bold text-accent uppercase tracking-widest">{item.meta}</span>
-                <h3 class="text-xl font-bold text-foreground mt-2">{item.title}</h3>
-                <p class="text-sm font-medium text-secondary-foreground mb-3">{item.subtitle}</p>
-                <p class="text-sm text-secondary-foreground/80 leading-relaxed italic">{item.description}</p>
-              </div>
-            </div>
-
-            <div class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-background border-2 border-accent/60 shadow-xl ring-4 ring-accent/10">
-              <OrgIcon name={item.icon} size={28} />
-            </div>
-
-            <div class="flex-1 hidden sm:block"></div>
+      <!-- Counts -->
+      <dl class="mt-14 grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-element">
+        {stats.map(s => (
+          <div class="flex flex-col-reverse px-4 py-5 text-center sm:px-6">
+            <dt class="label">{s.label}</dt>
+            <dd class="readout mt-1 text-3xl sm:text-4xl">{s.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
 
-    <Hr class="my-32" />
+    <!-- Tracks -->
+    <section id="tracks" class="reveal !px-0 pt-24">
+      <p class="label">Learn</p>
+      <h2 class="mt-1 text-3xl font-semibold text-foreground">Choose a track</h2>
+      <p class="mt-2 max-w-2xl text-secondary-foreground">
+        Each track is a set of ordered series plus standalone deep dives. Start at the top and follow the parts in order.
+      </p>
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {trackCards.map(({ track, postCount, seriesCount, start, paths }) => (
+          <li class="panel panel-interactive relative flex flex-col p-6">
+            <div class="flex items-start justify-between gap-3">
+              <span aria-hidden="true" class="text-3xl">{track.icon}</span>
+              <span class="label text-right !text-[0.65rem]">
+                {postCount} posts{seriesCount > 0 && ` · ${seriesCount} series`}
+              </span>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-foreground">
+              <a href={`/learn/${track.id}`} class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+                {track.name}
+              </a>
+            </h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">{track.blurb}</p>
+            <p class="track-progress label mt-4 hidden !text-[0.65rem]" data-paths={JSON.stringify(paths)}></p>
+            <a
+              href={start}
+              class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-sm font-semibold text-accent hover:underline"
+            >
+              Start learning <IconArrowRight class="size-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-    {featuredPosts.length > 0 && (
-      <section id="featured" class="reveal">
-        <div class="flex items-end justify-between mb-10">
-          <div>
-            <h2 class="text-3xl font-bold text-foreground">Featured Writing</h2>
-            <p class="mt-1 text-sm text-secondary-foreground/70">Hand-picked deep dives worth your time.</p>
-          </div>
-          <LinkButton href="/posts" class="text-accent font-semibold text-sm hover:underline underline-offset-4">See all &rarr;</LinkButton>
+    <!-- Latest writing -->
+    <section id="recent" class="reveal !px-0 pt-24">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="label">Writing</p>
+          <h2 class="mt-1 text-3xl font-semibold text-foreground">Latest</h2>
         </div>
-        <ul class="grid gap-8 md:grid-cols-2">
-          {featuredPosts.map(data => <Card variant="h3" {...data} />)}
-        </ul>
-      </section>
-    )}
+        <a href="/posts" class="text-sm font-semibold text-accent hover:underline">All posts →</a>
+      </div>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {latest.map(data => <Card variant="h3" {...data} />)}
+      </ul>
+    </section>
 
-    {recentPosts.length > 0 && (
-      <section id="recent" class="mt-20 reveal">
-        <div class="flex items-end justify-between mb-10">
-          <div>
-            <h2 class="text-3xl font-bold text-foreground">Recent Posts</h2>
-            <p class="mt-1 text-sm text-secondary-foreground/70">Latest additions from the knowledge base.</p>
-          </div>
-          <LinkButton href="/posts" class="text-accent font-semibold text-sm hover:underline underline-offset-4">All posts &rarr;</LinkButton>
+    <!-- Engineering focus -->
+    <section id="focus" class="reveal !px-0 pt-24">
+      <p class="label">Now</p>
+      <h2 class="mt-1 text-3xl font-semibold text-foreground">Engineering focus</h2>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3">
+        {focus.map(f => (
+          <li class="border-t border-border pt-5">
+            <h3 class="text-lg font-semibold text-foreground">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">{f.body}</p>
+            <a href={f.href} class="mt-3 inline-block text-sm font-semibold text-accent hover:underline">{f.link} →</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal !px-0 pt-24">
+      <div class="panel flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-foreground">Get in touch</h2>
+          <p class="mt-1 text-secondary-foreground">
+            Questions about a post, or want to work together? See <a href="/about" class="text-accent hover:underline">about</a> and the <a href="/cv" class="text-accent hover:underline">CV</a>.
+          </p>
         </div>
-        <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {recentPosts.slice(0, 6).map(data => <Card variant="h3" {...data} />)}
-        </ul>
-      </section>
-    )}
+        {SOCIALS.length > 0 && <Socials />}
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>
 
-<style>
-  @reference "../styles/global.css";
-  
-  .view-option.active {
-    @apply bg-accent text-accent-foreground shadow-lg;
-  }
-</style>
-
 <script>
-  document.addEventListener("astro:page-load", () => {
-    // View toggle functionality
-    const viewScrollBtn = document.getElementById("view-scroll");
-    const viewGridBtn = document.getElementById("view-grid");
-    const tilesContainer = document.getElementById("tiles-container");
-    const tilesWrapper = document.getElementById("tiles-wrapper");
-    
-    if (viewScrollBtn && viewGridBtn && tilesContainer && tilesWrapper) {
-      const updateView = (isGrid: boolean) => {
-        if (isGrid) {
-          tilesContainer.classList.remove("overflow-x-auto");
-          tilesWrapper.classList.remove("flex", "min-w-max");
-          tilesWrapper.classList.add("grid", "grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4", "gap-8", "w-full");
-          viewGridBtn.classList.add("active");
-          viewScrollBtn.classList.remove("active");
-        } else {
-          tilesContainer.classList.add("overflow-x-auto");
-          tilesWrapper.classList.add("flex", "min-w-max");
-          tilesWrapper.classList.remove("grid", "grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-4", "gap-8", "w-full");
-          viewScrollBtn.classList.add("active");
-          viewGridBtn.classList.remove("active");
-        }
-        localStorage.setItem("tiles-view", isGrid ? "grid" : "scroll");
-      };
+  import { getRead, isRead } from "@/scripts/progress";
 
-      const savedView = localStorage.getItem("tiles-view") || "grid";
-      updateView(savedView === "grid");
+  function showProgress() {
+    const read = getRead();
+    if (!read.size) return;
+    document.querySelectorAll<HTMLElement>(".track-progress").forEach(el => {
+      const paths: string[] = JSON.parse(el.dataset.paths ?? "[]");
+      const done = paths.filter(p => isRead(read, p)).length;
+      if (!done) return;
+      el.textContent = `${done} of ${paths.length} read`;
+      el.classList.remove("hidden");
+    });
+  }
 
-      viewScrollBtn.addEventListener("click", () => updateView(false));
-      viewGridBtn.addEventListener("click", () => updateView(true));
-    }
-  });
+  document.addEventListener("astro:page-load", showProgress);
 </script>

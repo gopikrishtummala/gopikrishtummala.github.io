@@ -1,185 +1,194 @@
 ---
-import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import IconX from "@/assets/icons/IconX.svg";
-import LinkButton from "./LinkButton.astro";
+import SearchModal from "./SearchModal.astro";
 import { SITE } from "@/config";
+import { NAV_LINKS } from "@/data/nav";
+import { TRACKS } from "@/data/tracks";
+import { SERIES } from "@/data/series";
 
 const { pathname } = Astro.url;
+const first = pathname.split("/").filter(Boolean)[0] ?? "";
+const isActive = (href: string) => first === href.split("/").filter(Boolean)[0];
+const learnActive = first === "learn";
 
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+const learn = TRACKS.map(track => ({
+  ...track,
+  series: SERIES.filter(s => s.track === track.name),
+}));
 
-const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter(p => p.trim());
-  const pathArray = path.split("/").filter(p => p.trim());
-
-  return currentPath === path || currentPathArray[0] === pathArray[0];
-};
+const linkBase =
+  "block rounded-full px-3 py-2 text-sm font-medium text-secondary-foreground transition hover:bg-accent-soft hover:text-accent";
+const linkActive = "bg-accent-soft text-accent";
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-element backdrop-blur-xl transition-all duration-300">
+<header class="sticky top-0 z-50 border-b border-border bg-element backdrop-blur-xl">
   <a
     id="skip-to-content"
     href="#main-content"
-    class="absolute start-16 -top-full z-50 rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-accent-foreground shadow transition focus:top-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+    class="absolute start-16 -top-full z-50 rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-accent-foreground transition focus:top-5"
   >
     Skip to content
   </a>
-  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a
       href="/"
-      class="relative z-10 whitespace-nowrap text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent sm:text-xl"
+      class="whitespace-nowrap text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
     >
       {SITE.title}
     </a>
-    <nav
-      id="nav-menu"
-      class="relative flex w-auto items-center justify-end"
-    >
-      <button
-        id="menu-btn"
-        class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-element p-2 text-foreground shadow transition hover:border-accent/60 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:hidden"
-        aria-label="Open Menu"
-        aria-expanded="false"
-        aria-controls="menu-items"
-      >
-        <IconX id="close-icon" class="hidden size-5" />
-        <IconMenuDeep id="menu-icon" class="size-5" />
-      </button>
-      <ul
-        id="menu-items"
-        class:list={[
-          "absolute end-0 top-14 mt-2 grid w-56 grid-cols-2 gap-3 rounded-3xl border border-border bg-element p-5 text-sm shadow-2xl backdrop-blur-xl transition-all sm:static sm:mt-0 sm:flex sm:w-auto sm:items-center sm:gap-4 sm:rounded-full sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:dark:bg-transparent",
-          "[&>li>a]:block [&>li>a]:rounded-full [&>li>a]:px-4 [&>li>a]:py-2 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:transition [&>li>a:hover]:bg-accent-soft [&>li>a:hover]:text-accent sm:[&>li>a]:px-3 sm:[&>li>a]:py-2",
-          "hidden",
-          "sm:flex",
-        ]}
-      >
-        <li class="col-span-2 sm:col-span-1">
-          <a
-            href="/posts"
-            class:list={[
-              { "bg-accent-soft text-accent shadow-sm": isActive("/posts") },
-            ]}
-          >
-            Posts
-          </a>
-        </li>
-        <li class="col-span-2 sm:col-span-1">
-          <a
-            href="/tags"
-            class:list={[
-              { "bg-accent-soft text-accent shadow-sm": isActive("/tags") },
-            ]}
-          >
-            Tags
-          </a>
-        </li>
-        <li class="col-span-2 sm:col-span-1">
-          <a
-            href="/cheatsheets"
-            class:list={[
-              { "bg-accent-soft text-accent shadow-sm": isActive("/cheatsheets") },
-            ]}
-          >
-            Cheatsheets
-          </a>
-        </li>
-        <li class="col-span-2 sm:col-span-1">
-          <a
-            href="/about"
-            class:list={[
-              { "bg-accent-soft text-accent shadow-sm": isActive("/about") },
-            ]}
-          >
-            About
-          </a>
-        </li>
-        <li class="col-span-2 sm:col-span-1">
-          <a
-            href="/cv"
-            class:list={[
-              { "bg-accent-soft text-accent shadow-sm": isActive("/cv") },
-            ]}
-          >
-            CV
-          </a>
-        </li>
-        {
-          SITE.showArchives && (
-            <li class="col-span-2 sm:col-span-1">
-              <a
-                href="/archives"
-                class:list={[
-                  { "bg-accent-soft text-accent shadow-sm": isActive("/archives") },
-                ]}
-              >
-                Archives
+
+    <div class="flex items-center gap-2">
+      <nav id="nav-menu" aria-label="Main" class="relative">
+        <button
+          id="menu-btn"
+          class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-element text-foreground transition hover:border-accent/60 hover:text-accent md:hidden"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu-items"
+        >
+          <IconX id="close-icon" class="hidden size-5" />
+          <IconMenuDeep id="menu-icon" class="size-5" />
+        </button>
+
+        <ul
+          id="menu-items"
+          class="fixed inset-x-4 top-[4.25rem] hidden max-h-[80vh] flex-col gap-1 overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-[var(--shadow-xl-soft)] md:static md:flex md:max-h-none md:w-auto md:flex-row md:items-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+        >
+          <li class="relative">
+            <button
+              id="learn-btn"
+              class:list={[linkBase, "flex w-full items-center justify-between gap-1 md:w-auto", { [linkActive]: learnActive }]}
+              aria-expanded="false"
+              aria-controls="learn-panel"
+            >
+              Learn
+              <svg class="size-3.5 transition-transform" id="learn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div
+              id="learn-panel"
+              class="hidden md:absolute md:start-1/2 md:top-12 md:w-[min(44rem,90vw)] md:-translate-x-1/2"
+            >
+              <div class="mt-1 grid gap-1 md:mt-0 md:grid-cols-2 md:gap-2 md:rounded-2xl md:border md:border-border md:bg-background md:p-4 md:shadow-[var(--shadow-xl-soft)]">
+                {learn.map(track => (
+                  <div class="rounded-xl p-2 transition hover:bg-secondary">
+                    <a href={`/learn/${track.id}`} class="group flex items-start gap-3">
+                      <span aria-hidden="true" class="mt-0.5 text-lg">{track.icon}</span>
+                      <span>
+                        <span class="block text-sm font-semibold text-foreground group-hover:text-accent">{track.name}</span>
+                        <span class="hidden text-xs leading-snug text-secondary-foreground md:block">{track.blurb}</span>
+                      </span>
+                    </a>
+                    {track.series.length > 0 && (
+                      <ul class="ms-9 mt-1 hidden space-y-0.5 md:block">
+                        {track.series.map(s => (
+                          <li>
+                            <a href={`/learn/${track.id}#series-${s.id}`} class="label !text-[0.65rem] hover:!text-accent">
+                              {s.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </li>
+          {NAV_LINKS.map(link => (
+            <li>
+              <a href={link.href} class:list={[linkBase, { [linkActive]: isActive(link.href) }]}>
+                {link.label}
               </a>
             </li>
-          )
-        }
-        <li class="col-span-1 flex items-center justify-center">
-          <LinkButton
-            href="/search"
-            class:list={[
-              "flex !px-3 !py-2 transition hover:-translate-y-0.5",
-              { "[&>svg]:stroke-accent text-accent": isActive("/search") },
-            ]}
-            ariaLabel="search"
-            title="Search"
+          ))}
+        </ul>
+      </nav>
+
+      <button
+        id="search-btn"
+        type="button"
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-element px-3 text-sm text-secondary-foreground transition hover:border-accent/60 hover:text-accent"
+        aria-label="Search (Ctrl K)"
+        aria-haspopup="dialog"
+      >
+        <IconSearch class="size-4" />
+        <kbd class="hidden rounded border border-border px-1.5 font-mono text-[0.65rem] lg:inline">Ctrl K</kbd>
+      </button>
+
+      {
+        SITE.lightAndDarkMode && (
+          <button
+            id="theme-btn"
+            class="relative flex size-10 items-center justify-center rounded-full border border-border bg-element text-foreground transition hover:border-accent/60 hover:text-accent"
+            title="Switch theme"
+            aria-label="Switch theme"
           >
-            <IconSearch class="size-4" />
-            <span class="sr-only">Search</span>
-          </LinkButton>
-        </li>
-        {
-          SITE.lightAndDarkMode && (
-            <li class="col-span-1 flex items-center justify-center">
-              <button
-                id="theme-btn"
-                class="relative flex size-12 items-center justify-center rounded-full border border-border bg-element p-3 text-foreground shadow transition hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:size-10 sm:p-2"
-                title="Switch theme"
-                aria-label="Switch theme"
-              >
-                <IconMoon class="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-                <IconSunHigh class="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-              </button>
-            </li>
-          )
-        }
-      </ul>
-    </nav>
+            <IconMoon class="absolute size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <IconSunHigh class="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </button>
+        )
+      }
+    </div>
   </div>
 </header>
 
+<SearchModal />
+
 <script>
-  function toggleNav() {
-    const menuBtn = document.querySelector("#menu-btn");
-    const menuItems = document.querySelector("#menu-items");
-    const menuIcon = document.querySelector("#menu-icon");
-    const closeIcon = document.querySelector("#close-icon");
+  function initHeader() {
+    const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
+    const menuItems = document.querySelector<HTMLElement>("#menu-items");
+    const learnBtn = document.querySelector<HTMLButtonElement>("#learn-btn");
+    const learnPanel = document.querySelector<HTMLElement>("#learn-panel");
+    const chevron = document.querySelector<SVGElement>("#learn-chevron");
+    if (!menuBtn || !menuItems || !learnBtn || !learnPanel) return;
 
-    if (!menuBtn || !menuItems || !menuIcon || !closeIcon) return;
+    const setMenu = (open: boolean) => {
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuItems.classList.toggle("hidden", !open);
+      menuItems.classList.toggle("flex", open);
+      document.querySelector("#menu-icon")?.classList.toggle("hidden", open);
+      document.querySelector("#close-icon")?.classList.toggle("hidden", !open);
+    };
 
-    menuBtn.addEventListener("click", () => {
-      const openMenu = menuBtn.getAttribute("aria-expanded") === "true";
+    const setLearn = (open: boolean) => {
+      learnBtn.setAttribute("aria-expanded", String(open));
+      learnPanel.classList.toggle("hidden", !open);
+      chevron?.classList.toggle("rotate-180", open);
+    };
 
-      menuBtn.setAttribute("aria-expanded", openMenu ? "false" : "true");
-      menuBtn.setAttribute("aria-label", openMenu ? "Open Menu" : "Close Menu");
-
-      menuItems.classList.toggle("hidden");
-      menuIcon.classList.toggle("hidden");
-      closeIcon.classList.toggle("hidden");
+    menuBtn.addEventListener("click", () =>
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true")
+    );
+    learnBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      setLearn(learnBtn.getAttribute("aria-expanded") !== "true");
     });
+
   }
 
-  toggleNav();
+  // Document-level listeners are added once: the document survives view
+  // transitions, so adding them per page load would stack duplicates.
+  function closeLearn(refocus: boolean) {
+    const btn = document.querySelector<HTMLButtonElement>("#learn-btn");
+    if (!btn || btn.getAttribute("aria-expanded") !== "true") return;
+    btn.setAttribute("aria-expanded", "false");
+    document.querySelector("#learn-panel")?.classList.add("hidden");
+    document.querySelector("#learn-chevron")?.classList.remove("rotate-180");
+    if (refocus) btn.focus();
+  }
+  document.addEventListener("click", e => {
+    const panel = document.querySelector("#learn-panel");
+    if (panel && !panel.contains(e.target as Node)) closeLearn(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeLearn(true);
+  });
 
-  // Runs on view transitions navigation
-  document.addEventListener("astro:after-swap", toggleNav);
+  document.addEventListener("astro:page-load", initHeader);
 </script>

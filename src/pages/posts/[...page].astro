@@ -8,6 +8,12 @@ import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
+import getUniqueTags from "@/utils/getUniqueTags";
+import postFilter from "@/utils/postFilter";
+import { getPostPath } from "@/utils/getPath";
+import { slugifyStr } from "@/utils/slugify";
+import { TRACKS } from "@/data/tracks";
+import { SERIES } from "@/data/series";
 import { SITE } from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -16,17 +22,187 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
+
+// The full library, for client-side filtering. Paginated cards below stay the
+// no-JS view; choosing a filter swaps them for the filtered list.
+const all = getSortedPosts((await getCollection("blog")).filter(postFilter));
+const library = all.map(p => ({
+  url: getPostPath(p),
+  title: p.data.title,
+  description: p.data.description,
+  date: p.data.pubDatetime.toISOString(),
+  track: TRACKS.find(t => t.name === p.data.track)?.id ?? "",
+  series: p.data.series_id ?? "",
+  order: p.data.series_order ?? null,
+  type: p.data.type,
+  difficulty: p.data.difficulty ?? "",
+  minutes: p.data.estimated_read_time ?? null,
+  tags: p.data.tags.map(t => slugifyStr(t)),
+}));
+const topics = getUniqueTags(all).filter(t => t.count >= 2);
+const TYPES = [
+  ["deep-dive", "Deep dive"],
+  ["engineering-note", "Engineering note"],
+  ["interview", "Interview prep"],
+  ["personal", "Personal"],
+].filter(([id]) => library.some(p => p.type === id));
+
+const selectClass =
+  "h-10 w-full rounded-xl border border-border bg-element px-3 text-sm text-foreground focus:border-accent focus:outline-none";
 ---
 
 <Layout title={`Posts | ${SITE.title}`}>
   <Header />
-  <Main pageTitle="Posts" pageDesc={`${page.data.length} of ${page.total} articles — browse by tag or search to filter.`}>
-    <ul class="grid gap-6 sm:grid-cols-2">
-      {page.data.map(data => <Card variant="h3" {...data} />)}
-    </ul>
+  <Main pageTitle="Posts" pageDesc={`${page.total} articles. Filter by track, series, type, difficulty or topic.`}>
+    <form id="post-filters" class="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" aria-label="Filter posts">
+      <label class="block">
+        <span class="label mb-1 block">Track</span>
+        <select name="track" class={selectClass}>
+          <option value="">All tracks</option>
+          {TRACKS.map(t => <option value={t.id}>{t.name}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="label mb-1 block">Series</span>
+        <select name="series" class={selectClass}>
+          <option value="">All series</option>
+          {SERIES.map(s => <option value={s.id}>{s.title}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="label mb-1 block">Type</span>
+        <select name="type" class={selectClass}>
+          <option value="">All types</option>
+          {TYPES.map(([id, name]) => <option value={id}>{name}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="label mb-1 block">Difficulty</span>
+        <select name="difficulty" class={selectClass}>
+          <option value="">Any level</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </label>
+      <label class="block">
+        <span class="label mb-1 block">Topic</span>
+        <select name="tag" class={selectClass}>
+          <option value="">All topics</option>
+          {topics.map(t => <option value={t.tag}>{t.tagName} ({t.count})</option>)}
+        </select>
+      </label>
+    </form>
+
+    <div id="filtered" hidden>
+      <div class="mb-4 flex items-center justify-between gap-4">
+        <p id="filtered-count" class="label" aria-live="polite"></p>
+        <button id="clear-filters" type="button" class="text-sm text-accent hover:underline">Clear filters</button>
+      </div>
+      <ol id="filtered-list" class="divide-y divide-border rounded-2xl border border-border bg-element"></ol>
+    </div>
+
+    <div id="paged">
+      <ul class="grid gap-6 sm:grid-cols-2">
+        {page.data.map(data => <Card variant="h3" {...data} />)}
+      </ul>
+    </div>
+
+    <p class="mt-10 text-sm text-secondary-foreground">
+      Also browse <a href="/tags" class="text-accent hover:underline">all tags</a> or the
+      <a href="/archives" class="text-accent hover:underline">archive by date</a>.
+    </p>
   </Main>
 
-  <Pagination {page} />
+  <div id="paged-nav"><Pagination {page} /></div>
+
+  <script type="application/json" id="post-library" set:html={JSON.stringify(library)} />
 
   <Footer noMarginTop={page.lastPage > 1} />
 </Layout>
+
+<script>
+  type Entry = {
+    url: string; title: string; description: string; date: string;
+    track: string; series: string; order: number | null; type: string;
+    difficulty: string; minutes: number | null; tags: string[];
+  };
+  const FIELDS = ["track", "series", "type", "difficulty", "tag"] as const;
+
+  function escapeHtml(s: string) {
+    return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  }
+
+  function initFilters() {
+    const form = document.querySelector<HTMLFormElement>("#post-filters");
+    const dataEl = document.querySelector("#post-library");
+    if (!form || !dataEl) return;
+    const library: Entry[] = JSON.parse(dataEl.textContent ?? "[]");
+    const filtered = document.querySelector<HTMLElement>("#filtered")!;
+    const paged = document.querySelector<HTMLElement>("#paged")!;
+    const pagedNav = document.querySelector<HTMLElement>("#paged-nav")!;
+    const list = document.querySelector<HTMLElement>("#filtered-list")!;
+    const count = document.querySelector<HTMLElement>("#filtered-count")!;
+
+    // Filters live in the URL (?track=robotics&type=interview), so a filtered
+    // view can be linked to and survives reloads.
+    const params = new URLSearchParams(location.search);
+    for (const f of FIELDS) {
+      const el = form.elements.namedItem(f) as HTMLSelectElement | null;
+      if (el && params.get(f)) el.value = params.get(f)!;
+    }
+
+    function apply() {
+      const values = Object.fromEntries(
+        FIELDS.map(f => [f, (form!.elements.namedItem(f) as HTMLSelectElement).value])
+      ) as Record<(typeof FIELDS)[number], string>;
+      const active = FIELDS.some(f => values[f]);
+
+      const url = new URL(location.href);
+      FIELDS.forEach(f => (values[f] ? url.searchParams.set(f, values[f]) : url.searchParams.delete(f)));
+      history.replaceState(history.state, "", url);
+
+      filtered.hidden = !active;
+      paged.hidden = active;
+      pagedNav.hidden = active;
+      if (!active) return;
+
+      let rows = library.filter(
+        p =>
+          (!values.track || p.track === values.track) &&
+          (!values.series || p.series === values.series) &&
+          (!values.type || p.type === values.type) &&
+          (!values.difficulty || p.difficulty === values.difficulty) &&
+          (!values.tag || p.tags.includes(values.tag))
+      );
+      // A series reads in order, not by date.
+      if (values.series) rows = rows.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+      count.textContent = `${rows.length} ${rows.length === 1 ? "post" : "posts"}`;
+      list.innerHTML = rows.length
+        ? rows
+            .map(p => {
+              const lead = values.series
+                ? `<span class="w-8 shrink-0 font-mono text-sm text-secondary-foreground">${p.order === 0 ? "00" : String(p.order).padStart(2, "0")}</span>`
+                : "";
+              const meta = [
+                new Date(p.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+                p.difficulty,
+                p.minutes ? `${p.minutes} min` : "",
+              ].filter(Boolean).join(" · ");
+              return `<li><a href="${p.url}" class="group flex gap-4 p-4 transition hover:bg-secondary">${lead}<span class="min-w-0"><span class="block font-medium text-foreground group-hover:text-accent">${escapeHtml(p.title)}</span><span class="mt-1 line-clamp-2 block text-sm text-secondary-foreground">${escapeHtml(p.description)}</span><span class="label mt-2 block !text-[0.65rem]">${escapeHtml(meta)}</span></span></a></li>`;
+            })
+            .join("")
+        : `<li class="p-6 text-sm text-secondary-foreground">No posts match these filters.</li>`;
+    }
+
+    form.addEventListener("change", apply);
+    document.querySelector("#clear-filters")?.addEventListener("click", () => {
+      form.reset();
+      apply();
+    });
+    apply();
+  }
+
+  document.addEventListener("astro:page-load", initFilters);
+</script>
