@@ -24,7 +24,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const timeline = [
   {
     title: "Staff Machine Learning Engineer",
-    subtitle: "Latitude AI · Autonomous Driving · Palo Alto, CA",
+    subtitle: "Latitude AI · Autonomous Driving",
     meta: "2026 — Present",
     icon: "latitude" as const,
     description:
@@ -32,7 +32,7 @@ const timeline = [
   },
   {
     title: "Staff Machine Learning Engineer",
-    subtitle: "Adobe · Creative Cloud & Firefly · San Jose, CA",
+    subtitle: "Adobe · Creative Cloud & Firefly",
     meta: "2024 — 2026",
     icon: "adobe" as const,
     description:
@@ -40,7 +40,7 @@ const timeline = [
   },
   {
     title: "Software Engineer, Prediction",
-    subtitle: "Autonomous Vehicle Systems · Bay Area, CA",
+    subtitle: "Autonomous Vehicle Systems",
     meta: "2022 — 2024",
     icon: "zoox" as const,
     description:
@@ -48,7 +48,7 @@ const timeline = [
   },
   {
     title: "Senior Systems Engineer",
-    subtitle: "Qualcomm Research · San Diego, CA",
+    subtitle: "Qualcomm Research",
     meta: "2018 — 2022",
     icon: "qualcomm" as const,
     description:
@@ -64,7 +64,7 @@ const timeline = [
   },
   {
     title: "Research Intern",
-    subtitle: "Microsoft Research · Bangalore, India",
+    subtitle: "Microsoft Research",
     meta: "2016",
     icon: "microsoft" as const,
     description:
@@ -72,7 +72,7 @@ const timeline = [
   },
   {
     title: "Graduate Research Assistant",
-    subtitle: "The Ohio State University · Columbus, OH",
+    subtitle: "The Ohio State University",
     meta: "2013 — 2018",
     icon: "osu" as const,
     description:
@@ -80,7 +80,7 @@ const timeline = [
   },
   {
     title: "Software Analyst",
-    subtitle: "Standard Chartered Bank · Chennai, India",
+    subtitle: "Standard Chartered Bank",
     meta: "2012 — 2013",
     icon: "standard-chartered" as const,
     description:
@@ -88,7 +88,7 @@ const timeline = [
   },
   {
     title: "Project Intern",
-    subtitle: "Tata Elxsi · Chennai, India",
+    subtitle: "Tata Elxsi",
     meta: "2011",
     icon: "tata-elxsi" as const,
     description:
@@ -96,7 +96,7 @@ const timeline = [
   },
   {
     title: "B.Tech Electrical Engineering & Minor in Mathematics",
-    subtitle: "Indian Institute of Technology Madras · Chennai, India",
+    subtitle: "Indian Institute of Technology Madras",
     meta: "2008 — 2012",
     icon: "iit-madras" as const,
     description:
@@ -289,33 +289,10 @@ const timeline = [
   .view-option.active {
     @apply bg-accent text-accent-foreground shadow-lg;
   }
-  
-  /* Reveal on scroll observer will handle this */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 </style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    // Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
     // View toggle functionality
     const viewScrollBtn = document.getElementById("view-scroll");
     const viewGridBtn = document.getElementById("view-grid");

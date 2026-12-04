@@ -42,7 +42,7 @@ const headerProps = {
 ---
 
 <li class="group reveal">
-  <article class="panel panel-interactive p-6 h-full flex flex-col relative overflow-hidden group-hover:border-accent/30">
+  <article class="panel panel-interactive p-6 h-full flex flex-col relative overflow-hidden group-hover:border-accent/50 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-accent">
     <div class="flex items-center justify-between gap-4 mb-4">
       <div class="flex flex-wrap gap-2">
         {difficulty && difficulty in difficultyColors && (
@@ -68,7 +68,9 @@ const headerProps = {
       )}
     </div>
 
-    <a href={getPostPath(post)} class="block mb-3 group/link">
+    <!-- The title link stretches over the whole card (after:inset-0), so the
+         card is one click target while the accessible name stays the title. -->
+    <a href={getPostPath(post)} class="block mb-3 after:absolute after:inset-0 after:rounded-2xl after:content-['']">
       {variant === "h2" ? (
         <h2 {...headerProps} class={`${headerClass} text-2xl font-extrabold leading-tight`}>{displayTitle}</h2>
       ) : (

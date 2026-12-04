@@ -8,7 +8,9 @@
  *   .label      small uppercase mono label ("PART 3 OF 10", "SERIES")
  *   .readout    large tabular numerals for counts and stats
  *   .btn-primary  the one filled button style
- *   .reveal     fade-in on scroll; off under prefers-reduced-motion
+ *   .reveal     fade-in on scroll (src/scripts/reveal.ts); content stays
+ *               visible unless that script has run
+
  *   .progress-bar reading progress along the top edge
  */
 
@@ -36,17 +38,15 @@ a.panel:hover,
   @apply inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-2.5 font-semibold text-accent-foreground transition active:scale-[0.98] hover:brightness-110;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
+.reveal-ready .reveal {
   transition:
     opacity 0.6s ease,
     transform 0.6s ease;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+.reveal-ready .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(12px);
 }
 
 .progress-bar {
@@ -54,10 +54,9 @@ a.panel:hover,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal-ready .reveal:not(.visible) {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 
   .panel,
