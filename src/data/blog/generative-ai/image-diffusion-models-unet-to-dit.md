@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *The network inside the denoising loop. Why diffusion started with convolutional U-Nets, why it moved to Diffusion Transformers, and how a transformer is told the noise level, the prompt and where each patch sits.*
 
-Part 2 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Diffusion Foundations](/posts/generative-ai/diffusion-from-molecules-to-machines). Next: [Sampling and Guidance](/posts/generative-ai/sampling-guidance-diffusion-models).
-
 ---
 
 In [Part 1](/posts/generative-ai/diffusion-from-molecules-to-machines), a network looked at a noisy picture of a red fox in snow and predicted the noise to remove, dozens of times. This post is about that network. Its job is unusual: at a very noisy step it has to decide the overall layout, fox on the left, horizon a third of the way up, and at a nearly clean step it has to get individual hairs right. And it has to do both while following the prompt.

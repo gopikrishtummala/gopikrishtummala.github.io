@@ -26,8 +26,6 @@ estimated_read_time: 10
 
 *How agents reach the world through tools, what they remember, why context is the scarce resource, and how work is split between a supervisor, specialists and smaller models.*
 
-Part 2 of 5 in the [agentic AI series](/posts/agentic-ai/agentic-ai-design-patterns). Previous: [Part 1: The Loop](/posts/agentic-ai/agentic-ai-design-patterns-part-1). Next: [Part 3: Agents in the World](/posts/agentic-ai/agentic-ai-design-patterns-part-3).
-
 ---
 
 Part 1's loop needs three things to do real work on our survey task. It needs **tools**, to search for papers and read them. It needs **memory**, because the agent will read dozens of papers over a long session and can't hold all of them in mind at once. And for a task this size, it helps to divide the work: one agent finding papers, another summarizing, another checking citations, coordinated by a supervisor.

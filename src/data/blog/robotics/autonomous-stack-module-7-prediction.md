@@ -24,8 +24,6 @@ estimated_read_time: 10
 
 *A self-driving car has to guess what everyone nearby will do in the next several seconds, knowing there's usually more than one plausible answer. How prediction grew from physics to models that read the map and reason about interactions.*
 
-Module 7 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 6: Perception](/posts/robotics/autonomous-stack-module-6-perception). Next: [Module 8: Planning](/posts/robotics/autonomous-stack-module-8-planning).
-
 ---
 
 Perception has told our car what's at the intersection right now: an oncoming car approaching at 40 kilometers per hour, a cyclist behind the waiting van, a pedestrian at the far crosswalk looking at a phone. To decide whether to turn, the car needs to know what each of them will do over the next few seconds.

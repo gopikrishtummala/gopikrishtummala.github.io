@@ -26,8 +26,6 @@ estimated_read_time: 8
 
 *How data is laid out on disk and in memory decides how fast everything above it can go. A map of Parquet (for storing) and Arrow (for computing), why ML pipelines use both, and the file-layout mistakes that quietly slow training down.*
 
-Part 1 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Next: [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders).
-
 ---
 
 You have a 10 TB table of user events: 100 columns, billions of rows. To train a model you need three of those columns, say timestamp, item ID and whether the user clicked, and only for the last 30 days. How long that takes to read is decided before any model code runs. It depends on how the data is laid out on disk and in memory.

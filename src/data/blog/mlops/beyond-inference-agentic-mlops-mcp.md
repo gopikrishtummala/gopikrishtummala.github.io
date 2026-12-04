@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *Serving a model that answers questions is one problem. Serving one that queries databases, runs code and sends messages is another. A map of what changes: the agent loop, tools through MCP, sandboxes, safety and versioning.*
 
-Part 8 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Custom Kernels](/posts/mlops/custom-kernel-craze). Next: [Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers).
-
 ---
 
 A product manager asks an internal assistant: "Why did signups drop last week?" A plain language model can only guess. An agent can find out. It queries the signup tables in the data warehouse, writes and runs a bit of Python to break the drop down by country and platform, notices most of it came from one Android release, and drafts a summary for the team's Slack channel.

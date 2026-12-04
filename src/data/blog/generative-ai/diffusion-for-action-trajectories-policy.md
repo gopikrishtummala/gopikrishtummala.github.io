@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *The same denoising recipe that paints images can generate robot motions and driving trajectories. Why that handles "two good ways to do it" better than ordinary regression, how Diffusion Policy works, and where it leads.*
 
-Part 6 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [The Training Lifecycle](/posts/generative-ai/pre-training-post-training-video-diffusion). Next: [Modern Video Models](/posts/generative-ai/modern-video-models-sora-veo-opensora).
-
 ---
 
 A robot arm needs to pick up a cup from behind a vase. In the demonstrations it learned from, people reached around the left side about half the time and around the right side the other half. Both are fine. Train an ordinary network to predict the next motion with a squared-error loss, and it learns the average of the two answers: straight through the vase.

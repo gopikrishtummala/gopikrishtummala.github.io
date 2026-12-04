@@ -24,8 +24,6 @@ estimated_read_time: 9
 
 *A tour of the video generators that defined the field and what each one revealed: Sora's spacetime patches, Movie Gen's fully published recipe, Veo's native audio, and the open models that brought the recipe to anyone with GPUs.*
 
-Part 7 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Diffusion for Action](/posts/generative-ai/diffusion-for-action-trajectories-policy). Next: [Physics-Aware Video Diffusion](/posts/generative-ai/physics-aware-video-diffusion-models).
-
 ---
 
 [Part 4](/posts/generative-ai/video-diffusion-fundamentals) explained how video diffusion works in general: a video VAE that compresses time, a transformer attending across space and time, and the whole clip denoised together. This part looks at the specific systems, because each major release taught the field something different, and the details they chose to publish, or not, shape what everyone else builds.

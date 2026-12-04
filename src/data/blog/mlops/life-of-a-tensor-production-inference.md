@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *Where the time goes when you send a prompt to a model in production: the network, the queue, tokenization, batching, the two very different GPU phases, and streaming the answer back. Following one request from start to finish.*
 
-Part 6 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling). Next: [Custom Kernels](/posts/mlops/custom-kernel-craze).
-
 ---
 
 A user pastes a 20-page contract into a chat app and asks, "What are the termination clauses?" About two seconds later the first words of the answer appear, and the rest streams in over the next ten seconds.

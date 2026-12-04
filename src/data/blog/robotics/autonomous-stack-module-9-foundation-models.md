@@ -26,8 +26,6 @@ estimated_read_time: 8
 
 *Self-driving stacks were built as a chain of specialist modules. Foundation models promise one model that sees, reasons and acts. Here's what that looks like, why teams keep a fast path and a safety layer around it, and what's still unsolved.*
 
-Part 9 of [the autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Planning](/posts/robotics/autonomous-stack-module-8-planning).
-
 ---
 
 It's 3 p.m. on a residential street. A yellow school bus ahead has stopped with its lights flashing. No child is visible yet.

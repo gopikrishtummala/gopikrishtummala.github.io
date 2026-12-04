@@ -25,8 +25,6 @@ estimated_read_time: 10
 
 *Agents that operate computers like a person, robots that plan with language, imagining outcomes before acting, and teams of agents. What each adds, and what makes each hard.*
 
-Part 3 of 5 in the [agentic AI series](/posts/agentic-ai/agentic-ai-design-patterns). Previous: [Part 2: Memory, Tools and Orchestration](/posts/agentic-ai/agentic-ai-design-patterns-part-2). Next: [Part 4: Failure Modes and Safety](/posts/agentic-ai/agentic-ai-design-patterns-part-4).
-
 ---
 
 So far our survey agent has worked through clean interfaces: a search API, a PDF reader. Much of the world doesn't offer those. The conference's paper portal might only have a web page with filters and a "load more" button. A results table might only exist inside a spreadsheet someone emailed. And beyond screens, there's the physical world, where an agent's "tools" are a robot arm and a camera.

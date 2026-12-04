@@ -25,8 +25,6 @@ estimated_read_time: 10
 
 *Agents fail in a small number of recognizable ways. What each looks like, why it happens, and the defenses that catch it.*
 
-Part 4 of 5 in the [agentic AI series](/posts/agentic-ai/agentic-ai-design-patterns). Previous: [Part 3: Agents in the World](/posts/agentic-ai/agentic-ai-design-patterns-part-3). Next: [Part 5: The Production Guide](/posts/agentic-ai/agentic-ai-design-patterns-part-5).
-
 ---
 
 Run our survey agent a hundred times and you'll see the same handful of failures again and again. On one run it searches the same query twelve times. On another it forgets it already rejected a paper and adds it back. On another it starts writing about a tangent it found interesting and never finishes the comparison section. Once, it cites a paper that doesn't exist. Once, it reads a web page containing hidden instructions and starts following them.

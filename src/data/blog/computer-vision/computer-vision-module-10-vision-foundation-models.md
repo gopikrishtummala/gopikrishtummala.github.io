@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *How vision moved from fixed category lists to recognizing anything you can describe, and how to build with these models.*
 
-Module 10 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [3D Vision](/posts/computer-vision/computer-vision-module-9-3d-vision).
-
 ---
 
 Every model in Modules 4 to 8 shares a limitation: it recognizes only the categories it was trained on. When the store stocks a new product, a vision team collects images, labels them, retrains and redeploys. A store adds products every week.

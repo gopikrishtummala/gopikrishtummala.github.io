@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *How the patterns from this series fit together in a real agent, followed through one task, and what production adds: budgets, tracing, evaluation and cost control.*
 
-Part 5 of 5 in the [agentic AI series](/posts/agentic-ai/agentic-ai-design-patterns). Previous: [Part 4: Failure Modes and Safety](/posts/agentic-ai/agentic-ai-design-patterns-part-4).
-
 ---
 
 The first four parts described the pieces: the loop and ways to think harder, tools and memory, agents that work in the world and in teams, and the failures to guard against. This part assembles them into a working system and follows our survey task, "write a two-page survey of vision-language agents published this year, with citations," from request to result.

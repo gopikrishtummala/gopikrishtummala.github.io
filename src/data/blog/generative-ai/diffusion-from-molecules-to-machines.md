@@ -24,8 +24,6 @@ estimated_read_time: 10
 
 *The core idea behind Stable Diffusion, FLUX, Veo and robot policies: destroy data with noise in small steps, then train a network to undo one step at a time. Explained through one image.*
 
-Part 1 of 8 in the diffusion series. Next: [Image Diffusion: From U-Net to DiT](/posts/generative-ai/image-diffusion-models-unet-to-dit).
-
 ---
 
 Ask an image model for "a red fox standing in fresh snow" and it starts from a canvas of pure random static, the kind an old television shows between channels. A few seconds later there's a fox. Nothing in the network ever drew a fox in one go. It removed a little noise, looked again, removed a little more, dozens of times, and the fox emerged.

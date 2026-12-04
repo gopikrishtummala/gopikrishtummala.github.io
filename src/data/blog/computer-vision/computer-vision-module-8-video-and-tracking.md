@@ -24,8 +24,6 @@ estimated_read_time: 8
 
 *What changes when images become video: motion, recognizing actions, and following the same object from frame to frame.*
 
-Module 8 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Segmentation](/posts/computer-vision/computer-vision-module-7-segmentation). Next: [3D Vision](/posts/computer-vision/computer-vision-module-9-3d-vision).
-
 ---
 
 Everything so far treated the checkout camera as taking still photos. In reality it records video, and some of its most important questions are only answerable over time. Did the customer pass the item over the scanner, or around it? Is this the same oat milk carton as two seconds ago, or a second one? Did a hand move something from the basket into a bag without scanning it?

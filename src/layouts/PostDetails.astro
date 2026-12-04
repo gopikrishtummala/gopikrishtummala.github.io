@@ -4,14 +4,13 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
-import Datetime from "@/components/Datetime.astro";
-import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
 import ArticleToc from "@/components/ArticleToc.astro";
 import Mermaid from "@/components/Mermaid.astro";
-import SeriesNav from "@/components/SeriesNav.astro";
+import PostHeader from "@/components/PostHeader.astro";
+import PostEnd from "@/components/PostEnd.astro";
 import { getPostPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { SITE } from "@/config";
@@ -31,12 +30,7 @@ const {
   canonicalURL,
   pubDatetime,
   modDatetime,
-  timezone,
   tags,
-  hideEditPost,
-  track,
-  difficulty,
-  estimated_read_time,
 } = post.data;
 
 const { Content, headings } = await render(post);
@@ -87,53 +81,9 @@ const layoutProps = {
     ]}
     data-pagefind-body
   >
-    <div
-      class="relative overflow-hidden rounded-2xl border border-border bg-element px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-14"
-    >
-      {(track || difficulty || estimated_read_time) && (
-        <div class="mb-5 flex flex-wrap items-center gap-2">
-          {difficulty && (
-            <span class={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
-              difficulty === 'Beginner' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' :
-              difficulty === 'Intermediate' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' :
-              'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
-            }`}>{difficulty}</span>
-          )}
-          {track && (
-            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-accent/5 text-accent border border-accent/10">
-              {track}
-            </span>
-          )}
-          {estimated_read_time && (
-            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-secondary text-secondary-foreground/60 border border-border/50">
-              {estimated_read_time} min read
-            </span>
-          )}
-        </div>
-      )}
-      <h1
-        transition:name={slugifyStr(title)}
-        class="text-3xl font-semibold leading-tight text-foreground sm:text-4xl"
-      >
-        {title}
-      </h1>
-      <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-secondary-foreground">
-        <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
-        <span
-          aria-hidden="true"
-          class:list={[
-            "hidden text-secondary-foreground/50 sm:inline-flex",
-            { hidden: !SITE.editPost.enabled || hideEditPost },
-          ]}
-        >
-          |
-        </span>
-        <EditPost
-          {hideEditPost}
-          {post}
-          class="hidden rounded-full border border-border bg-element px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:inline-flex"
-        />
-      </div>
+    <div class="relative overflow-hidden rounded-2xl border border-border bg-element px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-14">
+      <PostHeader {post} {posts} />
+
       <div class="article-wrapper mt-10">
         <article
           id="article"
@@ -144,19 +94,13 @@ const layoutProps = {
         <ArticleToc headings={headings} />
       </div>
 
-      <EditPost
-        class="mt-8 inline-flex rounded-full border border-border bg-element px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent sm:hidden"
-        {hideEditPost}
-        {post}
-      />
-
-      <ul class="mt-10 flex flex-wrap gap-2">
+      <ul class="mt-10 flex flex-wrap gap-2" aria-label="Tags">
         {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
       </ul>
 
       <ShareLinks />
 
-      <SeriesNav {post} {posts} />
+      <PostEnd {post} {posts} />
     </div>
     <BackToTopButton />
   </main>
@@ -164,154 +108,8 @@ const layoutProps = {
   <Footer />
 </Layout>
 
-<script is:inline data-astro-rerun>
-  /** Create a progress indicator
-   *  at the top */
-  function createProgressBar() {
-    // Create the main container div
-    const progressContainer = document.createElement("div");
-    progressContainer.className =
-      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
-
-    // Create the progress bar div
-    const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
-    progressBar.id = "myBar";
-
-    // Append the progress bar to the progress container
-    progressContainer.appendChild(progressBar);
-
-    // Append the progress container to the document body or any other desired parent element
-    document.body.appendChild(progressContainer);
-  }
-  createProgressBar();
-
-  /** Update the progress bar
-   *  when user scrolls */
-  function updateScrollProgress() {
-    document.addEventListener("scroll", () => {
-      const winScroll =
-        document.body.scrollTop || document.documentElement.scrollTop;
-      const height =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      if (document) {
-        const myBar = document.getElementById("myBar");
-        if (myBar) {
-          myBar.style.width = scrolled + "%";
-        }
-      }
-    });
-  }
-  updateScrollProgress();
-
-  /** Attaches links to headings in the document,
-   *  allowing sharing of sections easily */
-  function addHeadingLinks() {
-    const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
-    );
-    for (const heading of headings) {
-      heading.classList.add("group");
-      const link = document.createElement("a");
-      link.className =
-        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
-      link.href = "#" + heading.id;
-
-      const span = document.createElement("span");
-      span.ariaHidden = "true";
-      span.innerText = "#";
-      link.appendChild(span);
-      heading.appendChild(link);
-    }
-  }
-  addHeadingLinks();
-
-  /** Attaches copy buttons to code blocks in the document,
-   * allowing users to copy code easily. */
-  function attachCopyButtons() {
-    const copyButtonLabel = "Copy";
-    const codeBlocks = Array.from(document.querySelectorAll("pre"));
-
-    for (const codeBlock of codeBlocks) {
-      const wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-
-      // Check if --file-name-offset custom property exists
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      // Determine the top positioning class
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
-      const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
-      copyButton.innerHTML = copyButtonLabel;
-      codeBlock.setAttribute("tabindex", "0");
-      codeBlock.appendChild(copyButton);
-
-      // wrap codebock with relative parent element
-      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-
-      copyButton.addEventListener("click", async () => {
-        await copyCode(codeBlock, copyButton);
-      });
-    }
-
-    async function copyCode(block, button) {
-      const code = block.querySelector("code");
-      const text = code?.innerText;
-
-      await navigator.clipboard.writeText(text ?? "");
-
-      // visual feedback that task is completed
-      button.innerText = "Copied";
-
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-      }, 700);
-    }
-  }
-  attachCopyButtons();
-
-  /* Go to page start after page swap - prevent auto-scroll */
-  document.addEventListener("astro:after-swap", () => {
-    // Prevent browser's default hash scroll behavior
-    if (window.location.hash) {
-      // Temporarily remove hash to prevent auto-scroll
-      const hash = window.location.hash;
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      // Only restore hash if user explicitly navigated to it (not on initial load)
-      // This prevents automatic scrolling on page load
-    }
-    // Always scroll to top on page swap
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
-  });
-
-  // Prevent automatic scroll on initial page load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      // If there's a hash, don't auto-scroll - let user click links instead
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
-    });
-  } else {
-    // Page already loaded, ensure we're at top
-    if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
-  }
-</script>
-
 <script>
+  import "@/scripts/post";
   import { watchArticle } from "@/scripts/progress";
 
   // Record the post as read (in this browser only) once most of it is seen.

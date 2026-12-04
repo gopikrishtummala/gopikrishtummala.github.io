@@ -27,8 +27,6 @@ estimated_read_time: 10
 
 *Airflow, Kubeflow, Temporal and Ray all "orchestrate," but they sit at different layers and solve different problems. A map of the layers, using one daily retraining pipeline to show which tool owns which part.*
 
-Part 9 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
-
 ---
 
 Here's a pipeline almost every ML team runs in some form. Every night, once yesterday's user interactions have landed, compute fresh features, retrain a recommendation model on a few dozen GPUs, evaluate it against the model in production, and promote it only if it's better. If anything fails, someone should be able to see what data and code produced which model.

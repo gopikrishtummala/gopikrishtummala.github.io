@@ -23,8 +23,6 @@ estimated_read_time: 8
 
 *Labeling images pixel by pixel: semantic, instance and panoptic segmentation, the encoder-decoder idea, and Segment Anything.*
 
-Module 7 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Object Detection](/posts/computer-vision/computer-vision-module-6-object-detection). Next: [Video and Tracking](/posts/computer-vision/computer-vision-module-8-video-and-tracking).
-
 ---
 
 A box around the loaf of bread says roughly where it is. But the bread is half under a plastic bag, and the box also contains the bag, part of a hand and a corner of the counter. To tell how much of the bread is visible, whether the bag hides something else, or exactly where the hand is grasping, the checkout camera needs to know which *pixels* belong to what.

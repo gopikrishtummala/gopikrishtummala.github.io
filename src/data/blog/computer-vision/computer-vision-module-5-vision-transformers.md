@@ -24,8 +24,6 @@ estimated_read_time: 9
 
 *How transformers came to vision by treating image patches as words, and how self-supervised learning lets them learn from images without labels.*
 
-Module 5 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Convolutional Networks](/posts/computer-vision/computer-vision-module-4-convolutional-networks). Next: [Object Detection](/posts/computer-vision/computer-vision-module-6-object-detection).
-
 ---
 
 Our checkout camera's CNN, fine-tuned on a few thousand store photos, recognizes the products it was trained on. Then the store adds a new brand of oat milk, and someone has to collect and label photos again. Two shifts in vision changed that picture. Transformers gave models a way to take in the whole image at once and to keep improving as they grew. Self-supervised learning let them learn from huge numbers of images without anyone labeling them. Together, they produce general-purpose visual features that adapt to new products with far less work.

@@ -26,8 +26,6 @@ estimated_read_time: 9
 
 *Cameras, lidar, radar, ultrasonics and microphones each measure something different and fail in different conditions. Why the point of carrying several is that they fail differently.*
 
-Module 2 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 1: Architecture](/posts/robotics/autonomous-stack-module-1-architecture). Next: [Module 3: Calibration and Time](/posts/robotics/autonomous-stack-module-3-calibration).
-
 ---
 
 Back at our unprotected left turn: dusk, light rain, a cyclist approaching behind a waiting van, a pedestrian at the far crosswalk. Before the car can decide anything, it has to measure this scene, and no single sensor can measure all of it.

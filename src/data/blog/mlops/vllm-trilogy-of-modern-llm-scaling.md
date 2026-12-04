@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *When you serve a large language model, the GPU usually runs out of memory for conversations long before it runs out of compute. A map of the KV cache, PagedAttention, continuous batching and the other tricks that let one GPU serve many more people.*
 
-Part 5 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Post-Training](/posts/mlops/modern-post-training-peft-2026). Next: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).
-
 ---
 
 You're serving Llama 3 70B to an internal chat app on a single 80 GB GPU. The weights, quantized to 4 bits, take about 35 GB. That leaves roughly 45 GB. The question that decides your costs is how many people can chat at once, and the answer depends almost entirely on how that remaining memory is used.

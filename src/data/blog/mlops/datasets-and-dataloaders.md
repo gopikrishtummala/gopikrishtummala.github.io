@@ -27,10 +27,6 @@ estimated_read_time: 20
 
 ---
 
-Part 2 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Module 1: Data DNA](/posts/mlops/parquet-arrow-quest-for-analytic-speed). Next: [Module 3: Training](/posts/mlops/hidden-engine-of-ai).
-
----
-
 ## TL;DR
 
 - A PyTorch DataLoader with `num_workers=0` is a **serial CPU bottleneck**. On any real training job, `num_workers=4–8` is the floor.
@@ -398,7 +394,6 @@ For a batch of 64 × 3 × 224 × 224 float32 images (~38.5 MB), that's ~4.8 ms v
 **Previous:** [Module 1 — Data DNA: Parquet & Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed)
 
 **Next:** [Module 3 — Training Frameworks: The Engine](/posts/mlops/hidden-engine-of-ai)
-
 
 ---
 

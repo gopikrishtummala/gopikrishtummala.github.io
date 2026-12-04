@@ -24,8 +24,6 @@ estimated_read_time: 9
 
 *A trained diffusion model is a direction-finder, not an image generator. Samplers decide how to walk from noise to an image, and guidance decides how hard to steer toward the prompt.*
 
-Part 3 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Image Diffusion: From U-Net to DiT](/posts/generative-ai/image-diffusion-models-unet-to-dit). Next: [Video Diffusion](/posts/generative-ai/video-diffusion-fundamentals).
-
 ---
 
 Our model from Parts [1](/posts/generative-ai/diffusion-from-molecules-to-machines) and [2](/posts/generative-ai/image-diffusion-models-unet-to-dit) is trained. Give it a noisy latent and the prompt "a red fox in fresh snow, at night," and it says which way the noise lies. That's all it does. Turning that into a finished image involves two separate decisions, and they explain most of the knobs in any image generator's settings.

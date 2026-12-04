@@ -26,8 +26,6 @@ estimated_read_time: 9
 
 *How an image or video diffusion model goes from raw web data to a product: curating and re-captioning data, pre-training from low to high resolution, then quality tuning, preference tuning and reinforcement learning.*
 
-Part 5 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Video Diffusion](/posts/generative-ai/video-diffusion-fundamentals). Next: [Diffusion for Action](/posts/generative-ai/diffusion-for-action-trajectories-policy).
-
 ---
 
 The first four parts explained what a diffusion model is and how it generates. None of that produces a good fox picture without the right training. A model trained only on raw web images with their raw captions can draw a fox, but it may not put it in snow when asked, may make it look like a stock photo from 2009, and may fail entirely at "at night."

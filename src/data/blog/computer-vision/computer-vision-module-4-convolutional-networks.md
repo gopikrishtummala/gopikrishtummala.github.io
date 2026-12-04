@@ -24,8 +24,6 @@ estimated_read_time: 9
 
 *How convolutional networks learn to see, why their design suits images, and the line of architectures from AlexNet to ConvNeXt.*
 
-Module 4 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Feature Detection and Matching](/posts/computer-vision/computer-vision-module-3-features-and-matching). Next: [Vision Transformers](/posts/computer-vision/computer-vision-module-5-vision-transformers).
-
 ---
 
 The self-checkout camera's first job is classification: is the item in front of it a red onion, a red apple, or something else? An onion can appear anywhere in the frame, at any size, rotated any way. Whatever recognizes it has to find "onion-ness" regardless of where it is.

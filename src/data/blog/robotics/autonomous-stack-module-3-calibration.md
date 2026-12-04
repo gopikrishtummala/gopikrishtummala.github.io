@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *Before sensors can be combined, the car must know exactly where each one is, how each lens bends light, and when each measurement was taken. Why tiny errors become big ones at distance, and how cars keep calibration correct while driving.*
 
-Module 3 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 2: Sensors](/posts/robotics/autonomous-stack-module-2-sensors). Next: [Module 4: Localization](/posts/robotics/autonomous-stack-module-4-localization).
-
 ---
 
 At our left turn, the camera sees the pedestrian at the far crosswalk and the lidar measures a column of points at the same spot. To combine them, the car projects the lidar points into the camera image and checks that they land on the person. That only works if the car knows, very precisely, where the lidar sits relative to the camera, how the camera's lens distorts the image, and whether the two measurements were taken at the same instant.

@@ -248,7 +248,14 @@
   }
 
   function init() {
-    void render(collect());
+    void render(collect()).then(() => {
+      // Diagrams are taller than their source blocks, so rendering them pushes
+      // later content down. If the page was opened at a #section, the browser
+      // already scrolled there; scroll again so the heading is still in view.
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (target && window.scrollY > 0) target.scrollIntoView({ block: "start" });
+    });
   }
 
   /** Re-render every diagram from its stored source when the theme changes. */

@@ -28,8 +28,6 @@ estimated_read_time: 12
 
 *Pre-training gives a model knowledge; post-training gives it behavior. A map of the main steps (supervised fine-tuning, LoRA, preference tuning, and reinforcement learning with checkable rewards), following one model as it becomes a SQL assistant.*
 
-Part 4 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Training Frameworks](/posts/mlops/hidden-engine-of-ai). Next: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling).
-
 ---
 
 Your company wants an assistant that turns questions like "what was revenue by region last quarter?" into correct SQL for its own data warehouse. You start with an open base model. It knows a lot of SQL from pre-training on the internet, but ask it a question and it may continue your sentence instead of answering, invent table names, or write a query that runs and returns the wrong number.

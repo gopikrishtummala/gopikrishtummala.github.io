@@ -22,8 +22,6 @@ estimated_read_time: 9
 
 *Where images come from and the first things we do to them: projection, light and color, filtering, and thinking in frequencies.*
 
-Module 2 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [How Machines See](/posts/computer-vision/computer-vision-module-1-how-machines-see). Next: [Feature Detection and Matching](/posts/computer-vision/computer-vision-module-3-features-and-matching).
-
 ---
 
 Before the checkout camera can recognize anything, light has to bounce off an onion, pass through a lens, land on a sensor and become numbers. Every step shapes what the vision system later sees. The lens makes the far end of the counter look smaller and bends straight edges near the corners of the frame. The store's fluorescent lights give everything a greenish cast. The sensor adds noise in dim light. Then, before any learning happens, the image is usually filtered: smoothed, sharpened, resized.

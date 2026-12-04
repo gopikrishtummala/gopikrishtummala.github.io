@@ -1,0 +1,53 @@
+---
+/** Post title block: level, track and read-time chips, title, date, series route. */
+import type { CollectionEntry } from "astro:content";
+import Datetime from "./Datetime.astro";
+import EditPost from "./EditPost.astro";
+import SeriesRoute from "./SeriesRoute.astro";
+import { slugifyStr } from "@/utils/slugify";
+import { getTrackByName } from "@/data/tracks";
+
+type Post = CollectionEntry<"blog">;
+
+export interface Props {
+  post: Post;
+  posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+const { title, pubDatetime, modDatetime, timezone, hideEditPost, track, difficulty, estimated_read_time } = post.data;
+const trackDef = track ? getTrackByName(track) : undefined;
+
+const chip = "rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider";
+const difficultyClass = {
+  Beginner: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+  Intermediate: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  Advanced: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
+} as const;
+---
+
+{(trackDef || difficulty || estimated_read_time) && (
+  <div class="mb-5 flex flex-wrap items-center gap-2">
+    {difficulty && <span class:list={[chip, difficultyClass[difficulty]]}>{difficulty}</span>}
+    {trackDef && (
+      <a href={`/learn/${trackDef.id}`} class:list={[chip, "border-accent/20 bg-accent/5 text-accent hover:border-accent"]}>
+        {trackDef.name}
+      </a>
+    )}
+    {estimated_read_time && (
+      <span class:list={[chip, "border-border bg-secondary text-secondary-foreground"]}>{estimated_read_time} min read</span>
+    )}
+  </div>
+)}
+<h1 transition:name={slugifyStr(title)} class="text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+  {title}
+</h1>
+<div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-secondary-foreground">
+  <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+  <EditPost
+    {hideEditPost}
+    {post}
+    class="rounded-full border border-border bg-element px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground transition hover:border-accent/60 hover:text-accent"
+  />
+</div>
+<SeriesRoute {post} {posts} />

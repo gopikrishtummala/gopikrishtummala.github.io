@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *An HD map tells a self-driving car what the road looks like before its sensors can see it. What these maps contain, how they're built, why keeping them fresh is the hard part, and why cars increasingly draw the map themselves.*
 
-Module 5 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 4: Localization](/posts/robotics/autonomous-stack-module-4-localization). Next: [Module 6: Perception](/posts/robotics/autonomous-stack-module-6-perception).
-
 ---
 
 As our car waits to turn left, a van in the opposite turn lane blocks its view of half the intersection. In the rain, the lane lines on the far street are hard to see. Yet the car needs to know which lane it's turning into, where that lane's stop line and crosswalk are, and that the lane it wants is a through lane, not a turn-only one.

@@ -26,8 +26,6 @@ estimated_read_time: 10
 
 *Perception turns millions of raw measurements per second into a picture of what's around the car, where it is and how it's moving. How fusion, bird's-eye views and occupancy came to define modern perception.*
 
-Module 6 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 5: Mapping](/posts/robotics/autonomous-stack-module-5-mapping). Next: [Module 7: Prediction](/posts/robotics/autonomous-stack-module-7-prediction).
-
 ---
 
 At the left turn, the car's sensors deliver a flood of data every second: images from a ring of cameras, hundreds of thousands of lidar points, radar returns with velocities. None of that, as it stands, says "there's a cyclist behind the van, moving toward us at 25 kilometers per hour." Perception's job is to turn the flood into that sentence, for every relevant thing in the scene, many times a second, with honest uncertainty.

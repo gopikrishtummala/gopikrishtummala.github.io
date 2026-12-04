@@ -24,8 +24,6 @@ estimated_read_time: 9
 
 *A video model is an image model that also has to keep things consistent and moving plausibly over time, at many times the cost. How video diffusion grew from image models with temporal layers to full space-time transformers.*
 
-Part 4 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Sampling and Guidance](/posts/generative-ai/sampling-guidance-diffusion-models). Next: [The Training Lifecycle](/posts/generative-ai/pre-training-post-training-video-diffusion).
-
 ---
 
 The image model from the first three parts can paint a red fox in fresh snow. Now ask for five seconds of the fox leaping into a snowbank. Generate 120 separate images and play them in order, and you get a flipbook from a nervous artist: the fox's coat changes shade from frame to frame, the trees in the background shift, and the leap doesn't follow any arc.

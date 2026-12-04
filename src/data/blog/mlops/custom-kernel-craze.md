@@ -26,8 +26,6 @@ estimated_read_time: 8
 
 *On a modern GPU, arithmetic is cheap and moving data is expensive. A map of why that's true, how fusion and tiling fix it, how FlashAttention works, and when it's worth writing your own kernel.*
 
-Part 7 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference). Next: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
-
 ---
 
 You profile one layer of a transformer during training. The big matrix multiplications, which do almost all of the arithmetic, finish quickly. Then comes a string of small operations: add a bias, apply GELU, apply dropout, add the residual, normalize. Each does very little math, yet together they take a surprisingly large share of the layer's time.

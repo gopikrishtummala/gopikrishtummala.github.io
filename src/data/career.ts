@@ -33,7 +33,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     title: "Software Engineer, Prediction",
-    subtitle: "Zoox · Autonomous Vehicle Systems",
+    subtitle: "Zoox",
     meta: "2022 — 2024",
     icon: "zoox",
     description:

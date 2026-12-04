@@ -24,8 +24,6 @@ estimated_read_time: 10
 
 *The map for this series: what the parts of a self-driving system do, why driving is harder than it looks, and how the architecture has moved from separate modules toward learned systems with safety checks around them.*
 
-Module 1 of 9 in the autonomous stack series. Next: [Module 2: Sensors](/posts/robotics/autonomous-stack-module-2-sensors).
-
 ---
 
 A robotaxi needs to turn left at a city intersection. There's no arrow, so it has to find a gap in oncoming traffic. It's dusk and lightly raining. A cyclist is coming fast in the oncoming bike lane, partly hidden by a van that's also waiting to turn. On the far side, a pedestrian is standing at the crosswalk the car will drive through, looking at their phone.

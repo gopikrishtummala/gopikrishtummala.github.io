@@ -23,8 +23,6 @@ estimated_read_time: 9
 
 *Finding every object in an image and drawing a box around it: from two-stage detectors to YOLO to transformers that predict a set of objects directly.*
 
-Module 6 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Vision Transformers](/posts/computer-vision/computer-vision-module-5-vision-transformers). Next: [Segmentation](/posts/computer-vision/computer-vision-module-7-segmentation).
-
 ---
 
 A classifier answers "what is this image?" But the checkout camera rarely sees one item alone. A customer's basket might hold an onion, two apples, a carton of oat milk and a bag partly covering a loaf of bread. The camera needs to know what each item is *and where it is*, so it can check each against the scanned list and notice one that wasn't scanned.

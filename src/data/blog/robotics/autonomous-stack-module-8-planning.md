@@ -25,8 +25,6 @@ estimated_read_time: 10
 
 *Planning turns everything the car knows into a decision: go now, wait, or creep forward. How planners balance competing goals, why learning to plan from human driving is harder than it looks, and where hybrid planners stand now.*
 
-Module 8 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 7: Prediction](/posts/robotics/autonomous-stack-module-7-prediction). Next: [Module 9: Foundation Models](/posts/robotics/autonomous-stack-module-9-foundation-models).
-
 ---
 
 Everything so far has led to one decision. Our car is in the intersection, waiting to turn left. It knows where it is (Module 4), the layout of the road (Module 5), what's around it (Module 6), and a set of possible futures for the oncoming car, the cyclist and the pedestrian (Module 7). Now it has to choose: turn now, wait for the next gap, or creep forward to see past the van and signal that it intends to go.

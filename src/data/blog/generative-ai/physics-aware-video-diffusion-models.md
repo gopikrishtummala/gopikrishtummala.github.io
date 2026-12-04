@@ -26,8 +26,6 @@ estimated_read_time: 10
 
 *Video models produce motion that looks right far more often than motion that is physically right. What the research shows about how much physics they learn, the four ways people are adding it, and how physical plausibility is measured.*
 
-Part 8 of 8 in the [diffusion series](/posts/generative-ai/diffusion-from-molecules-to-machines). Previous: [Modern Video Models](/posts/generative-ai/modern-video-models-sora-veo-opensora).
-
 ---
 
 Watch the fox from the earlier parts leap into the snowbank and it looks convincing. Look closer and things may be off: the arc of the jump flattens halfway through as if the fox briefly hovered, the snow barely moves where it lands, and a pine cone it brushed past is gone when the camera pans back. None of these break the illusion at a glance. All of them would matter if you wanted to use the video for anything other than watching.

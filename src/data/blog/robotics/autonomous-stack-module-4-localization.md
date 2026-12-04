@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *GPS alone puts a car somewhere within a few meters, the width of a lane. How self-driving cars get to centimeters by combining several imperfect sources, and what happens when one of them fails.*
 
-Module 4 of 9 in the [autonomous stack series](/posts/robotics/autonomous-stack-module-1-architecture). Previous: [Module 3: Calibration and Time](/posts/robotics/autonomous-stack-module-3-calibration). Next: [Module 5: Mapping](/posts/robotics/autonomous-stack-module-5-mapping).
-
 ---
 
 To make our left turn, the car has to know exactly where it is: which lane it's in, how far it is from the stop line, where its front bumper is relative to the crosswalk it's about to cross. Being off by a meter could mean stopping in the crosswalk or turning into the wrong lane of the far street.

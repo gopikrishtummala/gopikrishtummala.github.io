@@ -1,0 +1,96 @@
+---
+/**
+ * The block every article ends with, after the author's own "What I'd
+ * remember" and "Where to go next" sections:
+ *
+ *   1. Series prev/next (or track prev/next for standalone posts)
+ *   2. Related posts: most shared topics, same track first
+ *   3. Related cheatsheets for the post's track
+ */
+import type { CollectionEntry } from "astro:content";
+import SeriesNav from "./SeriesNav.astro";
+import postFilter from "@/utils/postFilter";
+import { getSeriesContext } from "@/utils/getPostsByTrack";
+import { getPostPath } from "@/utils/getPath";
+import { getTrackByName } from "@/data/tracks";
+import { getCheatsheetsForTrack } from "@/data/cheatsheets";
+
+type Post = CollectionEntry<"blog">;
+
+export interface Props {
+  post: Post;
+  posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+const ctx = getSeriesContext(posts, post);
+// Prev/next already appear in SeriesNav; don't repeat them below.
+const skip = new Set([post.id, ctx?.prev?.id, ctx?.next?.id].filter(Boolean));
+
+const tags = new Set(post.data.tags);
+// Rare tags say more than broad ones: sharing "paged-attention" is a strong
+// signal, sharing "deep-learning" is not. Weight each shared tag by rarity.
+const live = posts.filter(postFilter);
+const tagCount = new Map<string, number>();
+live.forEach(p => p.data.tags.forEach(t => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const weight = (t: string) => 1 / Math.log2(1 + (tagCount.get(t) ?? 1));
+const related = live
+  .filter(p => !skip.has(p.id) && p.data.type !== "personal")
+  .map(p => {
+    const shared = p.data.tags.filter(t => tags.has(t)).reduce((n, t) => n + weight(t), 0);
+    const sameTrack = p.data.track && p.data.track === post.data.track ? 1 : 0;
+    const sameSeries = post.data.series_id && p.data.series_id === post.data.series_id ? 1 : 0;
+    // Shared topics matter most; prefer other series or standalone posts over
+    // more parts of this one, which the series route already lists.
+    return { p, score: shared * 2 + sameTrack - 0.5 * sameSeries };
+  })
+  .filter(r => r.score >= 1.5)
+  .sort((a, b) => b.score - a.score || +b.p.data.pubDatetime - +a.p.data.pubDatetime)
+  .slice(0, 3)
+  .map(r => r.p);
+
+const track = post.data.track ? getTrackByName(post.data.track) : undefined;
+const sheets = track ? getCheatsheetsForTrack(track.id).slice(0, 3) : [];
+---
+
+<SeriesNav {post} {posts} />
+
+{
+  (related.length > 0 || sheets.length > 0) && (
+    <aside class="mt-12 grid gap-8 border-t border-border pt-8 md:grid-cols-2" data-pagefind-ignore aria-label="Keep reading">
+      {related.length > 0 && (
+        <div>
+          <h2 class="label mb-3">Related posts</h2>
+          <ul class="space-y-3">
+            {related.map(p => (
+              <li>
+                <a href={getPostPath(p)} class="group block">
+                  <span class="block font-medium text-foreground group-hover:text-accent">{p.data.title}</span>
+                  {p.data.track && <span class="label !text-[0.65rem]">{p.data.track}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {sheets.length > 0 && track && (
+        <div>
+          <h2 class="label mb-3">Quick refreshers</h2>
+          <ul class="space-y-3">
+            {sheets.map(c => (
+              <li>
+                <a href={`/cheatsheets/${c.id}`} class="group block">
+                  <span class="block font-medium text-foreground group-hover:text-accent">{c.title} cheatsheet</span>
+                  <span class="block text-sm text-secondary-foreground">{c.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={`/learn/${track.id}`} class="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
+            All of {track.name} →
+          </a>
+        </div>
+      )}
+    </aside>
+  )
+}

@@ -25,8 +25,6 @@ estimated_read_time: 10
 
 *The core of every agent is a loop: reason, act, observe, repeat. How planning and reflection make it more reliable, and how agents spend extra effort on hard problems.*
 
-Part 1 of 5 in the [agentic AI series](/posts/agentic-ai/agentic-ai-design-patterns). Next: [Part 2: Memory, Tools and Orchestration](/posts/agentic-ai/agentic-ai-design-patterns-part-2).
-
 ---
 
 Our agent has been asked to write a two-page survey of vision-language agents published this year, with citations. A plain language model would answer in one pass from what it remembers. The agent instead works in steps: decide what to look for, search, read what came back, notice what's missing, search again. Every step is a small decision based on what the last one revealed.

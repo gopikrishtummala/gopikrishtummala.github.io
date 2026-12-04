@@ -26,8 +26,6 @@ estimated_read_time: 11
 
 *A model that doesn't fit on one GPU has to be split across many. A map of where training memory goes, how DDP, ZeRO and FSDP divide it, when to add tensor and pipeline parallelism, and how big runs survive failures.*
 
-Part 3 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders). Next: [Post-Training](/posts/mlops/modern-post-training-peft-2026).
-
 ---
 
 Your team wants to fully fine-tune a 7B-parameter model. In 16-bit precision the weights are 14 GB, and an H100 has 80 GB, so it should fit easily. It doesn't. The first training step runs out of memory.

@@ -26,8 +26,6 @@ estimated_read_time: 9
 
 *Recovering the third dimension from images: depth, reconstruction, point clouds, and the scene representations that render real places from new viewpoints.*
 
-Module 9 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Video and Tracking](/posts/computer-vision/computer-vision-module-8-video-and-tracking). Next: [Vision Foundation Models](/posts/computer-vision/computer-vision-module-10-vision-foundation-models).
-
 ---
 
 The checkout camera sees two bottles of olive oil that look identical in the image: same label, same shape, same apparent size. One is a 250 ml bottle close to the camera; the other is a liter bottle further back. A flat image can't tell them apart, and the price difference is large. The camera needs to know how far away things are.

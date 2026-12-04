@@ -25,8 +25,6 @@ estimated_read_time: 9
 
 *How to find the same point in two different images: corners, SIFT descriptors, matching, and RANSAC for fitting models when many matches are wrong.*
 
-Module 3 of 10 in the [computer vision series](/posts/computer-vision/computer-vision-module-1-how-machines-see). Previous: [Image Formation and Filtering](/posts/computer-vision/computer-vision-module-2-image-formation-and-filtering). Next: [Convolutional Networks](/posts/computer-vision/computer-vision-module-4-convolutional-networks).
-
 ---
 
 A customer holds a box of breakfast cereal up to the checkout camera, tilted, partly covered by their hand, much closer than in the store's catalog photo. The catalog has a clean, front-on product image. Is this the same box, or the similar-looking store brand next to it on the shelf?

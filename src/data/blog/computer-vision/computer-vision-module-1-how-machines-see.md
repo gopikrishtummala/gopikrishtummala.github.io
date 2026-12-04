@@ -23,8 +23,6 @@ estimated_read_time: 9
 
 *The map for this series: the ladder of vision tasks, why vision is hard, and how the field moved from hand-designed features to learned ones to foundation models.*
 
-Module 1 of 10 in the computer vision series. Next: [Module 2: Image Formation and Filtering](/posts/computer-vision/computer-vision-module-2-image-formation-and-filtering).
-
 ---
 
 A grocery store installs a camera above its self-checkout. The camera needs to recognize what's being scanned, notice an item that slipped past the scanner, tell a red onion from a red apple, follow a customer's hand as it moves a bag, judge whether an item is a small bottle or a large one, and handle a new product added to the shelves yesterday. Every one of those is a different computer vision problem, and together they span most of the field.
