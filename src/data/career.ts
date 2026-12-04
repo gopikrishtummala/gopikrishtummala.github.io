@@ -1,5 +1,5 @@
 /**
- * Career timeline, newest first. Rendered on /about by CareerTimeline.astro.
+ * Career timeline, newest first. Rendered on the homepage (src/pages/index.astro).
  * `icon` names a logo in public/icons/organizations (see OrgIcon.astro).
  */
 export type OrgName =
@@ -33,7 +33,7 @@ export const CAREER: CareerEntry[] = [
   },
   {
     title: "Software Engineer, Prediction",
-    subtitle: "Autonomous Vehicle Systems",
+    subtitle: "Zoox · Autonomous Vehicle Systems",
     meta: "2022 — 2024",
     icon: "zoox",
     description:

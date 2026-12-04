@@ -22,15 +22,24 @@ const iconMap: Record<string, string> = {
 };
 
 const iconPath = iconMap[name] || "/icons/organizations/default.svg";
+
+// Some logo files have wide empty margins; zoom them so the mark fills the tile.
+const zoom: Partial<Record<string, number>> = { zoox: 1.7 };
+const scale = zoom[name];
 ---
 
+<span
+  class={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md align-middle ring-1 ring-foreground/20 ${className}`}
+  style={`width:${size}px;height:${size}px`}
+>
 <img
   src={iconPath}
   alt={`${name} logo`}
   width={size}
   height={size}
-  class={`inline-block align-middle object-contain ${className}`}
-  style="max-width: 100%; height: auto;"
+  class="size-full object-contain"
+  style={scale ? `transform:scale(${scale})` : undefined}
   onerror="this.style.display='none'"
 />
+</span>
 
