@@ -2,13 +2,12 @@
 import { slugifyStr } from "@/utils/slugify";
 import type { CollectionEntry } from "astro:content";
 import { getPostPath } from "@/utils/getPath";
-import Datetime from "./Datetime.astro";
 
 export interface Props extends CollectionEntry<"blog"> {
   variant?: "h2" | "h3";
 }
 
-const { variant = "h2", data, id, filePath } = Astro.props;
+const { variant = "h2", data } = Astro.props;
 const post = Astro.props as CollectionEntry<"blog">;
 
 // Ensure post.data exists (use destructured data if post.data is missing)
@@ -16,7 +15,7 @@ if (post && !post.data && data) {
   (post as any).data = data;
 }
 
-const { title, description, pubDatetime, modDatetime, timezone, difficulty, track, estimated_read_time } = data;
+const { title, description, pubDatetime, difficulty, track, estimated_read_time } = data;
 
 const displayTitle = title;
 // Series position, shown as a chip: hub posts are the overview, parts are numbered.

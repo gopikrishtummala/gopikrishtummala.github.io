@@ -83,7 +83,7 @@ Go **one level deeper than the reader expects, then stop.** Explain *why* PagedA
 Title
 Byline + date
 One-sentence dek: what the reader will understand by the end.
-Series line (if part of a series)
+(The series route is generated from frontmatter — don't write one.)
 
 Opening (2–4 short paragraphs): the situation, what hurt, what this post covers.
 The running example, introduced.
@@ -142,7 +142,7 @@ A single counterintuitive hook sentence before the opening is fine (for example,
 
 ### Endings
 
-End with **What I'd remember** (lessons, Netflix-style: bold lead sentence, then one or two lines) and **Where to go next** (links). Optionally a short line thanking people or naming sources of the story.
+End with **What I'd remember** (lessons, Netflix-style: bold lead sentence, then one or two lines). **Don't write a "Where to go next" list:** `PostEnd` generates series previous/next, related posts and the track's cheatsheets below the article. Optionally a short line thanking people or naming sources of the story.
 
 For "what we tried" posts, add a short **How to apply this** section before the lessons (Meta style): 3–5 imperative sentences a reader can use on their own system, each with one line of why. For example: "Keep the coordinator dumb. Once it starts making domain decisions, it becomes the thing that fails."
 
@@ -206,15 +206,27 @@ When cleaning up a post, **never delete a diagram to hit a style rule.** A diagr
 - **Merge, don't drop.** If two diagrams show the same thing, combine them into one that keeps the information from both.
 - **Split if it's a wall.** A diagram with more than about 15 nodes is usually two diagrams, or one diagram plus a short list.
 - **Keep it readable at page width.** A flowchart more than about five boxes wide shrinks its text; switch it to top-to-bottom, or add `direction TB` inside wide subgraphs.
-- **Keep it renderable.** Avoid colons and special characters in Gantt task names, quote labels with punctuation, and check it in every site theme (light, dark, cyber, academic).
+- **Keep it renderable.** Avoid colons and special characters in Gantt task names, quote labels with punctuation, and check it in both site themes (dark and light).
 
 ### Series navigation
 
-Replace the gradient HTML banners with one line under the byline:
+**Don't write series navigation by hand.** It is generated from frontmatter:
+`SeriesRoute` renders the numbered route under the byline, and `PostEnd`
+renders previous/next at the end. A hand-written "Part 3 of 10. Previous: …"
+line now shows up twice.
 
-> Part 3 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Previous: [Dataloaders](...). Next: [Post-training](...).
+Declare the position instead:
 
-And the same Previous/Next line at the end.
+```yaml
+track: mlops                      # must match a name in src/data/tracks.ts
+series_id: mlops-roadmap          # must exist in src/data/series.ts
+series_order: 3                   # unique and contiguous from 1 in that series
+type: deep-dive                   # deep-dive | engineering-note | interview
+```
+
+`series_id` and `series_order` always appear together. `scripts/check-content.mjs`
+fails the build on an unknown track or series, a duplicate order, or a gap.
+A standalone post simply omits both and steps through its track instead.
 
 ---
 
@@ -308,7 +320,7 @@ These are the tells that make writing read as machine-generated. Search for them
 
 When we clean up existing posts, in this order:
 
-1. **Template-level fixes across all posts:** replace gradient series banners with the plain series line; strip emoji from headings; rename "Act" headings to descriptive ones; remove "Mature Architecture" and "Graduate Assignment" boilerplate (move worthwhile exercises to interview-prep posts).
+1. **Template-level fixes across all posts:** ~~replace gradient series banners~~ (done: navigation is generated, see section 5); strip emoji from headings; rename "Act" headings to descriptive ones; remove "Mature Architecture" and "Graduate Assignment" boilerplate (move worthwhile exercises to interview-prep posts).
 2. **Trim the longest posts first:** split anything over 3,000 words into a map post plus deep dives, or cut the deep parts and link out.
 3. **Rewrite openings and endings** to the shapes in section 3.
 4. **Fact pass:** remove or source unsourced numbers; date fast-moving facts.

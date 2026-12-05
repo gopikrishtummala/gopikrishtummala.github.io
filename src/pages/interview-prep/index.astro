@@ -7,12 +7,9 @@ import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Hr from "@/components/Hr.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import getPostsByInterviewType, { type InterviewType } from "@/utils/getPostsByInterviewType";
-import getSortedPosts from "@/utils/getSortedPosts";
+import getPostsByInterviewType from "@/utils/getPostsByInterviewType";
 
 const allPosts = await getCollection("blog");
-const posts = getSortedPosts(allPosts);
 
 // Get posts by type
 const theoryPosts = getPostsByInterviewType(allPosts, "Theory");

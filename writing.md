@@ -120,7 +120,16 @@ Bad ones restate the opening sentence, or are vague ("this is an important techn
 
 2. One short intro line under the title (who/what the sheet covers). No more.
 3. Write the cards.
-4. Add the sheet to the right group in `src/pages/cheatsheets/index.astro`.
+4. Add the sheet to the right group in `src/data/cheatsheets.ts`, with the
+   track it supports (or `track: null` if it stands alone):
+
+   ```ts
+   { id: "<id>", track: "mlops", title: "<Title>", description: "<one line>" },
+   ```
+
+   The index page and the track pages both read from that file.
+   `scripts/check-content.mjs` fails the build if a sheet file is missing from
+   the list, or listed without a file.
 5. Build and check: no KaTeX errors, no stray `$` (escape literal dollars as `\$`), links resolve.
 
 ## 13. Checklist

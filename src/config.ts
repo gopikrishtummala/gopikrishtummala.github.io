@@ -1,10 +1,10 @@
 export const SITE = {
-  website: "https://gopikrishtummala.github.io/", // replace this with your deployed domain
+  website: "https://gopikrishnatummala.com/", // the live domain; github.io 301s here
   author: "Gopi Krishna Tummala",
-  profile: "https://gopikrishtummala.github.io/",
+  profile: "https://gopikrishnatummala.com/",
   desc: "Staff Machine Learning Engineer @ Latitude AI | PhD | Ex-Adobe | Ex-Qualcomm | Ex-Zoox | IIT-Madras",
   title: "Gopi Krishna Tummala",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "", // empty: use the generated /og.png (src/pages/og.png.ts)
   lightAndDarkMode: true,
   postPerIndex: 6,
   postPerPage: 6,
