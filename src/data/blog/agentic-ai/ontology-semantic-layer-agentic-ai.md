@@ -179,6 +179,7 @@ Start with the slice the agent actually touches. For the rebooking agent that's 
 - [Retrieval-Augmented Generation in Production](/posts/generative-ai/building-production-rag-opensearch), for the retrieval layer done properly, and the [retrieval cheatsheet](/cheatsheets/retrieval-rag).
 - [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp#tools-through-mcp), for serving and operating agents that call tools.
 - [Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository), for the same argument applied to a repository: give the agent a model of the domain it works in.
+- [Agent Engineering](/posts/agentic-ai/portable-coding-agents), for how skills and MCP carry across coding tools.
 
 **Questions to sit with**
 

@@ -90,6 +90,7 @@ Then the harness, the part of the field with the most momentum right now:
 - **[Discovery Harnesses](/posts/agentic-ai/co-scientist-alphaevolve-discovery-harnesses)**: Google's Co-Scientist and AlphaEvolve, harnesses that generate, test and evolve scientific hypotheses and algorithms.
 - **[Craft Anything](/posts/agentic-ai/craft-anything-rebuilding-software)**: the open-source project where a coding agent studies an app or website and rebuilds it, and what that means for software.
 - **[Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository)**: the half of the harness you own, and what to build in your own repository first.
+- **[Agent Engineering](/posts/agentic-ai/portable-coding-agents)**: what ports between Claude Code, Codex and Copilot, and what you rewrite for each.
 
 One companion post sits underneath all of them:
 
