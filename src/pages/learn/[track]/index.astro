@@ -14,6 +14,7 @@ import { getPostPath } from "@/utils/getPath";
 import { TRACKS, renderPathStep, type TrackDef } from "@/data/tracks";
 import { getCheatsheetsForTrack } from "@/data/cheatsheets";
 import { SITE } from "@/config";
+import { breadcrumbSchema } from "@/utils/structuredData";
 
 export function getStaticPaths() {
   return TRACKS.map(track => ({ params: { track: track.id }, props: { info: track } }));
@@ -28,9 +29,24 @@ const standalone = getSortedPosts(inTrack.filter(p => !p.data.series_id));
 const sheets = getCheatsheetsForTrack(info.id);
 const trackPaths = inTrack.map(p => getPostPath(p));
 const minutes = inTrack.reduce((n, p) => n + (p.data.estimated_read_time ?? 0), 0);
+
+// Mirrors the visible "Home / Learn / <track>" trail in the nav below.
+const crumbs = breadcrumbSchema(
+  [
+    { name: "Home", href: "/" },
+    { name: "Learn", href: "/learn" },
+    { name: info.name },
+  ],
+  Astro.url
+);
 ---
 
 <Layout title={`${info.title} | ${SITE.title}`} description={info.description}>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(crumbs)}
+  />
   <Header />
   <main id="main-content" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
     <section class="!px-0 pt-12">

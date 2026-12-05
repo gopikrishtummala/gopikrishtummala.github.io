@@ -2,49 +2,58 @@
 import { ClientRouter } from "astro:transitions";
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import { SITE } from "@/config";
+import { X_HANDLE } from "@/data/profiles";
+import { articleSchema, pageSchema } from "@/utils/structuredData";
 import "@/styles/global.css";
 
 export interface Props {
   title?: string;
   author?: string;
-  profile?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
   scrollSmooth?: boolean;
+  /**
+   * JSON-LD for this page, built with src/utils/structuredData.ts. Pages that
+   * know what they are pass one; the rest fall back below.
+   */
+  schema?: object;
 }
 
 const {
   title = SITE.title,
   author = SITE.author,
-  profile = SITE.profile,
   description = SITE.desc,
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
   pubDatetime,
   modDatetime,
   scrollSmooth = false,
+  schema,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.url);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
-};
+/**
+ * One JSON-LD block per page. Callers pass `schema`; otherwise a page with a
+ * publish date is an article and everything else is a plain WebPage. The old
+ * code emitted BlogPosting unconditionally, which put
+ * `datePublished: "undefined"` on the homepage and every listing page.
+ */
+const structuredData =
+  schema ??
+  (pubDatetime
+    ? articleSchema({
+        headline: title.replace(` | ${SITE.title}`, ""),
+        description,
+        canonicalURL,
+        image: socialImageURL,
+        pubDatetime,
+        modDatetime,
+      })
+    : pageSchema({ title, description, canonicalURL }));
 ---
 
 <!doctype html>
@@ -78,7 +87,6 @@ const structuredData = {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
-    <meta name="keywords" content="machine learning, AI, autonomous vehicles, robotics, deep learning, research, engineering" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -118,8 +126,8 @@ const structuredData = {
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
-    <meta property="twitter:creator" content="@gopikrishtummala" />
-    <meta property="twitter:site" content="@gopikrishtummala" />
+    <meta property="twitter:creator" content={X_HANDLE} />
+    <meta property="twitter:site" content={X_HANDLE} />
 
     <!-- Google JSON-LD Structured data -->
     <script

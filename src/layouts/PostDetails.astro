@@ -14,6 +14,7 @@ import PostEnd from "@/components/PostEnd.astro";
 import { getPostPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { SITE } from "@/config";
+import { articleSchema } from "@/utils/structuredData";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -31,6 +32,7 @@ const {
   pubDatetime,
   modDatetime,
   tags,
+  track,
 } = post.data;
 
 const { Content, headings } = await render(post);
@@ -57,6 +59,19 @@ const ogImage = ogImageUrl
   ? new URL(ogImageUrl, Astro.url.origin).href
   : undefined;
 
+// The article JSON-LD. `headline` is the bare title: the " | site" suffix
+// belongs in the <title> tag, not in structured data.
+const schema = articleSchema({
+  headline: title,
+  description,
+  canonicalURL: canonicalURL ?? new URL(Astro.url.pathname, Astro.url),
+  image: ogImage,
+  pubDatetime,
+  modDatetime,
+  keywords: tags,
+  section: track,
+});
+
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
   author,
@@ -66,6 +81,7 @@ const layoutProps = {
   canonicalURL,
   ogImage,
   scrollSmooth: true,
+  schema,
 };
 
 ---

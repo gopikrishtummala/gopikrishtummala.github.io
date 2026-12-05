@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
+import { homeSchema } from "@/utils/structuredData";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Socials from "@/components/Socials.astro";
@@ -65,7 +66,7 @@ const focus = [
 ];
 ---
 
-<Layout>
+<Layout schema={homeSchema()}>
   <Header />
   <main id="main-content" data-layout="index" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
     <!-- Hero -->

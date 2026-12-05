@@ -3,6 +3,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
+import { articleSchema } from "@/utils/structuredData";
 
 export interface Props {
   frontmatter: {
@@ -12,9 +13,23 @@ export interface Props {
 }
 
 const { frontmatter } = Astro.props;
+
+// A cheatsheet is a reference page, not a dated blog post.
+const canonicalURL = new URL(Astro.url.pathname, Astro.url);
+const schema = articleSchema({
+  type: "TechArticle",
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  canonicalURL,
+  section: "Cheatsheets",
+});
 ---
 
-<Layout title={`${frontmatter.title} | Cheatsheets | ${SITE.title}`} description={frontmatter.description}>
+<Layout
+  title={`${frontmatter.title} | Cheatsheets | ${SITE.title}`}
+  description={frontmatter.description}
+  schema={schema}
+>
   <Header />
   <main id="main-content" class="cheatsheet">
     <section class="app-prose mb-28 max-w-app prose-img:border-0" data-pagefind-body>

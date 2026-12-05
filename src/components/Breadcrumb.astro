@@ -1,4 +1,6 @@
 ---
+import { breadcrumbSchema, type Crumb } from "@/utils/structuredData";
+
 // Remove current url path and remove trailing slash if exists
 const currentUrlPath = Astro.url.pathname.replace(/\/+$/, "");
 
@@ -21,7 +23,28 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
     `${breadcrumbList[1]} ${Number(breadcrumbList[2]) === 1 ? "" : "(page " + breadcrumbList[2] + ")"}`
   );
 }
+
+/**
+ * BreadcrumbList JSON-LD, built from the same `breadcrumbList` the nav below
+ * renders so the names match the visible text. Without this the trail never
+ * reaches the SERP. The last crumb is the current page, so it carries no URL.
+ */
+const crumbs: Crumb[] = [
+  { name: "Home", href: "/" },
+  ...breadcrumbList.map((breadcrumb, index) => ({
+    name: decodeURIComponent(breadcrumb),
+    href: index + 1 === breadcrumbList.length ? undefined : `/${breadcrumb}/`,
+  })),
+];
+
+const schema = breadcrumbSchema(crumbs, Astro.url);
 ---
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(schema)}
+/>
 
 <nav
   class="mx-auto mt-10 w-full max-w-6xl px-4 text-xs uppercase tracking-[0.2em] text-secondary-foreground sm:px-6"
