@@ -141,4 +141,4 @@ Bad ones restate the opening sentence, or are vague ("this is an important techn
 - [ ] Every number verified or removed.
 - [ ] Cards 40–120 words; sheet 10–20 cards.
 - [ ] Go-deeper links resolve; overlapping concepts cross-link instead of duplicating.
-- [ ] Sheet is listed in the index.
+- [ ] Sheet is registered in `src/data/cheatsheets.ts` with its track (see §12). The build fails if the file and the list disagree.

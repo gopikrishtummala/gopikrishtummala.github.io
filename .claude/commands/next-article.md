@@ -1,83 +1,65 @@
 # next-article
 
-Suggest and draft the next logical article(s) for this blog, based on existing content gaps and series progressions.
+Suggest the next post worth writing, based on what already exists and where the
+gaps are.
 
 ## Usage
+
 `/next-article [--track <track>] [--type <type>]`
 
 Examples:
-- `/next-article` — scans all tracks and suggests the 3 best next articles
-- `/next-article --track "GenAI Systems"` — suggests next for that track specifically
-- `/next-article --type series` — focuses on continuing unfinished series
+- `/next-article` — scan every track, propose the three best candidates
+- `/next-article --track "GenAI Systems"` — one track only
+- `/next-article --type series` — focus on finishing incomplete series
 
 ---
 
-## What this skill does
+## Derive the inventory, don't assume it
 
-1. **Read** `src/data/blog/` to catalog all existing posts by track
-2. **Identify gaps** by comparing against the syllabus in `src/pages/learn/[track]/index.astro`
-3. **Detect incomplete series** (e.g., a Part 3 that references a Part 4 not yet written)
-4. **Propose** the top 3 candidate articles with rationale
-5. **Draft** the chosen article when the user confirms
+An earlier version of this file hardcoded a per-track list of posts and gaps. It
+went stale within a few months — it listed four tracks when there were six, and
+knew nothing about 52 series-tagged posts. **Read the current state every time.**
 
----
+| What | Where |
+|---|---|
+| The tracks | `src/data/tracks.ts` — `id`, `name`, and the `path` syllabus steps |
+| The series | `src/data/series.ts` — `id`, `title`, `track`, `outcomes` |
+| The posts | `src/data/blog/**` frontmatter: `track`, `series_id`, `series_order`, `tags`, `type` |
+| The backlog | [docs/writing/roadmap.md](../../docs/writing/roadmap.md) |
+| The cheatsheets | `src/data/cheatsheets.ts` |
 
-## Known series and gaps to check
-
-### GenAI Systems Track
-Current posts (verify in the file system):
-- Diffusion: Foundations → Architectures → Sampling → Video → Training Lifecycle → Policy → Frontier → Physics-Aware
-- **Gap candidates**: Vision-Language Models (CLIP, LLaVA, Flamingo), Flow Matching vs Diffusion, LoRA / PEFT for generative models
-
-### MLOps & Production Track  
-Current posts: Datasets, vLLM Trilogy, Custom Kernels, Inference lifecycle, Agentic MLOps, Parquet/Arrow, Post-Training PEFT
-- **Gap candidates**: Quantization deep dive (GPTQ, AWQ, bitsandbytes), Serving benchmarks (TGI vs vLLM vs TensorRT-LLM), Observability for LLMs
-
-### Fundamentals Track
-Current posts: XGBoost, Transformers, VAEs, Backprop Math, Python interview hacks
-- **Gap candidates**: Reinforcement Learning (mentioned in syllabus but missing), Attention variants (GQA, MQA, MLA), Embedding models and retrieval
-
-### Robotics Track
-Current posts: Modules 1–9 of Autonomous Stack series
-- **Gap candidates**: Module 10 (End-to-end learning), Module 11 (Sim2Real), or a "Robotics Interview Prep" summary post
-
-### Agentic AI Track
-Current posts: Parts 1–5 of Design Patterns series
-- **Gap candidates**: Part 6 (Real-world deployments), MCP deep dive, Tool-use reliability patterns
+Remember the folder and the track are independent — group by the `track:`
+frontmatter, not by directory. See
+[docs/architecture/overview.md](../../docs/architecture/overview.md).
 
 ---
 
-## Article Selection Criteria
+## Steps
 
-Rank candidates by:
-1. **Series completion** — continuing a series readers are mid-way through (highest priority)
-2. **Interview relevance** — topics frequently asked at top ML companies
-3. **Uniqueness** — something Gopi has direct experience with (Adobe Firefly, Zoox, Qualcomm)
-4. **Syllabus alignment** — fills a gap explicitly listed in the learning path syllabus
+1. **Catalogue.** Build the real inventory from the sources above: posts per
+   track, and for each series its parts in `series_order` with any hub at 0.
 
----
+2. **Find the gaps.**
+   - **Incomplete series** — a series whose `outcomes` in `src/data/series.ts`
+     are not all covered by its existing parts, or whose last part points
+     somewhere nothing exists yet.
+   - **Unwritten syllabus steps** — entries in a track's `path` array with no
+     post behind them.
+   - **Roadmap items** — anything still unchecked in `docs/writing/roadmap.md`.
+   - **Thin tracks** — a track with noticeably fewer posts than its syllabus
+     implies.
 
-## When drafting the selected article
+3. **Rank** the candidates by:
+   1. Finishing a series a reader has already started
+   2. Interview relevance
+   3. The author's direct experience — read `src/data/career.ts` rather than
+      assuming an employer
+   4. Syllabus alignment
 
-Invoke the `/write-article` logic (same style guide applies):
-- Voice: practitioner, not textbook
-- Structure: Act 0 (hook) → Act 1 (mechanism) → Act 2 (depth) → Act 3 (production) → Interview Angles → Takeaways
-- At least one mermaid architecture diagram
-- TL;DR bullet points at the top
-- Correct series-nav block if part of a series
+4. **Propose the top three.** For each: working title, track, folder, whether it
+   joins a series (with the `series_id` and the next free `series_order`), the
+   gap it closes, and one line on the angle.
 
----
+5. **On confirmation**, hand off to `/write-article`.
 
-## After suggesting
-
-Present options like:
-
-```
-Here are 3 recommended next articles:
-
-1. **[Track] Title** — Why: [reason]. Estimated length: X min read.
-2. **[Track] Title** — Why: [reason]. Estimated length: X min read.
-3. **[Track] Title** — Why: [reason]. Estimated length: X min read.
-
-Which would you like me to draft? (Reply with 1, 2, 3, or describe something different)
-```
+Propose; do not start writing until the user picks one.

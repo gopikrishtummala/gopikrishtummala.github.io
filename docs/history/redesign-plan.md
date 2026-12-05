@@ -79,7 +79,7 @@ Three audiences, served without confusing them:
 - `/projects`: 4–6 NDA-safe engineering case studies (problem, architecture diagram, decisions and trade-offs, bottlenecks, lessons).
 - `/about` as a technical identity page: problems you like, engineering philosophy, specialties, research, production work, career timeline.
 - Verify job title, employer and career claims in the hero.
-- Update `style.md` and `writing.md`; a new default OG image; decide whether to keep the one-post mindmap component.
+- Update `docs/writing/style.md` and `docs/writing/cheatsheets.md`; a new default OG image; decide whether to keep the one-post mindmap component.
 
 ## Verification
 - Per phase: `pnpm astro check && pnpm build`, plus the build-time content checks.
@@ -107,12 +107,12 @@ Three audiences, served without confusing them:
 - [x] P7 Polish. **`/projects` was dropped at the owner's request.** Draft case studies were written from the four titles in the original plan and inferred from public career history; they described system patterns rather than anything verified, so they risked creating a false impression and were deleted rather than published. The same reasoning applies to `/about`: it stays as the owner's own CV-level text, not a rewritten "technical identity" page. Anything said about the owner's work must match the CV and the existing descriptions.
   - Canonical URLs now point at the live domain. `SITE.website` was `gopikrishtummala.github.io`, which 301-redirects to `gopikrishnatummala.com`, so every canonical tag, the RSS feed and every OG image URL named a host that redirects.
   - The default OG image is the generated `/og.png` (built from `SITE.desc`) instead of the stock AstroPaper `astropaper-og.jpg`, which is deleted.
-  - `style.md`: diagrams are checked in two themes, not four; series navigation is generated from frontmatter (`track`, `series_id`, `series_order`, `type`) and must not be hand-written, since `SeriesRoute` and `PostEnd` already render it.
-  - `writing.md` §12: a new cheatsheet is registered in `src/data/cheatsheets.ts` with its track, not in the index page.
+  - `docs/writing/style.md`: diagrams are checked in two themes, not four; series navigation is generated from frontmatter (`track`, `series_id`, `series_order`, `type`) and must not be hand-written, since `SeriesRoute` and `PostEnd` already render it.
+  - `docs/writing/cheatsheets.md` §12: a new cheatsheet is registered in `src/data/cheatsheets.ts` with its track, not in the index page.
   - `astro check` is clean at 0 errors, 0 warnings, 0 hints (dead imports left over from P4-P6 removed).
   - The one-post mindmap component was already deleted in P0.
 
 ### Still owned by the owner
 
-- **The homepage hero says "Ph.D. Computer Vision".** `/about`, `/cv` and `src/data/career.ts` all say Computer Science. Three sources against one; left unchanged because career claims are the owner's to confirm.
+- ~~The homepage hero says "Ph.D. Computer Vision".~~ Fixed in `24fd1ff`: the hero now reads Computer Science, matching `/about`, `/cv` and `src/data/career.ts`.
 - Whether `/projects` should exist at all, and if so with what content.

@@ -15,7 +15,7 @@
  *
  * Contrast (WCAG AA, 4.5:1 for body text) is checked for foreground,
  * secondary-foreground and accent against background in both themes; see
- * REDESIGN-PLAN.md.
+ * docs/history/redesign-plan.md.
  */
 :root,
 html[data-theme="dark"] {

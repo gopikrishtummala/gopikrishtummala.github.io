@@ -17,7 +17,8 @@ resume/*.fls
 resume/*.log
 resume/*.out
 resume/*.synctex.gz
-docs/
+# Local HTML question books (cb46422); the tracked docs tree is markdown
+docs/**/*.html
 
 # Local editor/session config
 .claude/launch.json

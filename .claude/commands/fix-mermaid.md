@@ -1,111 +1,98 @@
 # fix-mermaid
 
-Audit and rewrite mermaid diagrams in a blog post to be beautiful, readable, and theme-consistent.
+Audit and rewrite the Mermaid diagrams in a post so they are readable at page
+width and correct in both themes.
 
 ## Usage
+
 `/fix-mermaid <file-path>`
 
 Example: `/fix-mermaid src/data/blog/mlops/vllm-trilogy-of-modern-llm-scaling.md`
 
 ---
 
-## What this skill does
+## How diagrams are rendered here
 
-1. **Read** the specified markdown file
-2. **Find** all ` ```mermaid ``` ` blocks
-3. **Audit** each diagram for:
-   - Nodes with labels that are too long (> 35 chars per line) — causes clipping
-   - Missing `\n` line breaks in multi-word node labels
-   - Missing `style` declarations for key/entry nodes
-   - Subgraphs without descriptive titles
-   - Diagrams with > 20 nodes (split or simplify)
-   - Syntax errors (unclosed quotes, missing arrows)
-4. **Rewrite** problematic diagrams following the rules below
-5. **Add** italicized captions after each diagram if missing
+`src/components/Mermaid.astro` renders every ` ```mermaid ` fence client-side.
+Two consequences that drive every rule below:
 
----
+1. **Colours come from the site's CSS custom properties at runtime**, resolved
+   when the diagram renders and re-resolved when the reader toggles the theme.
+   There is no colour table to keep in sync.
+2. **Never put `style` directives or hex colours in a diagram.** A hardcoded
+   fill ignores the theme and will be unreadable in one of the two. Mermaid's
+   own parser also rejects the `color-mix()` values the tokens use, which is why
+   the component resolves them through a probe element first.
 
-## Mermaid Quality Rules
-
-### Node Labels
-- Max 35 chars per line. Use `\n` for breaks: `A["Multi-Head Attention\n(Q, K, V projections)"]`
-- Always quote labels with special chars, parentheses, or line breaks
-- Use `<small>` HTML sparingly for dimension annotations inside nodes
-
-### Graph Direction
-- `graph TD` (top-down): default for sequential pipelines, training loops
-- `graph LR` (left-right): preferred for data flow, encoder→decoder
-- `graph TB` same as TD — pick one and be consistent per article
-
-### Node Shapes
-- `[text]` — rectangle (default, process step)  
-- `(text)` — rounded (data/state)
-- `{text}` — diamond (decision)
-- `[(text)]` — cylinder (database/storage)
-- `((text))` — circle (start/end)
-- `[/text/]` — parallelogram (I/O)
-
-### Subgraphs
-```
-subgraph Title["🔷 Human-Readable Title"]
-  ...
-end
-```
-- Always add emoji for quick visual scanning
-- Keep subgraph title ≤ 30 chars
-- Use `direction LR` inside subgraph if it needs its own layout
-
-### Styles
-Apply to at least: entry nodes, exit nodes, and critical decision points.
-```
-style NodeId fill:#10b981,color:#fff,stroke:#059669,stroke-width:2px
-```
-
-Use these accent colors that match the site themes:
-- Green (light theme accent): `#10b981` / `#059669`
-- Amber (dark theme accent): `#f59e0b` / `#d97706`
-- Purple (cyber accent): `#a855f7` / `#9333ea`
-- Neutral bg: use `#f3f4f6` for light, don't hardcode dark bg
-
-For multi-node color coding, use `classDef`:
-```
-classDef primary fill:#10b981,color:#fff,stroke:#059669
-classDef secondary fill:#f3f4f6,color:#1a1a1a,stroke:#d1d5db
-class NodeA,NodeB primary
-class NodeC secondary
-```
-
-### Sequence Diagrams
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant S as Server
-    participant DB as Database
-
-    C->>S: POST /infer {prompt}
-    S->>DB: Fetch KV cache
-    DB-->>S: Cache hit ✓
-    S-->>C: Generated tokens
-    Note over S: Prefill: O(n²)<br/>Decode: O(n) per token
-```
-- Use `participant X as Label` for short IDs with readable labels
-- Use `->>` for sync calls, `-->>` for responses, `-)` for async
-- Add `Note over` for important annotations
-
-### Common Mistakes to Fix
-| Bad | Good |
-|-----|------|
-| `A[This is a very long label that will definitely overflow]` | `A["This is a long\nlabel split here"]` |
-| Missing diagram caption | `*Figure 2: Transformer block with AdaLN conditioning.*` |
-| `graph TD` with > 15 nodes | Split into 2 focused diagrams |
-| All nodes same color | Style entry/exit/decision nodes distinctly |
-| `subgraph X` with no title | `subgraph X["📊 Descriptive Title"]` |
+There are **two themes, dark and light**. `cyber` and `academic` were deleted.
+Background on this: [docs/architecture/post-page.md](../../docs/architecture/post-page.md)
+and [docs/architecture/design-system.md](../../docs/architecture/design-system.md).
+The editorial rules live in [docs/writing/style.md](../../docs/writing/style.md)
+under "Working with diagrams" and win over anything here.
 
 ---
 
-## Output
+## Steps
 
-Rewrite the mermaid blocks in-place and report:
-- How many diagrams were found
-- What was changed in each
-- Any diagrams that are already well-formed (no change needed)
+1. Read the file and find every ` ```mermaid ` block.
+2. Audit each one against the rules below.
+3. Rewrite the problems. **Never delete a diagram to satisfy a rule** — a
+   diagram usually carries information the prose does not. Restyle it, split it,
+   or move a fact into the caption.
+4. Add an italic caption to any diagram missing one.
+5. Report what changed, per diagram.
+
+---
+
+## Rules
+
+### Colour
+- **No `style` lines, no `classDef` with hex, no `fill:`/`stroke:` colours.**
+  Remove them; the tokens handle it.
+- **No emoji** in node or subgraph labels.
+
+### Labels
+- Max ~35 characters per line. Break with `<br/>`, not `\n`.
+- Quote any label containing punctuation, parentheses or a line break.
+- Sentence case, short, plain words.
+
+### Direction and size
+- Prefer `flowchart TB`. A chart more than about five boxes wide shrinks its
+  text to nothing at page width — this is the most common real defect.
+- Use `direction TB` inside wide subgraphs.
+- More than ~20 nodes is usually two diagrams, or one diagram plus a short list.
+- Give every subgraph a short descriptive title.
+
+### Shapes
+| Syntax | Meaning |
+|---|---|
+| `[text]` | process step |
+| `(text)` | data or state |
+| `{text}` | decision |
+| `[(text)]` | storage |
+| `((text))` | start or end |
+| `[/text/]` | input or output |
+
+### Caption
+Every diagram is followed by an italic caption that states the **takeaway**, not
+a restatement of the labels:
+
+```markdown
+*Figure 2: the queue is the only place backpressure can be applied.*
+```
+
+### Renderability
+Avoid colons and special characters in Gantt task names; quote labels with
+punctuation.
+
+---
+
+## Verify
+
+```bash
+pnpm build
+pnpm preview
+```
+
+Open the post and check every diagram **in both themes** — toggle with the
+header button. Confirm no diagram overflows horizontally at 375px.
