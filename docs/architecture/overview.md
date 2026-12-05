@@ -34,7 +34,7 @@ There are **9 content folders and 6 tracks**, and they do not line up:
 
 | Folder | Posts | `track:` values inside |
 |---|---|---|
-| `agentic-ai/` | 9 | Agentic AI |
+| `agentic-ai/` | 10 | Agentic AI |
 | `computer-vision/` | 11 | Computer Vision **and** GenAI Systems |
 | `fundamentals/` | 6 | Fundamentals |
 | `generative-ai/` | 14 | GenAI Systems |
@@ -96,7 +96,7 @@ separation is the whole point of keeping order in frontmatter.
 | `archives/index.astro` | `/archives` |
 | `og.png.ts` · `rss.xml.ts` · `robots.txt.ts` | `/og.png`, `/rss.xml`, `/robots.txt` |
 
-271 routes total.
+273 routes total.
 
 ---
 

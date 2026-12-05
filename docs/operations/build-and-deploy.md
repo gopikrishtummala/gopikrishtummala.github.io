@@ -32,7 +32,7 @@ flowchart LR
 | `check-content.mjs` | Relational content errors a per-file schema cannot see — unknown track, duplicate `series_order`, gap in a series, track/series mismatch, empty track, duplicate URL, cheatsheet file and registry out of step. Runs *before* Astro so a content bug never costs a full build. |
 | `astro check` | Types across `.astro` and `.ts`. Should be **0 errors, 0 warnings, 0 hints**. |
 | `astro build` | The static site into `dist/`. |
-| `check-links.mjs` | Every internal link in `dist/` resolves, including `#fragment` targets. ~10,400 links. |
+| `check-links.mjs` | Every internal link in `dist/` resolves, including `#fragment` targets. ~10,500 links. |
 | `pagefind` | Builds the search index. |
 | `cp` | Copies the index back into `public/` so `pnpm dev` has search. |
 
@@ -94,12 +94,12 @@ Current baseline:
 
 | Metric | Value |
 |---|---|
-| Routes | 271 |
+| Routes | 273 |
 | KaTeX spans | 1,358 |
-| Mermaid blocks | 161 |
-| Shiki blocks | 182 |
-| h2 ids | 994 |
-| Internal links checked | 10,408 |
+| Mermaid blocks | 164 |
+| Shiki blocks | 190 |
+| h2 ids | 1,005 |
+| Internal links checked | 10,507 |
 
 If `rehype-katex` ever stops running, `katex_spans` drops to zero across every
 maths route in one line of diff — which a raw HTML diff would drown in noise.

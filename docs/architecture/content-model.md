@@ -12,7 +12,7 @@ skips anything starting with `_`:
 loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/data/blog" })
 ```
 
-71 posts today (70 `.md`, one `.mdx`), across 6 tracks and 6 series, plus 22
+72 posts today (71 `.md`, one `.mdx`), across 6 tracks and 6 series, plus 22
 cheatsheets that live outside the collection.
 
 ---

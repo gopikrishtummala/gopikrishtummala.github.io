@@ -6,7 +6,7 @@ production ML systems.
 
 **Live**: [gopikrishnatummala.com](https://gopikrishnatummala.com/)
 
-71 posts · 22 cheatsheets · 6 learning tracks · 6 series
+72 posts · 22 cheatsheets · 6 learning tracks · 6 series
 
 ## Tech stack
 

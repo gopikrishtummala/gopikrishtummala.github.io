@@ -1,6 +1,6 @@
 # AGENTS.md
 
-A personal engineering knowledge system: **71 posts, 22 cheatsheets, 6 learning
+A personal engineering knowledge system: **72 posts, 22 cheatsheets, 6 learning
 tracks, 6 series**, built with Astro 7 as a static site and deployed to GitHub
 Pages on push to **`master`** (not `main`). Live at
 [gopikrishnatummala.com](https://gopikrishnatummala.com/).
@@ -88,8 +88,8 @@ node scripts/snapshot.mjs dist > before.csv
 node scripts/snapshot.mjs dist > after.csv && diff before.csv after.csv
 ```
 
-Baseline: 271 routes · 1,358 KaTeX spans · 161 Mermaid blocks · 182 Shiki
-blocks · 994 h2 ids · 10,408 internal links. A change that should not alter
+Baseline: 273 routes · 1,358 KaTeX spans · 164 Mermaid blocks · 190 Shiki
+blocks · 1,005 h2 ids · 10,507 internal links. A change that should not alter
 output must not move a single number. Details in
 [docs/operations/build-and-deploy.md](docs/operations/build-and-deploy.md).
 
