@@ -126,6 +126,7 @@ For anything an agent produces that others will rely on, verify it with somethin
 
 - [Part 5: The Production Guide](/posts/agentic-ai/agentic-ai-design-patterns-part-5), the next part.
 - [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp), for sandboxes, permissions and tracing in infrastructure.
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for checking an action against domain rules before it runs.
 - Papers: [indirect prompt injection](https://arxiv.org/abs/2302.12173), [why multi-agent systems fail](https://arxiv.org/abs/2503.13657).
 
 Previous: [Part 3: Agents in the World](/posts/agentic-ai/agentic-ai-design-patterns-part-3). Next: [Part 5: The Production Guide](/posts/agentic-ai/agentic-ai-design-patterns-part-5).

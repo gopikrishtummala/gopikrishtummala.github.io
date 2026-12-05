@@ -94,6 +94,7 @@ The constructive uses are substantial: migrating legacy systems you own, porting
 
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), on the runtime design behind tools like this.
 - [Discovery Harnesses](/posts/agentic-ai/co-scientist-alphaevolve-discovery-harnesses), for other agents that iterate against a concrete judge.
+- [Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository), for building that kind of judge into your own repository.
 - [Part 4: Failure Modes and Safety](/posts/agentic-ai/agentic-ai-design-patterns-part-4), for sandboxing and least privilege.
 - The [Craft Anything repository](https://github.com/storytold/craft-anything) and its README.
 

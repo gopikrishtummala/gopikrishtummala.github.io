@@ -102,6 +102,7 @@ When the answer is wrong, the first question is always: was the right passage re
 
 ## Where to go next
 
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for the questions semantic similarity can't answer because they are about structure.
 - [Beyond Parquet: Lance](/posts/mlops/lance-lancedb-data-layer-for-ml), for keeping text, vectors and media in one versioned table.
 - [The Ray Field Guide](/posts/mlops/ray-field-guide-core-to-production#ray-data-streaming-the-pipeline), for computing embeddings over millions of documents.
 - Liu et al., [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172).

@@ -276,6 +276,7 @@ A well-engineered repository shouldn't need you to re-explain how to build, test
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), for the runtime side: loop, tools, context, permissions.
 - [Part 4: Failure Modes and Safety](/posts/agentic-ai/agentic-ai-design-patterns-part-4), for sandboxing, least privilege and what goes wrong.
 - [Craft Anything](/posts/agentic-ai/craft-anything-rebuilding-software), for a harness whose evaluator is the original software.
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for the same idea in a business domain rather than a codebase.
 - Anthropic on [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents); the [AGENTS.md](https://agents.md/) convention; the [Agent Skills](https://agentskills.io/) specification; [GitHub Copilot customization](https://docs.github.com/en/copilot/reference/customization-cheat-sheet).
 
 **Questions to sit with**

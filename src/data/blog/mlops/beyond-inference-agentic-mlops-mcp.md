@@ -159,6 +159,7 @@ mindmap
 
 - The [Model Context Protocol docs](https://modelcontextprotocol.io/).
 - [Agentic AI Design Patterns](/posts/agentic-ai/agentic-ai-design-patterns), for the design side of agents.
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for why exposing a tool doesn't tell an agent when calling it is valid.
 - [Behind the Generate Button](/posts/generative-ai/multi-stage-generation-pipelines#from-a-pipeline-to-an-agent), for agents that orchestrate image and video models as tools.
 - [Coding With AI Without Losing Your Edge](/posts/interview-prep/ai-assisted-coding-conscious-practice-and-interviews), for working alongside coding agents.
 

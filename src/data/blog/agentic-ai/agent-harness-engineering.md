@@ -136,6 +136,7 @@ For anyone building or choosing an agent:
 
 - [Discovery Harnesses](/posts/agentic-ai/co-scientist-alphaevolve-discovery-harnesses), for harnesses built to generate and test scientific ideas.
 - [Craft Anything](/posts/agentic-ai/craft-anything-rebuilding-software), a harness that studies software and rebuilds it.
+- [Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository), for building the repository half of a harness yourself.
 - [Part 2: Memory, Tools and Orchestration](/posts/agentic-ai/agentic-ai-design-patterns-part-2), for the context ideas harnesses implement.
 - Anthropic's [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [long-running harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) posts; papers: [the eleven-harness study](https://arxiv.org/abs/2609.00006), [the empirical study](https://arxiv.org/abs/2609.20804), [Meta-Harness](https://arxiv.org/abs/2603.28052).
 

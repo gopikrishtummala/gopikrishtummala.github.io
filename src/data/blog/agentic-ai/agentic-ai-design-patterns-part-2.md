@@ -172,6 +172,7 @@ The supervisor stays on a strong model, specialists handling routine work run on
 
 - [Part 3: Agents in the World](/posts/agentic-ai/agentic-ai-design-patterns-part-3), the next part.
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), for how real coding agents implement memory, context and sub-agents.
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for what a tool definition doesn't tell an agent about the domain it is acting on.
 - Anthropic's [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) posts, and the [MCP documentation](https://modelcontextprotocol.io/).
 
 Previous: [Part 1: The Loop](/posts/agentic-ai/agentic-ai-design-patterns-part-1). Next: [Part 3: Agents in the World](/posts/agentic-ai/agentic-ai-design-patterns-part-3).

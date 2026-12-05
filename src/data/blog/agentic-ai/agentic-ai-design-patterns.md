@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-01-15T00:00:00Z
-modDatetime: 2026-11-15T00:00:00Z
+modDatetime: 2026-12-04T00:00:00Z
 title: "Agentic AI: A Map of How Agents Work"
 featured: true
 draft: false
@@ -10,7 +10,7 @@ tags:
   - llm
   - design-patterns
   - ai-systems
-description: "The map for the agentic AI series. What makes a language model an agent, the difference between a workflow and an agent, the handful of ideas every agent is built from, where they go wrong, and the harness that holds it all together, with links to each part."
+description: "The map for the agentic AI series. What makes a language model an agent, the difference between a workflow and an agent, the handful of ideas every agent is built from, where they go wrong, the harness that holds it all together, and the semantic layer underneath it, with links to each part."
 track: Agentic AI
 series_id: agentic-ai
 series_order: 0
@@ -45,6 +45,7 @@ mindmap
       Tools and MCP
       Short- and long-term memory
       Context engineering
+      Ontology and domain meaning
     Orchestration
       Supervisor and specialists
       Parallel tools
@@ -61,9 +62,10 @@ mindmap
       The code around the model
       Discovery harnesses
       Rebuilding software
+      Your own repository
 ```
 
-*Six areas, one part each. The harness posts at the end cover the runtime that turns these ideas into a working system.*
+*Six areas, one part each. The harness posts at the end cover the runtime that turns these ideas into a working system, and what it takes to build one in your own repository.*
 
 ## Workflows and agents
 
@@ -87,6 +89,11 @@ Then the harness, the part of the field with the most momentum right now:
 - **[Agent Harnesses](/posts/agentic-ai/agent-harness-engineering)**: why "agent = model + harness," what's inside a harness like Claude Code's or Codex's, and what research says about designing and even automatically improving them.
 - **[Discovery Harnesses](/posts/agentic-ai/co-scientist-alphaevolve-discovery-harnesses)**: Google's Co-Scientist and AlphaEvolve, harnesses that generate, test and evolve scientific hypotheses and algorithms.
 - **[Craft Anything](/posts/agentic-ai/craft-anything-rebuilding-software)**: the open-source project where a coding agent studies an app or website and rebuilds it, and what that means for software.
+- **[Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository)**: the half of the harness you own, and what to build in your own repository first.
+
+One companion post sits underneath all of them:
+
+- **[Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai)**: why retrieval, knowledge graphs, MCP and skills still don't tell an agent what a booking or a refund means, and when a domain model is worth its cost.
 
 ## What I'd remember
 
@@ -98,7 +105,7 @@ Then the harness, the part of the field with the most momentum right now:
 
 ## Where to go next
 
-Start with [Part 1: Foundations](/posts/agentic-ai/agentic-ai-design-patterns-part-1). For running agents in production infrastructure, see [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp). For agents in image and video generation, see [Behind the Generate Button](/posts/generative-ai/multi-stage-generation-pipelines#from-a-pipeline-to-an-agent). For working alongside coding agents, see [Coding With AI Without Losing Your Edge](/posts/interview-prep/ai-assisted-coding-conscious-practice-and-interviews).
+Start with [Part 1: Foundations](/posts/agentic-ai/agentic-ai-design-patterns-part-1). For running agents in production infrastructure, see [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp). For the domain model underneath an agent's tools, see [Ontology](/posts/agentic-ai/ontology-semantic-layer-agentic-ai). For agents in image and video generation, see [Behind the Generate Button](/posts/generative-ai/multi-stage-generation-pipelines#from-a-pipeline-to-an-agent). For working alongside coding agents, see [Coding With AI Without Losing Your Edge](/posts/interview-prep/ai-assisted-coding-conscious-practice-and-interviews).
 
 **Questions to sit with**
 

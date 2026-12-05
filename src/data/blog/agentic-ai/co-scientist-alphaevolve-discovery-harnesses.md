@@ -132,6 +132,7 @@ Both systems are strongest where ideas can be tested. AlphaEvolve needs a proble
 
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), on harness design in general.
 - [Part 1: The Loop](/posts/agentic-ai/agentic-ai-design-patterns-part-1), for the search ideas these systems scale up.
+- [Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository), for the same evaluator-first argument applied to an engineering repository.
 - Sources: [Co-Scientist paper](https://arxiv.org/abs/2502.18864) and [Google Research post](https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/), [AlphaEvolve post](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) and [paper](https://arxiv.org/abs/2506.13131), [Gemini for Science](https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026).
 
 **Questions to sit with**

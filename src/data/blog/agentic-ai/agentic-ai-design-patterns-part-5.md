@@ -145,6 +145,7 @@ Everything in this part, the loop, the tools, the context management, the guardr
 ## Where to go next
 
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), on the runtime that holds an agent together.
+- [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), on giving an agent a model of the domain it operates in.
 - [The agentic AI map](/posts/agentic-ai/agentic-ai-design-patterns), for the whole series.
 - [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp), for running agents on real infrastructure.
 
