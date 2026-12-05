@@ -1,0 +1,201 @@
+---
+import Main from "@/layouts/Main.astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import {
+  LAST_VERIFIED,
+  PEOPLE,
+  ORGS,
+  PUBLICATIONS,
+  PODCASTS,
+  NEWSLETTERS,
+  REPOS,
+  COMMUNITIES,
+} from "@/data/resources";
+import { SITE } from "@/config";
+
+const lists = [
+  {
+    title: "Open source worth reading",
+    blurb:
+      "Reading production code teaches things no blog post does. Start with the scheduler, not the README.",
+    items: REPOS,
+  },
+  {
+    title: "Publications",
+    blurb: "Longer-form writing that isn't tied to one person or one company.",
+    items: PUBLICATIONS,
+  },
+  {
+    title: "Newsletters",
+    blurb: "Enough to stay current without reading X all day.",
+    items: NEWSLETTERS,
+  },
+  {
+    title: "Podcasts",
+    blurb:
+      "For the commute. Interviews tend to reveal how people reason, which papers don't.",
+    items: PODCASTS,
+  },
+  {
+    title: "Papers and communities",
+    blurb: "Where to find the primary sources, and people arguing about them.",
+    items: COMMUNITIES,
+  },
+];
+---
+
+<Layout title={`Resources | ${SITE.title}`}>
+  <Header />
+  <Main
+    pageTitle="Resources"
+    pageDesc="The people, labs, repositories and publications I'd point an engineer at who wants to go deeper than this site goes. Primary sources first."
+  >
+    <section class="!px-0 pb-10">
+      <div class="panel p-5">
+        <p class="text-sm leading-relaxed text-secondary-foreground">
+          Every entry here answers one question: <strong class="text-foreground"
+            >what will you learn from it?</strong
+          > Not who the person is, not how large their following is. Primary sources
+          come first — people who publish their own work, labs that write up their
+          engineering, repositories you can read — then the curated layer of
+          newsletters and podcasts that keeps you current.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-secondary-foreground">
+          Links rot and accounts go quiet, so this page carries a date. Every link
+          below returned a live page as of <strong class="text-foreground"
+            >{LAST_VERIFIED}</strong
+          >. If you find a dead one, it is a bug.
+        </p>
+      </div>
+    </section>
+
+    <section class="!px-0 pb-10">
+      <h2 class="label mb-2">People</h2>
+      <p class="mb-6 max-w-2xl text-sm leading-relaxed text-secondary-foreground">
+        Grouped by what they will teach you rather than by where they work.
+      </p>
+      {
+        PEOPLE.map(group => (
+          <div class="pb-8">
+            <h3 class="text-base font-semibold text-foreground">{group.name}</h3>
+            <p class="mb-4 mt-1 text-sm text-secondary-foreground">{group.blurb}</p>
+            <ul class="grid gap-4 sm:grid-cols-2">
+              {group.people.map(p => (
+                <li class="panel flex flex-col p-5">
+                  <h4 class="text-base font-semibold text-foreground">{p.name}</h4>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+                    {p.why}
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                    {p.site && (
+                      <a
+                        href={p.site}
+                        rel="noopener"
+                        class="label !text-[0.65rem] hover:!text-accent"
+                      >
+                        {p.siteLabel ?? "Site"} →
+                      </a>
+                    )}
+                    {p.x && (
+                      <a
+                        href={`https://x.com/${p.x}`}
+                        rel="noopener"
+                        class="label !text-[0.65rem] hover:!text-accent"
+                      >
+                        @{p.x} →
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="!px-0 pb-10">
+      <h2 class="label mb-2">Labs and companies</h2>
+      <p class="mb-6 max-w-2xl text-sm leading-relaxed text-secondary-foreground">
+        Skip the product announcements; go to the engineering and research pages.
+      </p>
+      {
+        ORGS.map(group => (
+          <div class="pb-8">
+            <h3 class="text-base font-semibold text-foreground">{group.name}</h3>
+            <p class="mb-4 mt-1 text-sm text-secondary-foreground">{group.blurb}</p>
+            <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.orgs.map(o => (
+                <li class="panel flex flex-col p-5">
+                  <h4 class="text-base font-semibold text-foreground">{o.name}</h4>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+                    {o.why}
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                    {o.links.map(l => (
+                      <a
+                        href={l.url}
+                        rel="noopener"
+                        class="label !text-[0.65rem] hover:!text-accent"
+                      >
+                        {l.label} →
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    {
+      lists.map(list => (
+        <section class="!px-0 pb-10">
+          <h2 class="label mb-2">{list.title}</h2>
+          <p class="mb-6 max-w-2xl text-sm leading-relaxed text-secondary-foreground">
+            {list.blurb}
+          </p>
+          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {list.items.map(r => (
+              <li class="panel panel-interactive relative flex flex-col p-5">
+                <h3 class="text-base font-semibold text-foreground">
+                  <a
+                    href={r.url}
+                    rel="noopener"
+                    class="after:absolute after:inset-0 after:content-[''] hover:text-accent"
+                  >
+                    {r.name}
+                  </a>
+                </h3>
+                {r.by && <p class="mt-1 text-xs text-secondary-foreground">{r.by}</p>}
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+                  {r.why}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <section class="!px-0 pb-10">
+      <h2 class="label mb-2">How I would use this</h2>
+      <div class="panel p-5">
+        <p class="text-sm leading-relaxed text-secondary-foreground">
+          Not by following all of it. Pick one person per area whose work you can
+          follow down to the code, read one repository properly rather than ten
+          superficially, and keep two newsletters so you notice what changed.
+          Breadth comes from the <a href="/cheatsheets" class="text-accent hover:underline"
+            >cheatsheets</a
+          > and the <a href="/posts" class="text-accent hover:underline">posts</a> here;
+          depth comes from reading a single primary source carefully.
+        </p>
+      </div>
+    </section>
+  </Main>
+  <Footer />
+</Layout>
