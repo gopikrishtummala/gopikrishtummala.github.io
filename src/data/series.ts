@@ -67,9 +67,9 @@ export const SERIES = [
     title: "Agent Harnesses",
     track: "Agentic AI",
     description:
-      "The code around the model, two harnesses in depth (scientific discovery and rebuilding software), how to make your own repository one, and what carries across coding tools.",
+      "The code around the model, two harnesses in depth (scientific discovery and rebuilding software), how to make your own repository one, what carries across coding tools, and how to design a team of agents for a large task.",
     prerequisites: ["Agentic AI Parts 1 and 2, or equivalent experience building with LLMs"],
-    outcomes: ["Explain what a harness adds around a model", "Describe how discovery harnesses generate and test ideas", "Understand how agents can study and rebuild software", "Turn a large repository into one agents can work in, and know what to build first", "Tell apart what ports between coding agents and what you rewrite per tool"],
+    outcomes: ["Explain what a harness adds around a model", "Describe how discovery harnesses generate and test ideas", "Understand how agents can study and rebuild software", "Turn a large repository into one agents can work in, and know what to build first", "Tell apart what ports between coding agents and what you rewrite per tool", "Design an agent team for a large task, and know which decisions stay yours"],
   },
 ] as const;
 

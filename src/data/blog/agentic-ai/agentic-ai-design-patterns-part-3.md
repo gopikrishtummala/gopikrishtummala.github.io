@@ -133,6 +133,7 @@ For the survey, a debate between two agents, one arguing a paper belongs in the 
 
 ## Where to go next
 
+- [How to Design a Team of Agents for a Task](/posts/agentic-ai/designing-agent-teams), for deciding which roles in a team are worth separating.
 - [Part 4: Failure Modes and Safety](/posts/agentic-ai/agentic-ai-design-patterns-part-4), the next part.
 - [Vision-Language-Action Models](/posts/robotics/vla-models-data-architecture-evaluation), for robot foundation models.
 - Papers: [OSWorld](https://arxiv.org/abs/2404.07972), [SWE-agent](https://arxiv.org/abs/2405.15793), [SayCan](https://arxiv.org/abs/2204.01691), [Voyager](https://arxiv.org/abs/2305.16291).

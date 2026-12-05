@@ -150,6 +150,7 @@ Four mistakes I'd avoid, most of which I've made:
 
 - [Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository), for building the repository side of this in depth.
 - [Agent Harnesses](/posts/agentic-ai/agent-harness-engineering), for what a runtime does and why the same model behaves differently in two of them.
+- [How to Design a Team of Agents for a Task](/posts/agentic-ai/designing-agent-teams), for turning a large task into a team that uses them.
 - [Ontology: The Semantic Layer Agents Are Missing](/posts/agentic-ai/ontology-semantic-layer-agentic-ai), for what tools and skills still don't tell an agent.
 - Primary sources: [AGENTS.md](https://agents.md/), the [Agent Skills standard](https://agentskills.io/), [MCP](https://modelcontextprotocol.io/), and each tool's own docs — [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://developers.openai.com/codex/), [VS Code Copilot customization](https://code.visualstudio.com/docs/copilot/customization/custom-agents).
 

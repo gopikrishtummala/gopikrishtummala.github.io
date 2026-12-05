@@ -91,6 +91,7 @@ Then the harness, the part of the field with the most momentum right now:
 - **[Craft Anything](/posts/agentic-ai/craft-anything-rebuilding-software)**: the open-source project where a coding agent studies an app or website and rebuilds it, and what that means for software.
 - **[Making a Large Codebase Agentic](/posts/agentic-ai/agent-operable-repository)**: the half of the harness you own, and what to build in your own repository first.
 - **[Agent Engineering](/posts/agentic-ai/portable-coding-agents)**: what ports between Claude Code, Codex and Copilot, and what you rewrite for each.
+- **[How to Design a Team of Agents for a Task](/posts/agentic-ai/designing-agent-teams)**: a method for turning one large task into a team of agents, and the decisions that stay yours.
 
 One companion post sits underneath all of them:
 
