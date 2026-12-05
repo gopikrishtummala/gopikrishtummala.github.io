@@ -24,6 +24,7 @@ const SUBSETS = new Set(["latin", "latin-ext"]);
 
 const WEBFONTS = [
   { name: "Inter", family: "Inter", weights: [300, 400, 500, 600, 700] },
+  { name: "Space Grotesk", family: "Space+Grotesk", weights: [500, 600, 700] },
   { name: "JetBrains Mono", family: "JetBrains+Mono", weights: [400, 500, 600, 700] },
   { name: "Fira Code", family: "Fira+Code", weights: [400, 500, 600] },
 ];

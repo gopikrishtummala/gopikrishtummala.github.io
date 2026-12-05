@@ -31,7 +31,10 @@ html[data-theme="dark"] {
   --muted: #1c232c;
   --border: rgba(230, 237, 243, 0.1);
   --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.65);
-  --display-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Body copy stays on Inter; headings get Space Grotesk, which has more
+     character at large sizes and still reads as a technical typeface. */
+  --body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display-font: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --heading-font: var(--display-font);
   --label-font: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   --code-font: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -102,7 +105,7 @@ html[data-theme="light"] {
   body {
     @apply flex min-h-svh flex-col font-sans text-foreground selection:bg-accent/20 selection:text-foreground transition-colors duration-300;
     background-color: var(--background);
-    font-family: var(--display-font);
+    font-family: var(--body-font);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -153,7 +156,7 @@ html[data-theme="light"] {
 
   /* Subgraph label styling */
   .mermaid .cluster-label, .mermaid .nodeLabel {
-    font-family: var(--display-font) !important;
+    font-family: var(--body-font) !important;
     font-size: 13px !important;
   }
 }
