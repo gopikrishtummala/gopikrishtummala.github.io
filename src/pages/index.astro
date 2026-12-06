@@ -116,7 +116,7 @@ const focus = [
       <p class="mt-2 max-w-2xl text-secondary-foreground">
         Each track is a set of ordered series plus standalone deep dives. Start at the top and follow the parts in order.
       </p>
-      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:[&>li:last-child:nth-child(3n+1)]:col-start-2">
         {trackCards.map(({ track, postCount, seriesCount, start, paths }) => (
           <li class="panel panel-interactive relative flex flex-col p-6">
             <div class="flex items-start justify-between gap-3">

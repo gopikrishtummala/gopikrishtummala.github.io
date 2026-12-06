@@ -115,6 +115,23 @@ export const TRACKS = [
     ],
     accent: "from-teal-500 to-cyan-500",
   },
+  {
+    id: "ml-system-design",
+    icon: "🧭",
+    name: "ML System Design",
+    title: "ML System Design",
+    subtitle: "The ML design round",
+    blurb: "A nine-step formula and worked designs for recommendation, search, ranking and safety.",
+    description:
+      "A repeatable formula for designing production ML systems, from framing the problem and choosing metrics to serving, testing and monitoring, applied to recommendation, search, ads, content safety, perception and LLM systems.",
+    path: [
+      "Start with **the formula** for the nine steps on one page",
+      "Work through the steps, from **framing** and **metrics** to **serving** and **monitoring**",
+      "Apply it to **GenAI and LLM systems**",
+      "Then practise on the **case studies**: recommendations, search, ads, safety and perception",
+    ],
+    accent: "from-emerald-500 to-teal-500",
+  },
 ] as const;
 
 export type TrackDef = (typeof TRACKS)[number];

@@ -71,6 +71,24 @@ export const SERIES = [
     prerequisites: ["Agentic AI Parts 1 and 2, or equivalent experience building with LLMs"],
     outcomes: ["Explain what a harness adds around a model", "Describe how discovery harnesses generate and test ideas", "Understand how agents can study and rebuild software", "Turn a large repository into one agents can work in, and know what to build first", "Tell apart what ports between coding agents and what you rewrite per tool", "Design an agent team for a large task, and know which decisions stay yours"],
   },
+  {
+    id: "mlsd-formula",
+    title: "The ML System Design Formula",
+    track: "ML System Design",
+    description:
+      "A map and ten parts: the nine steps of designing a production ML system, followed through one homepage video recommender, and the same steps applied to LLM systems.",
+    prerequisites: ["Have trained and evaluated a model", "Basic idea of how a web service handles requests"],
+    outcomes: ["Turn a vague product ask into an ML objective with inputs, outputs and a label", "Pick offline and online metrics and explain why they disagree", "Lay out a funnel of retrieval, ranking and re-ranking that meets a latency budget", "Plan data, features, models, serving, launch and monitoring as one system", "Adapt the same steps to RAG and agent systems"],
+  },
+  {
+    id: "mlsd-case-studies",
+    title: "ML System Design Case Studies",
+    track: "ML System Design",
+    description:
+      "Twelve worked designs using the formula: recommendations, social graphs, feeds, ads, search, content safety, pedestrian perception and a retrieval-augmented assistant.",
+    prerequisites: ["The ML System Design Formula map, or equivalent experience"],
+    outcomes: ["Recognise which pattern a question is: funnel recommender, search, classifier or detector", "Make and defend the key trade-off in each design", "Spot the problems specific to each domain, such as cold start, position bias, label delay and adversaries", "Run a full design in about 45 minutes"],
+  },
 ] as const;
 
 export type SeriesDef = (typeof SERIES)[number];

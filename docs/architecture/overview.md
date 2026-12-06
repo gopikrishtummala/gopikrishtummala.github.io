@@ -30,7 +30,7 @@ flowchart LR
   F -->|<code>track:</code> frontmatter decides| T["Appears under<br/><b>/learn/fundamentals</b>"]
 ```
 
-There are **9 content folders and 6 tracks**, and they do not line up:
+There are **10 content folders and 7 tracks**, and they do not line up:
 
 | Folder | Posts | `track:` values inside |
 |---|---|---|

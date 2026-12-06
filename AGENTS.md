@@ -1,7 +1,7 @@
 # AGENTS.md
 
-A personal engineering knowledge system: **72 posts, 22 cheatsheets, 6 learning
-tracks, 6 series**, built with Astro 7 as a static site and deployed to GitHub
+A personal engineering knowledge system: **99 posts, 22 cheatsheets, 7 learning
+tracks, 8 series**, built with Astro 7 as a static site and deployed to GitHub
 Pages on push to **`master`** (not `main`). Live at
 [gopikrishnatummala.com](https://gopikrishnatummala.com/).
 
@@ -49,7 +49,7 @@ Each of these has already caused a bug here.
 - **Never add `slug:`.** Removed from the schema in P1. The URL comes from the
   file's location.
 - **A post's folder and its track are unrelated.** The folder sets the URL, the
-  `track:` frontmatter sets the taxonomy. There are 9 folders and 6 tracks.
+  `track:` frontmatter sets the taxonomy. There are 10 folders and 7 tracks.
 - **Renaming a post file changes its URL** and needs a `redirects` entry in
   `astro.config.ts`. Changing `series_order` does not — that is the design.
 - **`series_order: 0` is the hub sentinel**, not "first". Parts run `1..N`.

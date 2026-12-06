@@ -6,7 +6,7 @@ production ML systems.
 
 **Live**: [gopikrishnatummala.com](https://gopikrishnatummala.com/)
 
-72 posts · 22 cheatsheets · 6 learning tracks · 6 series
+99 posts · 22 cheatsheets · 7 learning tracks · 8 series
 
 ## Tech stack
 
@@ -64,7 +64,7 @@ conventions that are easy to break.
 
 - **Home**: overview, learning tracks, latest writing, career timeline
 - **Posts** (`/posts`): the full library, filterable by track, series, type, difficulty and topic
-- **Learn** (`/learn/<track>`): six tracks — Fundamentals, GenAI Systems, MLOps & Production, Robotics, Agentic AI, Computer Vision
+- **Learn** (`/learn/<track>`): seven tracks — Fundamentals, GenAI Systems, MLOps & Production, Robotics, Agentic AI, Computer Vision, ML System Design
 - **Cheatsheets** (`/cheatsheets`): 22 quick-reference sheets
 - **Interview prep** (`/interview-prep`): posts grouped by interview relevance
 - **About**, **CV**, **Archives**, **Tags**, **Search**

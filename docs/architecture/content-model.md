@@ -12,7 +12,7 @@ skips anything starting with `_`:
 loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/data/blog" })
 ```
 
-72 posts today (71 `.md`, one `.mdx`), across 6 tracks and 6 series, plus 22
+99 posts today (98 `.md`, one `.mdx`), across 7 tracks and 8 series, plus 22
 cheatsheets that live outside the collection.
 
 ---
@@ -113,7 +113,7 @@ flowchart TB
   S1 --> P3["series_order: 3"]
 ```
 
-The six tracks and six series:
+The seven tracks and eight series:
 
 | Track id | Track name (use this in `track:`) |
 |---|---|
@@ -123,6 +123,7 @@ The six tracks and six series:
 | `robotics` | Robotics |
 | `agentic-ai` | Agentic AI |
 | `computer-vision` | Computer Vision |
+| `ml-system-design` | ML System Design |
 
 | Series id | Title | Track |
 |---|---|---|
@@ -132,6 +133,8 @@ The six tracks and six series:
 | `mlops-map` | Infrastructure-First MLOps | MLOps & Production |
 | `agentic-ai` | Agentic AI Design Patterns | Agentic AI |
 | `agent-harnesses` | Agent Harnesses | Agentic AI |
+| `mlsd-formula` | The ML System Design Formula | ML System Design |
+| `mlsd-case-studies` | ML System Design Case Studies | ML System Design |
 
 Note `agentic-ai` is both a track id and a series id. They are different
 namespaces; this is legal and currently true.
