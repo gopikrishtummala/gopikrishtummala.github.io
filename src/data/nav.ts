@@ -6,6 +6,7 @@
  */
 export const NAV_LINKS = [
   { href: "/posts", label: "Posts" },
+  { href: "/conferences", label: "Conferences" },
   { href: "/cheatsheets", label: "Cheatsheets" },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
