@@ -23,7 +23,7 @@ estimated_read_time: 9
 
 *By Gopi Krishna Tummala*
 
-*NeurIPS 2026 (December 6–12 in Sydney, with satellite sites in Atlanta and Paris on December 9–13) just wrapped up. Instead of dumping a hundred paper titles, I used an agent workflow to read the accepted driving and robotics papers, map them onto [The Autonomous Stack](/posts/robotics/autonomous-stack-module-1-architecture) series, verify primary-source PDFs and code links, and distill what actually moves the needle. For the filterable card view with every paper link in one place, visit [Conference Summaries](/conferences).*
+*NeurIPS 2026 (December 6–12 in Sydney, with satellite sites in Atlanta and Paris on December 9–13) just wrapped up. This post focuses on the papers that overlap with [The Autonomous Stack](/posts/robotics/autonomous-stack-module-1-architecture) series. For the broader conference digest — including NeurIPS 2026 Best Papers, Generative AI orals, Agentic AI, and General Robotics — visit [NeurIPS 2026 Conference Summaries](/conferences/neurips-2026).*
 
 ---
 
@@ -94,4 +94,4 @@ Mapping NeurIPS 2026 onto those exact boxes makes four clear shifts jump out imm
 - **[NeurIPS 2026 Virtual Platform](https://neurips.cc/virtual/2026)** — Official portal for uploaded slides and talk recordings as sessions finalize.
 - **[NeurIPS 2026 Official Schedule](https://neurips.cc/Conferences/2026/Schedule)** — Full schedule across Sydney, Atlanta, and Paris tracks.
 
-*Links verified December 12, 2026. To filter these papers by stack topic or browse future conference digests, check the new [Conference Summaries](/conferences) section.*
+*Links verified December 13, 2026. For Best Papers, Generative AI, Agentic AI, and general robotics picks from the same conference, see [NeurIPS 2026](/conferences/neurips-2026) or browse all [Conferences](/conferences).*

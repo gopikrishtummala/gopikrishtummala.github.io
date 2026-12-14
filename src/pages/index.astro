@@ -13,6 +13,7 @@ import { getPostPath } from "@/utils/getPath";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SOCIALS } from "@/constants";
 import { TRACKS } from "@/data/tracks";
+import { CONFERENCES } from "@/data/conferences";
 import { CAREER } from "@/data/career";
 import OrgIcon from "@/components/OrgIcon.astro";
 
@@ -21,6 +22,7 @@ const sorted = getSortedPosts(posts);
 const latest = sorted.slice(0, 3);
 
 const cheatsheetCount = Object.keys(import.meta.glob("./cheatsheets/*.md")).length;
+const totalConferencePapers = CONFERENCES.reduce((sum, c) => sum + c.papers.length, 0);
 
 // Each track card: real counts, and one "Start learning" link to the first
 // post a newcomer should read (the first series' hub or part 1).
@@ -140,6 +142,74 @@ const focus = [
             </a>
           </li>
         ))}
+        <li class="panel panel-interactive relative flex flex-col p-6">
+          <div class="flex items-start justify-between gap-3">
+            <span aria-hidden="true" class="text-3xl">🏛️</span>
+            <span class="label text-right !text-[0.65rem]">
+              {CONFERENCES.length} conference · {totalConferencePapers} papers
+            </span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold text-foreground">
+            <a href="/conferences" class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+              Conferences
+            </a>
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+            Best papers, orals and thought-provoking digests from NeurIPS and top AI venues, mapped onto these tracks.
+          </p>
+          <a
+            href="/conferences/neurips-2026"
+            class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-sm font-semibold text-accent hover:underline"
+          >
+            Explore NeurIPS 2026 <IconArrowRight class="size-4" />
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Conferences -->
+    <section id="conferences" class="reveal !px-0 pt-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="label">Conferences</p>
+          <h2 class="mt-1 text-3xl font-semibold text-foreground">Conference digests</h2>
+          <p class="mt-2 max-w-2xl text-secondary-foreground">
+            Best papers, orals, and standout research across Generative AI, Agentic AI, Robotics, and ML Theory, with primary-source PDFs and code.
+          </p>
+        </div>
+        <a href="/conferences" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+          All conferences <IconArrowRight class="size-4" />
+        </a>
+      </div>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+        {CONFERENCES.map(conf => {
+          const awardCount = conf.papers.filter(
+            p => p.award === "Best Paper" || p.award === "Test of Time"
+          ).length;
+          return (
+            <li class="panel panel-interactive relative flex flex-col p-6">
+              <div class="flex items-start justify-between gap-3">
+                <span aria-hidden="true" class="text-3xl">{conf.icon}</span>
+                <span class="label text-right !text-[0.65rem]">
+                  {conf.papers.length} papers · {awardCount} awards
+                </span>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold text-foreground">
+                <a href={`/conferences/${conf.id}`} class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+                  {conf.name}
+                </a>
+              </h3>
+              <p class="mt-1 text-xs text-secondary-foreground">{conf.dates}</p>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">{conf.tagline}</p>
+              <a
+                href={`/conferences/${conf.id}`}
+                class="relative z-10 mt-4 inline-flex items-center gap-2 self-start text-sm font-semibold text-accent hover:underline"
+              >
+                Read {conf.shortName} digest <IconArrowRight class="size-4" />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
 
