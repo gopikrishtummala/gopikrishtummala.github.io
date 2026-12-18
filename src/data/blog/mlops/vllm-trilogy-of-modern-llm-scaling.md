@@ -19,6 +19,9 @@ interview_relevance:
   - System Design
   - ML-Infra
 estimated_read_time: 9
+illustration: ../../../assets/illustrations/vllm-trilogy-of-modern-llm-scaling.png
+illustration_alt: Side-by-side comparison of GPU KV-cache memory layout. On the left, three wide contiguous blocks reserved per request leave most of each block wasted. On the right, small uniform paged blocks packed tightly and tracked by a page table leave a large reclaimed area free.
+illustration_caption: Reserving one contiguous block per conversation wastes most of the GPU's memory on space that may never be used. Splitting the cache into small fixed pages tracked by a page table reclaims that space for more concurrent users.
 ---
 
 *By Gopi Krishna Tummala*
