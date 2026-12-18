@@ -26,6 +26,8 @@ import featureWeighting from "@/assets/illustrations/feature-weighting-progressi
 import connectivity from "@/assets/illustrations/connectivity-progression.png";
 import driving from "@/assets/illustrations/attention-autonomous-driving.jpg";
 import vit from "@/assets/illustrations/vit-attention-across-layers.jpg";
+import multiHead from "@/assets/illustrations/multi-head-attention-specialists.jpg";
+import positional from "@/assets/illustrations/positional-encoding-order.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -200,7 +202,26 @@ flowchart LR
   C --> O["Output"]
 ```
 
-Nobody assigns those roles. The model learns them, and the labels above are what researchers found afterwards by looking. The original paper used **8 heads**, $d_{\text{model}} = 512$, and 6 layers per stack.
+<Figure
+  raster
+  fullSrc={multiHead.src}
+  caption="A committee of specialists looking at one subject. Each head owns a separate set of projections, scores the input in its own subspace, and the concatenated result is mixed back together by a final projection."
+>
+  <Image
+    src={multiHead}
+    alt="Multi-head attention as a team of specialists examining a hawk. One head attends to geometry and outline, one to texture, one to motion direction, one to environmental context. Below, the mechanism: a single input sequence is projected in parallel into four independent subspaces, each head scores attention independently, and the four outputs are concatenated and synthesised by a final output projection."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+Every head gets its **own** $W^Q$, $W^K$ and $W^V$ — head 2's key projection is $W^K_2$, never head 3's. That independence is the whole point: shared projections would collapse the heads into one. They read the same input in parallel, and a final output projection $W^O$ mixes the concatenated results back into one vector:
+
+$$
+\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)\, W^O
+$$
+
+Nobody assigns the roles. The model learns them, and labels like "texture" or "motion" are what researchers found afterwards by looking at trained heads — useful as a picture, not as a specification. The original paper used **8 heads**, $d_{\text{model}} = 512$, and 6 layers per stack.
 
 ## Encoder reads, decoder writes
 
@@ -253,6 +274,21 @@ When it generates "chat", cross-attention puts its weight on "cat". Meanwhile se
 ## Order has to be added back
 
 Attention is **permutation-invariant**. Shuffle the input and the scores are unchanged — it sees a set, not a sequence. On its own it cannot tell "dog bites man" from "man bites dog".
+
+<Figure
+  raster
+  fullSrc={positional.src}
+  caption="Position arrives as a stamp added to the embedding, built from waves of different frequencies. A fast wave separates neighbours, a slow one tracks progress across the whole sequence, and together they give every position a distinct signature."
+>
+  <Image
+    src={positional}
+    alt="Positional encoding. Without position, a Transformer sees words as a jumbled pile of puzzle pieces, so dog bites man and man bites dog look identical. The solution adds a positional vector to each word embedding. The signal is built from waves of several frequencies, fast, medium and slow, which together give each position a unique fingerprint and make relative distance easy to compute."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+The multi-frequency idea in the middle panel is the part worth holding on to. One wave cannot label a long sequence — it repeats. Several waves at different rates can, the way hour, minute and second hands pin down a time that no single hand could.
 
 So a position signal is added to every embedding before the first layer:
 
