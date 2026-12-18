@@ -13,14 +13,30 @@ interface Props {
   caption: string;
   /** Below this width the panel scrolls instead of shrinking the text. */
   minWidth?: number;
+  /** Set for a raster image: drops the canvas chrome, scales instead of scrolling. */
+  raster?: boolean;
+  /**
+   * Full-size source. A dense infographic cannot be fully legible in a 553px
+   * prose column, so give the reader a way to open it. The prose must still
+   * carry the argument without it.
+   */
+  fullSrc?: string;
 }
 
-const { caption, minWidth = 440 } = Astro.props;
+const { caption, minWidth = 440, raster = false, fullSrc } = Astro.props;
 ---
 
-<figure class="diagram-figure">
+<figure class:list={["diagram-figure", raster && "diagram-figure--raster"]}>
   <div class="diagram-figure__canvas" style={`--diagram-min-width:${minWidth}px`}>
-    <slot />
+    {
+      fullSrc ? (
+        <a href={fullSrc} target="_blank" rel="noopener" class="diagram-figure__zoom" aria-label="Open this figure at full size">
+          <slot />
+        </a>
+      ) : (
+        <slot />
+      )
+    }
   </div>
   <figcaption class="diagram-figure__caption">{caption}</figcaption>
 </figure>
@@ -43,6 +59,31 @@ const { caption, minWidth = 440 } = Astro.props;
     width: 100%;
     height: auto;
     min-width: var(--diagram-min-width);
+  }
+
+  /* A raster figure is already a self-contained dark panel, so it needs no
+     canvas padding or min-width — it scales rather than scrolling. */
+  .diagram-figure--raster .diagram-figure__canvas {
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .diagram-figure--raster .diagram-figure__canvas :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .diagram-figure__zoom {
+    display: block;
+  }
+
+  .diagram-figure__zoom:hover :global(img) {
+    border-color: var(--accent);
   }
 
   .diagram-figure__caption {
