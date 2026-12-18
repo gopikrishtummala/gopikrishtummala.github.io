@@ -16,7 +16,7 @@ track: Fundamentals
 difficulty: Intermediate
 interview_relevance:
   - Theory
-estimated_read_time: 14
+estimated_read_time: 15
 ---
 
 import { Image } from "astro:assets";
@@ -28,6 +28,8 @@ import driving from "@/assets/illustrations/attention-autonomous-driving.jpg";
 import vit from "@/assets/illustrations/vit-attention-across-layers.jpg";
 import multiHead from "@/assets/illustrations/multi-head-attention-specialists.jpg";
 import positional from "@/assets/illustrations/positional-encoding-order.jpg";
+import evolutionGraphs from "@/assets/illustrations/evolution-to-recursive-graphs.jpg";
+import connectingDots from "@/assets/illustrations/transformer-connecting-the-dots.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -419,6 +421,49 @@ $$
 - Long-context pricing climbs faster than length does
 
 Sparse attention, sliding windows and hierarchical patterns all buy the cost back the same way: by **re-introducing** some of the structure the previous section threw away.
+
+## Beyond quadratic attention: sparse routing and recursive state
+
+Seen as a graph, a Transformer is a Graph Attention Network (GAT) running on a complete graph, computing soft edge weights on the fly. The classical Kalman filter sits earlier on the same spectrum: its gain adapts at each step, but from hand-crafted uncertainty priors rather than learned content projections.
+
+<Figure
+  raster
+  fullSrc={evolutionGraphs.src}
+  caption="The full arc from static weights and Kalman gains, through local CNN and GNN priors and complete-graph attention, to two-stage sparse routing and recursive state accumulation."
+>
+  <Image
+    src={evolutionGraphs}
+    alt="Four stages in the evolution of feature weighting. Stage one: static weights, rigid trees, and Kalman filters with fixed covariance priors. Stage two: structural inductive biases in CNNs and graph neural networks. Stage three: fully connected self-attention in Transformers with dynamic query-key edge weights. Stage four: two-stage adaptive filtering combining dynamic sparse graph formation with decay-weighted recursive state accumulation."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+Getting past the $O(n^2)$ ceiling splits the job dense attention does in one stroke into two stages:
+
+- **Form a sparse graph first:** a lightweight router prunes weak edges and keeps only the high-weight connections ("heavy hitters"), preserving content-dependent connectivity without scoring every pair.
+- **Accumulate a recursive state:** instead of storing every past key and value in an ever-growing cache, linear-attention and state-space architectures compress history into a fixed-size running state matrix:
+
+$$
+S_t = \lambda S_{t-1} + v_t k_t^\top
+$$
+
+Each step decays the prior state by $\lambda$ and folds in the new outer product $v_t k_t^\top$, much like a learned Kalman update. That drops sequence cost from $O(n^2)$ to $O(n)$, with a clear trade-off: compressing an unbounded history into a fixed matrix is fast, while exact needle-in-a-haystack recall still favours full attention. That is why many long-context architectures now interleave both.
+
+Pulling the whole post onto one page makes the architecture read less like a pile of NLP tricks and more like one connected mechanism:
+
+<Figure
+  raster
+  fullSrc={connectingDots.src}
+  caption="All five pieces on one page: static-to-adaptive weights, the complete-graph view, multi-head ensembles, the attention-plus-FFN block, and the move toward sparse routing and recursive state."
+>
+  <Image
+    src={connectingDots}
+    alt="Five-panel summary of how the Transformer works. Panel one traces static linear weights and Kalman filters to learned query, key and value projections. Panel two shows self-attention as a Graph Attention Network on a complete graph. Panel three shows multi-head attention as an ensemble of independent projection views. Panel four shows the attention and position-wise feed-forward block with residual add-and-norm steps. Panel five shows the two-stage extension to sparse graph formation and decay-weighted recursive state updates."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 ## What I'd remember
 
