@@ -5,19 +5,19 @@
     </marker>
   </defs>
 
-  <text x="0" y="15" font-family="var(--label-font)" font-size="8.5" letter-spacing="1.4" fill="var(--accent)">FOUR WAYS A MODEL DECIDES WHAT MATTERS</text>
-  <text x="0" y="37" font-family="var(--display-font)" font-size="14" font-weight="600" fill="var(--foreground)">From fixed weights to dynamic attention</text>
+  <text x="0" y="15" font-family="var(--label-font)" font-size="7" letter-spacing="1.4" fill="var(--accent)">FOUR WAYS A MODEL DECIDES WHAT MATTERS</text>
+  <text x="0" y="37" font-family="var(--display-font)" font-size="12" font-weight="600" fill="var(--foreground)">From fixed weights to dynamic attention</text>
   <line x1="0" y1="48" x2="512" y2="48" stroke="var(--border)"/>
 
   <!-- ===================== 01 fixed weights ===================== -->
   <g transform="translate(0,60)">
     <rect x="0" y="0" width="248" height="296" rx="14" fill="var(--secondary-background)" stroke="var(--border)"/>
-    <text x="18" y="30" font-family="var(--label-font)" font-size="11" letter-spacing="1.4" fill="var(--secondary-foreground)" opacity="0.75">01</text>
-    <text x="18" y="52" font-family="var(--label-font)" font-size="13.5" letter-spacing="1" fill="var(--foreground)">FIXED WEIGHTS</text>
+    <text x="18" y="30" font-family="var(--label-font)" font-size="9.5" letter-spacing="1.4" fill="var(--secondary-foreground)" opacity="0.75">01</text>
+    <text x="18" y="52" font-family="var(--label-font)" font-size="11.5" letter-spacing="1" fill="var(--foreground)">FIXED WEIGHTS</text>
     <line x1="18" y1="64" x2="230" y2="64" stroke="var(--border)"/>
 
-    <text x="124" y="92" text-anchor="middle" font-family="var(--code-font)" font-size="11" fill="var(--secondary-foreground)">W</text>
-    <text x="68" y="137" text-anchor="middle" font-family="var(--code-font)" font-size="14" fill="var(--secondary-foreground)">x</text>
+    <text x="124" y="92" text-anchor="middle" font-family="var(--code-font)" font-size="9.5" fill="var(--secondary-foreground)">W</text>
+    <text x="68" y="137" text-anchor="middle" font-family="var(--code-font)" font-size="12" fill="var(--secondary-foreground)">x</text>
     <line x1="76" y1="133" x2="86" y2="133" stroke="var(--secondary-foreground)" stroke-width="1.4" marker-end="url(#ae-arrow)"/>
     <g fill="var(--secondary-foreground)" opacity="0.4">
       <rect x="92" y="101" width="13" height="13" rx="2"/><rect x="109" y="101" width="13" height="13" rx="2"/><rect x="126" y="101" width="13" height="13" rx="2"/><rect x="143" y="101" width="13" height="13" rx="2"/>
@@ -26,32 +26,32 @@
       <rect x="92" y="152" width="13" height="13" rx="2"/><rect x="109" y="152" width="13" height="13" rx="2"/><rect x="126" y="152" width="13" height="13" rx="2"/><rect x="143" y="152" width="13" height="13" rx="2"/>
     </g>
     <line x1="160" y1="133" x2="170" y2="133" stroke="var(--secondary-foreground)" stroke-width="1.4" marker-end="url(#ae-arrow)"/>
-    <text x="178" y="137" text-anchor="middle" font-family="var(--code-font)" font-size="14" fill="var(--secondary-foreground)">y</text>
-    <text x="124" y="188" text-anchor="middle" font-family="var(--body-font)" font-size="10.5" fill="var(--secondary-foreground)" opacity="0.85">the same W for every input</text>
+    <text x="178" y="137" text-anchor="middle" font-family="var(--code-font)" font-size="12" fill="var(--secondary-foreground)">y</text>
+    <text x="124" y="188" text-anchor="middle" font-family="var(--body-font)" font-size="9" fill="var(--secondary-foreground)" opacity="0.85">the same W for every input</text>
 
     <line x1="18" y1="202" x2="230" y2="202" stroke="var(--border)"/>
-    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="14" fill="var(--foreground)">y = W x</text>
-    <text x="18" y="250" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">One matrix, learned once and</text>
-    <text x="18" y="266" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">applied to everything. Nothing</text>
-    <text x="18" y="282" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">says which parts matter.</text>
+    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="12" fill="var(--foreground)">y = W x</text>
+    <text x="18" y="250" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">One matrix, learned once and</text>
+    <text x="18" y="266" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">applied to everything. Nothing</text>
+    <text x="18" y="282" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">says which parts matter.</text>
   </g>
 
   <!-- ===================== 02 recurrent state ===================== -->
   <g transform="translate(264,60)">
     <rect x="0" y="0" width="248" height="296" rx="14" fill="var(--secondary-background)" stroke="var(--border)"/>
-    <text x="18" y="30" font-family="var(--label-font)" font-size="11" letter-spacing="1.4" fill="var(--secondary-foreground)" opacity="0.75">02</text>
-    <text x="18" y="52" font-family="var(--label-font)" font-size="13.5" letter-spacing="1" fill="var(--foreground)">RECURRENT STATE</text>
+    <text x="18" y="30" font-family="var(--label-font)" font-size="9.5" letter-spacing="1.4" fill="var(--secondary-foreground)" opacity="0.75">02</text>
+    <text x="18" y="52" font-family="var(--label-font)" font-size="11.5" letter-spacing="1" fill="var(--foreground)">RECURRENT STATE</text>
     <line x1="18" y1="64" x2="230" y2="64" stroke="var(--border)"/>
 
     <g stroke="var(--border)" fill="var(--element-background)">
       <rect x="44" y="108" width="32" height="26" rx="5"/><rect x="87" y="108" width="32" height="26" rx="5"/>
       <rect x="130" y="108" width="32" height="26" rx="5"/><rect x="173" y="108" width="32" height="26" rx="5"/>
     </g>
-    <g font-family="var(--code-font)" font-size="11" fill="var(--secondary-foreground)" text-anchor="middle">
-      <text x="60" y="125">t<tspan font-size="8" dy="2">1</tspan></text>
-      <text x="103" y="125">t<tspan font-size="8" dy="2">2</tspan></text>
-      <text x="146" y="125">t<tspan font-size="8" dy="2">3</tspan></text>
-      <text x="189" y="125">t<tspan font-size="8" dy="2">4</tspan></text>
+    <g font-family="var(--code-font)" font-size="9.5" fill="var(--secondary-foreground)" text-anchor="middle">
+      <text x="60" y="125">t<tspan font-size="7" dy="2">1</tspan></text>
+      <text x="103" y="125">t<tspan font-size="7" dy="2">2</tspan></text>
+      <text x="146" y="125">t<tspan font-size="7" dy="2">3</tspan></text>
+      <text x="189" y="125">t<tspan font-size="7" dy="2">4</tspan></text>
     </g>
     <g stroke="var(--secondary-foreground)" stroke-width="1.4">
       <line x1="77" y1="121" x2="85" y2="121" marker-end="url(#ae-arrow)"/>
@@ -64,23 +64,23 @@
       <rect x="130" y="150" width="32" height="7" rx="2" opacity="0.2"/>
       <rect x="173" y="150" width="32" height="7" rx="2" opacity="0.09"/>
     </g>
-    <text x="124" y="188" text-anchor="middle" font-family="var(--body-font)" font-size="10.5" fill="var(--secondary-foreground)" opacity="0.85">how much of t1 is left</text>
+    <text x="124" y="188" text-anchor="middle" font-family="var(--body-font)" font-size="9" fill="var(--secondary-foreground)" opacity="0.85">how much of t1 is left</text>
 
     <line x1="18" y1="202" x2="230" y2="202" stroke="var(--border)"/>
-    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="14" fill="var(--foreground)">h<tspan font-size="10" dy="3">t</tspan><tspan dy="-3"> = f(h</tspan><tspan font-size="10" dy="3">t-1</tspan><tspan dy="-3">, x</tspan><tspan font-size="10" dy="3">t</tspan><tspan dy="-3">)</tspan></text>
-    <text x="18" y="250" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">Context arrives in order through</text>
-    <text x="18" y="266" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">one small state. Early tokens fade,</text>
-    <text x="18" y="282" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">and nothing runs in parallel.</text>
+    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="12" fill="var(--foreground)">h<tspan font-size="8.5" dy="3">t</tspan><tspan dy="-3"> = f(h</tspan><tspan font-size="8.5" dy="3">t-1</tspan><tspan dy="-3">, x</tspan><tspan font-size="8.5" dy="3">t</tspan><tspan dy="-3">)</tspan></text>
+    <text x="18" y="250" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">Context arrives in order through</text>
+    <text x="18" y="266" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">one small state. Early tokens fade,</text>
+    <text x="18" y="282" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">and nothing runs in parallel.</text>
   </g>
 
   <!-- ===================== 03 attention ===================== -->
   <g transform="translate(0,372)">
     <rect x="0" y="0" width="248" height="296" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45"/>
-    <text x="18" y="30" font-family="var(--label-font)" font-size="11" letter-spacing="1.4" fill="var(--accent)">03</text>
-    <text x="18" y="52" font-family="var(--label-font)" font-size="13.5" letter-spacing="1" fill="var(--foreground)">ATTENTION</text>
+    <text x="18" y="30" font-family="var(--label-font)" font-size="9.5" letter-spacing="1.4" fill="var(--accent)">03</text>
+    <text x="18" y="52" font-family="var(--label-font)" font-size="11.5" letter-spacing="1" fill="var(--foreground)">ATTENTION</text>
     <line x1="18" y1="64" x2="230" y2="64" stroke="var(--border)"/>
 
-    <text x="97" y="88" text-anchor="middle" font-family="var(--code-font)" font-size="10.5" fill="var(--diagram-highlight)">0.92</text>
+    <text x="97" y="88" text-anchor="middle" font-family="var(--code-font)" font-size="9" fill="var(--diagram-highlight)">0.92</text>
     <g stroke="var(--accent)" fill="none">
       <path d="M124,155 L44,113" stroke-width="1.2" opacity="0.45"/>
       <path d="M124,155 L97,113" stroke-width="5.5" opacity="0.95"/>
@@ -94,21 +94,21 @@
       <circle cx="203" cy="106" r="8" opacity="0.5"/>
     </g>
     <circle cx="124" cy="166" r="13" fill="var(--accent)"/>
-    <text x="124" y="170" text-anchor="middle" font-family="var(--code-font)" font-size="11" fill="var(--accent-foreground)">q</text>
-    <text x="124" y="192" text-anchor="middle" font-family="var(--body-font)" font-size="10.5" fill="var(--secondary-foreground)" opacity="0.9">one query scores every position</text>
+    <text x="124" y="170" text-anchor="middle" font-family="var(--code-font)" font-size="9.5" fill="var(--accent-foreground)">q</text>
+    <text x="124" y="192" text-anchor="middle" font-family="var(--body-font)" font-size="9" fill="var(--secondary-foreground)" opacity="0.9">one query scores every position</text>
 
     <line x1="18" y1="202" x2="230" y2="202" stroke="var(--border)"/>
-    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="13" fill="var(--foreground)">A = softmax(QK<tspan font-size="9" dy="-5">T</tspan><tspan dy="5"> / &#8730;d )</tspan></text>
-    <text x="18" y="250" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">The weights are built from the</text>
-    <text x="18" y="266" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">input, not learned once. A is</text>
-    <text x="18" y="282" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">recomputed for every example.</text>
+    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="11" fill="var(--foreground)">A = softmax(QK<tspan font-size="7.5" dy="-5">T</tspan><tspan dy="5"> / &#8730;d )</tspan></text>
+    <text x="18" y="250" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">The weights are built from the</text>
+    <text x="18" y="266" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">input, not learned once. A is</text>
+    <text x="18" y="282" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">recomputed for every example.</text>
   </g>
 
   <!-- ===================== 04 self-attention ===================== -->
   <g transform="translate(264,372)">
     <rect x="0" y="0" width="248" height="296" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity="0.45"/>
-    <text x="18" y="30" font-family="var(--label-font)" font-size="11" letter-spacing="1.4" fill="var(--accent)">04</text>
-    <text x="18" y="52" font-family="var(--label-font)" font-size="13.5" letter-spacing="1" fill="var(--foreground)">SELF-ATTENTION</text>
+    <text x="18" y="30" font-family="var(--label-font)" font-size="9.5" letter-spacing="1.4" fill="var(--accent)">04</text>
+    <text x="18" y="52" font-family="var(--label-font)" font-size="11.5" letter-spacing="1" fill="var(--foreground)">SELF-ATTENTION</text>
     <line x1="18" y1="64" x2="230" y2="64" stroke="var(--border)"/>
 
     <g stroke="var(--accent)" fill="none" stroke-width="1.4" opacity="0.65">
@@ -123,18 +123,18 @@
       <circle cx="44" cy="126" r="9"/><circle cx="97" cy="126" r="9"/>
       <circle cx="150" cy="126" r="9"/><circle cx="203" cy="126" r="9"/>
     </g>
-    <text x="124" y="192" text-anchor="middle" font-family="var(--body-font)" font-size="10.5" fill="var(--secondary-foreground)" opacity="0.9">every token reads every other</text>
+    <text x="124" y="192" text-anchor="middle" font-family="var(--body-font)" font-size="9" fill="var(--secondary-foreground)" opacity="0.9">every token reads every other</text>
 
     <line x1="18" y1="202" x2="230" y2="202" stroke="var(--border)"/>
-    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="13" fill="var(--foreground)">y<tspan font-size="9" dy="3">i</tspan><tspan dy="-3"> = &#931;</tspan><tspan font-size="9" dy="3">j</tspan><tspan dy="-3"> A</tspan><tspan font-size="9" dy="3">ij</tspan><tspan dy="-3"> V</tspan><tspan font-size="9" dy="3">j</tspan></text>
-    <text x="18" y="250" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">Every position attends at once, so</text>
-    <text x="18" y="266" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">distance costs nothing and the</text>
-    <text x="18" y="282" font-family="var(--body-font)" font-size="11.5" fill="var(--secondary-foreground)">sequence runs in parallel.</text>
+    <text x="124" y="226" text-anchor="middle" font-family="var(--code-font)" font-size="11" fill="var(--foreground)">y<tspan font-size="7.5" dy="3">i</tspan><tspan dy="-3"> = &#931;</tspan><tspan font-size="7.5" dy="3">j</tspan><tspan dy="-3"> A</tspan><tspan font-size="7.5" dy="3">ij</tspan><tspan dy="-3"> V</tspan><tspan font-size="7.5" dy="3">j</tspan></text>
+    <text x="18" y="250" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">Every position attends at once, so</text>
+    <text x="18" y="266" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">distance costs nothing and the</text>
+    <text x="18" y="282" font-family="var(--body-font)" font-size="10" fill="var(--secondary-foreground)">sequence runs in parallel.</text>
   </g>
 
   <!-- ===================== footer ===================== -->
   <rect x="0" y="684" width="512" height="60" rx="12" fill="var(--secondary-background)" stroke="var(--border)"/>
-  <text x="18" y="706" font-family="var(--label-font)" font-size="9.5" letter-spacing="1.6" fill="var(--secondary-foreground)" opacity="0.8">THE SENTENCE THAT NEEDS STAGE 03</text>
-  <text x="494" y="706" text-anchor="end" font-family="var(--code-font)" font-size="10.5" fill="var(--secondary-foreground)">it &#8594; <tspan fill="var(--diagram-highlight)">animal 0.92</tspan> &#183; street 0.03</text>
-  <text x="18" y="729" font-family="var(--body-font)" font-size="12.5" fill="var(--foreground)">The animal didn&#8217;t cross the street because <tspan fill="var(--diagram-highlight)" font-weight="600">it</tspan> was too tired.</text>
+  <text x="18" y="706" font-family="var(--label-font)" font-size="8" letter-spacing="1.6" fill="var(--secondary-foreground)" opacity="0.8">THE SENTENCE THAT NEEDS STAGE 03</text>
+  <text x="494" y="706" text-anchor="end" font-family="var(--code-font)" font-size="9" fill="var(--secondary-foreground)">it &#8594; <tspan fill="var(--diagram-highlight)">animal 0.92</tspan> &#183; street 0.03</text>
+  <text x="18" y="729" font-family="var(--body-font)" font-size="10.5" fill="var(--foreground)">The animal didn&#8217;t cross the street because <tspan fill="var(--diagram-highlight)" font-weight="600">it</tspan> was too tired.</text>
 </svg>
