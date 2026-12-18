@@ -24,6 +24,8 @@ import Figure from "@/components/Figure.astro";
 import AttentionEvolution from "@/assets/diagrams/attention-evolution.svg";
 import featureWeighting from "@/assets/illustrations/feature-weighting-progression.png";
 import connectivity from "@/assets/illustrations/connectivity-progression.png";
+import driving from "@/assets/illustrations/attention-autonomous-driving.jpg";
+import vit from "@/assets/illustrations/vit-attention-across-layers.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -118,6 +120,23 @@ Each token produces three vectors through learned projections, $Q = XW^Q$, $K = 
 | **Query** $Q$ | what I'm looking for | your search request |
 | **Key** $K$ | what I offer, my label | each book's catalogue card |
 | **Value** $V$ | my actual content | the book itself |
+
+The three roles are easiest to believe in a setting where getting them wrong has consequences. A self-driving car approaching an intersection runs exactly this computation over the actors around it:
+
+<Figure
+  raster
+  fullSrc={driving.src}
+  caption="The same three roles outside language. The ego-vehicle's query is its planned path; each actor's key is the motion cue it broadcasts; each value is the behaviour to fold in once an actor turns out to matter."
+>
+  <Image
+    src={driving}
+    alt="An autonomous vehicle at an intersection. The ego-vehicle issues a query asking what could intersect its planned path. Four actors broadcast keys: a pedestrian stepping off the curb, an oncoming left-turning car, a parked car, and a distant pedestrian. Below, four steps show raw sensor inputs, learned projections into query, key and value, attention matching by dot product, and a dynamic weighted behaviour."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+The query is not a word here, it is an intention: *what could intersect my path in the next two seconds?* The pedestrian's key — stepping off a curb, moving into the path — answers that question. The parked car's key does not. Nothing about the parked car was filtered out in advance; it was scored and found irrelevant, and the same scoring would promote it the moment its key changed to "door opening".
 
 The intuition that makes this click: **attention is a dictionary lookup with the sharp edges filed off.**
 
@@ -283,6 +302,23 @@ Those engineer-supplied assumptions have a name: **inductive bias**. And the thi
 Attention throws that away. It assumes nothing about which tokens relate — that is exactly the generality that let one architecture take over language, then vision, then protein folding. But the information does not stop being necessary just because the architecture stopped supplying it. **It has to come from somewhere, and the only place left is data.**
 
 This is not a theoretical worry; it shows up as a clean empirical signature. The Vision Transformer applied to mid-sized datasets like ImageNet-1k performs *worse* than a comparable ResNet. Pretrain the same architecture on hundreds of millions of images and it wins. The architecture did not change between those two results. The amount of data did, and it had to, because the Transformer had to learn from examples what the CNN was told for free.
+
+You can watch it happen layer by layer. A ViT is given no notion that adjacent patches are related, and learns one anyway:
+
+<Figure
+  raster
+  fullSrc={vit.src}
+  caption="A Vision Transformer rediscovering, from data alone, the locality a CNN is given for free. Early layers settle on neighbouring patches; middle layers link object parts; deep layers integrate globally."
+>
+  <Image
+    src={vit}
+    alt="How a Vision Transformer learns attention. An image is split into patches, linearly projected and given positional embeddings. Patch attention is computed by dot product of query and key. Across layers, attention moves from local receptive fields in early layers, to object parts and anatomy in middle layers, to global semantics in deep layers."
+    widths={[560, 900, 1600]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+The leftmost panel is the striking one. Early layers attend mostly to adjacent patches — the model has reconstructed something close to a convolutional kernel, from examples, because locality really is a useful prior for images. A CNN starts there on day one. The Transformer has to pay for it, and what it pays in is data.
 
 So the progression in this post is really a trade, made in the same direction every time:
 
