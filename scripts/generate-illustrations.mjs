@@ -13,6 +13,10 @@
  *   --force     regenerate even if the PNG already exists
  *   --model <m> override the model id
  *   --delay <ms> pause between calls (default 4000)
+ *   --reference <path>  an approved PNG passed as a style anchor (repeatable).
+ *                       Image models are not deterministic and this API exposes
+ *                       no seed, so this is the only real lever on making
+ *                       eighteen images look like one series.
  *
  * Existing files are skipped unless --force, so a re-run after a failure costs
  * only the images that are actually missing.
@@ -38,6 +42,7 @@ const dryRun = has("--dry-run");
 const force = has("--force");
 const only = all("--only");
 const delay = Number(val("--delay", 4000));
+const references = all("--reference");
 
 if (!existsSync(PROMPTS)) {
   console.error("illustrations/prompts.json is missing. Run:\n  node scripts/build-illustration-prompts.mjs");
@@ -63,6 +68,26 @@ if (only.length) {
   }
 }
 
+const refParts = references.map(r => {
+  const path = join(root, r);
+  if (!existsSync(path)) {
+    console.error(`Reference image not found: ${r}`);
+    process.exit(1);
+  }
+  return {
+    inlineData: {
+      mimeType: r.endsWith(".jpg") || r.endsWith(".jpeg") ? "image/jpeg" : "image/png",
+      data: readFileSync(path).toString("base64"),
+    },
+  };
+});
+
+const STYLE_ANCHOR =
+  "The attached image or images are APPROVED examples of the house style for this series. " +
+  "Match their palette, stroke weight, label typography, density and overall feel exactly. " +
+  "Do NOT copy their subject matter, layout or labels — only the visual language. " +
+  "The new image must illustrate the subject described below.";
+
 mkdirSync(join(root, "src", "assets", "illustrations"), { recursive: true });
 
 const skipped = [];
@@ -74,6 +99,7 @@ if (!force) {
 
 console.log(`model      ${model}`);
 console.log(`aspect     ${spec.aspectRatio}   size ${spec.imageSize}`);
+if (refParts.length) console.log(`reference  ${references.join(", ")}`);
 console.log(`to render  ${queue.length}${skipped.length ? ` (${skipped[0]} already on disk, --force to redo)` : ""}`);
 if (dryRun) console.log("MODE       dry run — no API calls, no spend\n");
 
@@ -82,7 +108,13 @@ async function render(p) {
     method: "POST",
     headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
     body: JSON.stringify({
-      contents: [{ parts: [{ text: p.prompt }] }],
+      contents: [
+        {
+          parts: refParts.length
+            ? [...refParts, { text: `${STYLE_ANCHOR}\n\n${p.prompt}` }]
+            : [{ text: p.prompt }],
+        },
+      ],
       generationConfig: {
         responseModalities: ["TEXT", "IMAGE"],
         imageConfig: { aspectRatio: spec.aspectRatio, imageSize: spec.imageSize },

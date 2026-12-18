@@ -120,6 +120,29 @@ illustration_caption: One line stating the takeaway.
 holds short labels without garbling them. `gemini-3.1-flash-image` is cheaper
 and noticeably worse at text, which is the one thing that matters here.
 
+### Keeping eighteen images looking like one series
+
+The model is **not deterministic** and this API exposes **no seed**, so the same
+prompt twice gives two different images. Identical output is not the goal;
+consistent *style* is. Three things get you there, in order of strength:
+
+1. **Pass an approved image as a style anchor.** Once one image is right, feed
+   it back on every later call:
+
+   ```bash
+   node scripts/generate-illustrations.mjs --only <slug> \
+     --reference src/assets/illustrations/variational-autoencoders-from-compression-to-creation.png
+   ```
+
+   The script prepends an instruction to copy the visual language and
+   explicitly **not** the subject, layout or labels. In the Gemini app, attach
+   the approved PNG and say the same thing. `--reference` is repeatable; two or
+   three anchors is the useful range.
+2. **The shared `HOUSE_STYLE` block**, which every prompt already inherits.
+3. **Look at them together.** Style drift is invisible one image at a time and
+   obvious in a row. Open `src/assets/illustrations/` in a grid view before you
+   wire any of them into posts.
+
 Budget for **three or four generations per post**. First output is usually
 close but has one wrong label or one banned motif. That is normal and is why
 the briefs are specific.

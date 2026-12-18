@@ -16,6 +16,9 @@ difficulty: Intermediate
 interview_relevance:
   - Theory
 estimated_read_time: 30
+illustration: ../../../assets/illustrations/variational-autoencoders-from-compression-to-creation.png
+illustration_alt: Two aligned rows comparing an autoencoder with a VAE. Both run input, encoder, latent space, decoder, output. The autoencoder's latent space holds scattered isolated points; the VAE's holds a continuous probability density, with one sampled point passed to the decoder.
+illustration_caption: An autoencoder sends each input to a single point, so the gaps between those points decode to nothing. A VAE sends it to a distribution, which is what makes the space continuous enough to sample from.
 ---
 
 ## 1. From Autoencoders to Generation
