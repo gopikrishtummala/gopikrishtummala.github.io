@@ -35,6 +35,12 @@ const blog = defineCollection({
       difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional(),
       interview_relevance: z.array(z.enum(['Theory', 'System Design', 'Coding', 'Behavioral', 'ML-Infra'])).optional(),
       related_paper: z.string().optional(),
+      // Hero illustration generated from illustrations/briefs.json.
+      // Raster, so it is a self-contained dark panel in both themes.
+      // See docs/writing/generated-illustrations.md.
+      illustration: image().optional(),
+      illustration_alt: z.string().optional(),
+      illustration_caption: z.string().optional(),
       estimated_read_time: z.number().optional(),
     }),
 });

@@ -1,0 +1,299 @@
+{
+  "$comment": "Per-post illustration briefs. House style lives in scripts/build-illustration-prompts.mjs and is prepended automatically — do not repeat palette or banned motifs here. 'labels' is the ONLY text allowed in the image; every string is checked by hand before shipping. See docs/writing/generated-illustrations.md.",
+  "briefs": [
+    {
+      "slug": "variational-autoencoders-from-compression-to-creation",
+      "tier": "gap",
+      "why": "3,635 words, zero diagrams, and the whole post turns on one shift a flowchart cannot show.",
+      "concept": "An autoencoder maps an input to a single point; a VAE maps it to a distribution. That is what makes the latent space continuous enough to sample from, and therefore to generate.",
+      "composition": "Two horizontal bands, stacked, sharing the same left-to-right skeleton: input, encoder wedge, latent region, decoder wedge, output. Top band is the plain autoencoder, bottom band the VAE. The two bands must align vertically so the single difference is obvious at a glance.",
+      "elements": [
+        "Top band latent region: a handful of isolated dots with visible empty gaps between them",
+        "Bottom band latent region: a soft continuous ellipse of probability density, with one dot drawn being sampled from inside it",
+        "Encoder and decoder as simple tapering wedges, not neural-network node graphs",
+        "A short arrow from the density to the decoder marking the sampling step"
+      ],
+      "labels": ["Autoencoder", "VAE", "Encoder", "Decoder", "Latent space", "One point", "A distribution", "Sample"],
+      "highlight": "The sampled point and its arrow in the bottom band — the one step the top band cannot do.",
+      "avoid": ["photographs of faces", "MNIST digit grids", "node-and-edge neural network drawings", "any equation"]
+    },
+    {
+      "slug": "xgboost-second-order-gradient-boosting",
+      "tier": "gap",
+      "why": "2,350 words, zero diagrams, and the second-order idea is geometric — it wants a picture.",
+      "concept": "Each new tree fits what the previous trees got wrong. XGBoost decides its step using both the slope and the curvature of the loss, which is why it lands closer per step than plain gradient boosting.",
+      "composition": "Lower two thirds: three small decision trees left to right, each drawn smaller and fainter than the last, with a residual bar shrinking above each. Upper third: a loss curve with, at one point on it, a straight tangent line and a fitted parabola hugging the curve more closely.",
+      "elements": [
+        "Three trees of decreasing size, each with a short bar above showing the remaining error shrinking",
+        "A smooth loss curve in the upper region",
+        "A straight tangent line at a marked point, drawn thin and in the structure colour",
+        "A parabola at the same point, drawn in the highlight colour, visibly hugging the curve more closely than the line does"
+      ],
+      "labels": ["Tree 1", "Tree 2", "Tree 3", "Remaining error", "Slope only", "Slope and curvature"],
+      "highlight": "The parabola — the curvature term that is the post's whole argument.",
+      "avoid": ["real decision-tree screenshots", "scatter plots of data", "any equation", "3D loss surfaces"]
+    },
+    {
+      "slug": "backpropagation-mlp-math-derivation",
+      "tier": "cornerstone",
+      "why": "The forward/backward symmetry is the entire idea and the post opens by promising one picture.",
+      "concept": "A prediction flows forward through the layers; the error flows backward along the same path, and each weight is told how much of the mistake was its fault.",
+      "composition": "A small multilayer perceptron, four layers, drawn as columns of simple circles. Forward arrows ride along the top of the connections, left to right. Backward arrows ride beneath, right to left, in the highlight colour. A loss marker sits at the right edge where the two directions meet.",
+      "elements": [
+        "Four columns of circles, decreasing in count left to right",
+        "Forward arrows above the connection band, in the accent colour",
+        "Backward arrows below it, in the highlight colour, visibly the mirror of the forward path",
+        "A single loss marker at the right where forward ends and backward begins",
+        "Two or three connections drawn thicker on the backward pass, showing uneven blame"
+      ],
+      "labels": ["Forward", "Backward", "Prediction", "Loss", "Share of the blame"],
+      "highlight": "The backward path, so the mirror symmetry reads instantly.",
+      "avoid": ["any equation", "gradient-descent valley imagery", "brains", "dense hairball connectivity"]
+    },
+    {
+      "slug": "reinforcement-learning-intuition-to-algorithms",
+      "tier": "cornerstone",
+      "why": "Delayed reward is the hard part and a static flowchart of the agent loop hides it.",
+      "concept": "An agent acts, the world changes, and the reward that explains whether the action was good may not arrive for many steps. Learning means assigning credit backwards across that gap.",
+      "composition": "Left half: the agent-environment loop as two blocks with action and state arrows circling between them. Right half: a horizontal timeline of discrete steps where the reward lands several steps after the action that earned it, with a curved credit arrow running back from the reward to that earlier action.",
+      "elements": [
+        "Two blocks, agent and environment, with arrows forming a closed loop",
+        "A timeline of six or seven small step markers",
+        "A reward symbol late on the timeline",
+        "A long curved arrow from the reward back to an earlier step, in the highlight colour",
+        "Value shown as a faint bar under each step, growing toward the reward"
+      ],
+      "labels": ["Agent", "Environment", "Action", "State", "Reward arrives later", "Credit flows back"],
+      "highlight": "The backward credit arrow spanning the delay.",
+      "avoid": ["game screenshots", "robots", "maze or grid-world art", "any equation"]
+    },
+    {
+      "slug": "autocalib-automatic-camera-calibration",
+      "tier": "gap",
+      "why": "886 words, zero diagrams, and the idea is purely geometric.",
+      "concept": "Watching how vehicles move through a fixed camera's view reveals the camera's geometry, without anyone placing a calibration target in the scene.",
+      "composition": "Left: a road scene reduced to a trapezoid with lane edges receding, and three or four vehicle trajectories drawn as fading motion trails converging toward a vanishing point. Right: the geometry recovered from those trails, drawn as a clean ground-plane grid in correct perspective.",
+      "elements": [
+        "A perspective trapezoid standing in for the camera view",
+        "Vehicle paths as tapering trails, brightest at the near end",
+        "Convergence lines meeting at a marked vanishing point",
+        "A recovered ground-plane grid on the right, in the accent colour",
+        "A thin arrow from the left scene to the right grid"
+      ],
+      "labels": ["Observed motion", "Vanishing point", "Recovered ground plane"],
+      "highlight": "The vanishing point where the trails converge.",
+      "avoid": ["photorealistic cars or roads", "checkerboard calibration targets", "any claim of results, awards or accuracy in the image", "map or satellite imagery"]
+    },
+    {
+      "slug": "diffusion-from-molecules-to-machines",
+      "tier": "cornerstone",
+      "why": "Forward and reverse are a single symmetry; one image carries the whole series hub.",
+      "concept": "Noise is added to data in small steps until nothing is left. A network learns to undo one step, and running it repeatedly walks structure back out of pure noise.",
+      "composition": "Two horizontal strips, stacked and aligned. Top strip runs left to right: structured texture dissolving progressively into even static across five stages. Bottom strip runs right to left: the same five stages reversed, static resolving back into structure. Arrows on each strip point in opposite directions.",
+      "elements": [
+        "Five discrete stages per strip, so the steps are countable",
+        "Top strip arrow pointing right, in the structure colour",
+        "Bottom strip arrow pointing left, in the accent colour",
+        "A small network marker on the bottom strip at one step, showing what is learned is a single step",
+        "Structure rendered as abstract texture, never a recognisable object"
+      ],
+      "labels": ["Forward: add noise", "Reverse: learn to undo", "Data", "Noise", "One step"],
+      "highlight": "The single learned step on the reverse strip.",
+      "avoid": ["recognisable photographs", "faces", "any equation", "colourful nebula or galaxy textures"]
+    },
+    {
+      "slug": "speculative-decoding-guess-and-verify",
+      "tier": "cornerstone",
+      "why": "The win comes from a timing asymmetry, which is exactly what a picture shows and prose does not.",
+      "concept": "A small fast model guesses several tokens ahead. The large model checks all of those guesses in a single pass, keeps the ones that match and discards the rest — so several tokens can cost roughly one big-model step.",
+      "composition": "Two horizontal lanes against a shared left-to-right time axis. Upper lane: the draft model emitting four small token blocks in quick succession. Lower lane: one wide target-model block spanning all four, marked as a single pass. Beneath, the outcome row shows the first three tokens accepted and the fourth discarded.",
+      "elements": [
+        "Four small blocks in the draft lane, evenly spaced and narrow",
+        "One wide block in the target lane spanning the same width, visibly a single unit",
+        "An outcome row with three accepted marks and one discarded mark",
+        "A shared time axis making the width comparison unmistakable"
+      ],
+      "labels": ["Draft model", "Target model", "One pass", "Accepted", "Discarded"],
+      "highlight": "The run of accepted tokens — the time actually saved.",
+      "avoid": ["chat bubbles", "any equation", "speedometer or stopwatch imagery", "literal text being typed"]
+    },
+    {
+      "slug": "vllm-trilogy-of-modern-llm-scaling",
+      "tier": "cornerstone",
+      "why": "Paged attention is a memory-layout idea; a before/after of the layout is the clearest possible explanation.",
+      "concept": "Reserving one contiguous block per conversation wastes most of the GPU's memory on space that may never be used. Splitting the cache into small fixed pages, tracked by a table, lets many more conversations share the same card.",
+      "composition": "Side-by-side comparison on one shared memory rectangle. Left: three wide contiguous reservations, each only partly filled, with the unused remainder clearly dead space. Right: the same conversations as scattered small pages packed tightly with almost no gaps, plus a compact page table mapping them.",
+      "elements": [
+        "A memory rectangle of identical size on both sides, for honest comparison",
+        "Left: three long reservations, each with a filled head and a large empty tail",
+        "Right: many small uniform pages, tightly packed, colour-grouped per conversation",
+        "A small page table on the right with rows pointing to pages",
+        "The reclaimed area on the right left visibly free"
+      ],
+      "labels": ["One block per request", "Wasted", "Paged blocks", "Page table", "Reclaimed"],
+      "highlight": "The wasted tail on the left, so the loss is the thing the eye lands on.",
+      "avoid": ["photographs of GPUs", "server racks", "any equation", "RAM stick imagery"]
+    },
+    {
+      "slug": "life-of-a-tensor-production-inference",
+      "tier": "cornerstone",
+      "why": "The post follows one request through a system; a journey with proportional time is the natural form.",
+      "concept": "A single prompt passes through a fixed sequence of stops on its way to a response, and the time is not spread evenly — two of the stops dominate.",
+      "composition": "A single horizontal path left to right with six stations marked along it. Beneath each station, a vertical bar whose height shows the share of total latency, so the two dominant stops stand out immediately. The path should read as one continuous journey, not six disconnected boxes.",
+      "elements": [
+        "Six stations as small nodes on one continuous line",
+        "A proportional latency bar under each station",
+        "Two visibly taller bars at the GPU-bound stations",
+        "A thin boundary separating the CPU-side stations from the GPU-side ones"
+      ],
+      "labels": ["Queue", "Tokenize", "Batch", "Prefill", "Decode", "Stream", "CPU", "GPU"],
+      "highlight": "The two tallest bars — where the time actually goes.",
+      "avoid": ["server or data-centre photography", "any equation", "literal clock faces", "network cable imagery"]
+    },
+    {
+      "slug": "datasets-and-dataloaders",
+      "tier": "gap",
+      "why": "Its three diagrams cover parts; nothing shows the starvation that the whole post is about.",
+      "concept": "The GPU is the expensive part and it only earns its cost while it is fed. Every stage upstream has to stay ahead of it, and the slowest stage decides the throughput of everything.",
+      "composition": "A left-to-right pipeline of five stages feeding a GPU block at the right edge. Between the stages, buffer gauges show how full each queue is. One mid-pipeline stage is visibly the narrowest point, and the buffers downstream of it are drawn nearly empty while the GPU block shows an idle gap.",
+      "elements": [
+        "Five pipeline stages of varying width, width meaning throughput",
+        "Buffer gauges between stages, full upstream and draining downstream",
+        "One clearly narrowest stage as the bottleneck",
+        "A GPU block at the right with a visible idle gap in its activity bar"
+      ],
+      "labels": ["Storage", "Decode", "Augment", "Collate", "Prefetch", "GPU", "Idle"],
+      "highlight": "The narrowest stage and the idle gap it causes.",
+      "avoid": ["literal plumbing or pipe imagery", "photographs of hardware", "any equation", "funnel clip-art"]
+    },
+    {
+      "slug": "ml-system-design-formula",
+      "tier": "hub",
+      "why": "A series hub: one image has to stand for ten posts and give the reader the shape of the whole method.",
+      "concept": "Nine steps that always run in the same order, grouped into three phases, so an open-ended design question becomes a path you can walk.",
+      "composition": "A single horizontal track divided into three labelled phase regions, with nine numbered stops distributed along it. The phase boundaries are the dominant visual division; the nine stops are secondary and carry numerals only, not names.",
+      "elements": [
+        "Three phase regions of different widths, reflecting where the time goes",
+        "Nine small numbered stops along one continuous track",
+        "Numerals 1 through 9 on the stops and nothing else",
+        "A subtle widening of the track through the middle phase"
+      ],
+      "labels": ["Frame the problem", "Build the model", "Run it in production"],
+      "highlight": "The middle phase, which is where most of an interview is spent.",
+      "avoid": ["clipboard or checklist imagery", "literal interview or whiteboard scenes", "people", "any equation"]
+    },
+    {
+      "slug": "infrastructure-first-mlops-roadmap",
+      "tier": "hub",
+      "why": "A series hub whose argument is that the layers have an order; a stack drawn in that order is the argument.",
+      "concept": "Machine-learning infrastructure stacks in a fixed order. Each layer only works if the one beneath it is solid, which is why teams that start at the top keep falling through.",
+      "composition": "A vertical stack of five layers, widest at the base and narrowing slightly toward the top, so the dependency reads as structural weight. A thin vertical band runs the full height on one side, spanning every layer rather than sitting in one.",
+      "elements": [
+        "Five stacked horizontal layers with clear separation",
+        "Base layer widest, top layer narrowest",
+        "A full-height band along one edge crossing all five layers",
+        "Thin upward arrows showing each layer resting on the one below"
+      ],
+      "labels": ["Data", "Training", "Deployment", "Serving", "Agents", "Observability"],
+      "highlight": "The full-height observability band, because it is the one that is not a layer.",
+      "avoid": ["literal brick walls", "pyramid or Maslow imagery", "cloud-provider logos", "any equation"]
+    },
+    {
+      "slug": "autonomous-stack-module-1-architecture",
+      "tier": "hub",
+      "why": "A series hub for ten posts; the loop and its latency budget are the frame for all of them.",
+      "concept": "A self-driving stack is a loop that must close within a fixed time budget. Each stage consumes part of that budget, and the loop runs continuously rather than once.",
+      "composition": "A closed ring of five stages arranged clockwise, with an abstract vehicle marker at the centre. Around the outside of the ring, a thin arc segmented to show each stage's share of the latency budget. The ring must read as continuous, not as a line bent into a circle.",
+      "elements": [
+        "Five stages evenly spaced around a ring, with directional arrows between them",
+        "A simple abstract vehicle glyph at the centre, geometric not illustrative",
+        "An outer arc divided into five unequal segments for the time budget",
+        "One segment visibly larger than the others"
+      ],
+      "labels": ["Sense", "Perceive", "Predict", "Plan", "Control", "Latency budget"],
+      "highlight": "The largest segment of the latency arc.",
+      "avoid": ["photorealistic cars", "lidar point-cloud renders", "road photography", "any equation", "brand or badge shapes"]
+    },
+    {
+      "slug": "computer-vision-module-1-how-machines-see",
+      "tier": "hub",
+      "why": "A series hub for ten posts; the three-era arc is the spine of the whole track.",
+      "concept": "Getting from pixels to meaning has been attempted three ways, and each era moved more of the work from the engineer into the model.",
+      "composition": "Three vertical columns side by side, sharing a common bottom row of pixels and a common top row of meaning. What changes between columns is the middle: in the first it is a dense block of hand-built operations, in the second a smaller learned block, in the third a single large pretrained block. The shrinking of hand-built work across the columns is the message.",
+      "elements": [
+        "A shared pixel grid along the bottom of all three columns",
+        "A shared meaning marker at the top of all three",
+        "Middle regions that change character across the columns, from many small hand-built pieces to one large learned block",
+        "A faint horizontal axis beneath suggesting progression in time"
+      ],
+      "labels": ["Pixels", "Meaning", "Hand-crafted", "Learned", "Pretrained"],
+      "highlight": "The single large pretrained block in the third column.",
+      "avoid": ["eyeballs", "camera lenses", "photographs", "any equation", "robot heads"]
+    },
+    {
+      "slug": "agentic-ai-design-patterns",
+      "tier": "hub",
+      "why": "A series hub for five posts; the workflow-versus-agent distinction is the one thing a reader must leave with.",
+      "concept": "A workflow runs a path someone fixed in advance. An agent decides its own next step at each point. Everything else in the series follows from that difference.",
+      "composition": "Side by side on one canvas. Left: a straight chain of four steps with a single path through them, no branches. Right: the same four capabilities arranged as a graph where one node loops back on itself and multiple routes exist, with a decision marker controlling which route is taken.",
+      "elements": [
+        "Left: four nodes in a straight line, one arrow between each",
+        "Right: four nodes with multiple connecting arrows and one visible loop back",
+        "A decision marker on the right controlling route choice",
+        "A vertical divider making the comparison explicit"
+      ],
+      "labels": ["Workflow", "Agent", "Path fixed in advance", "Path chosen at each step"],
+      "highlight": "The loop-back arrow on the right.",
+      "avoid": ["robots", "chat interfaces", "humanoid figures", "any equation", "org-chart styling"]
+    },
+    {
+      "slug": "agent-harness-engineering",
+      "tier": "hub",
+      "why": "A series hub; the point is that the harness, not the model, is what engineers actually build.",
+      "concept": "The model is a small replaceable core. Almost all of the engineering is in the layers wrapped around it, and context is the layer that decides whether the rest works.",
+      "composition": "Concentric rings around a small central core, drawn so the core is visibly the smallest element on the canvas. Each ring is a layer of the harness. The context ring is thickest and brightest, since the post argues it is the most important job.",
+      "elements": [
+        "A small plain central core, deliberately understated",
+        "Four concentric rings of differing thickness around it",
+        "The context ring noticeably thicker than the others",
+        "Thin radial tick marks tying the rings together"
+      ],
+      "labels": ["Model", "Context", "Tools", "Memory", "Guardrails"],
+      "highlight": "The context ring.",
+      "avoid": ["robots", "literal harness or saddle imagery", "shield or lock icons", "any equation"]
+    },
+    {
+      "slug": "designing-agent-teams",
+      "tier": "gap",
+      "why": "2,115 words with one diagram, and the central rule — split by deliverable, not by role — has no picture.",
+      "concept": "Agent teams are split by what gets produced, not by job titles. Each agent holds a contract, shared state lives in files rather than in conversation, and gates exist where a refusal is a real outcome.",
+      "composition": "A shared file store as a horizontal slab across the lower third. Three agents sit above it, each connected down into the store rather than across to each other. Each agent carries a small contract tag. Between two of the agents sits a gate marker on the path, drawn so it can clearly block.",
+      "elements": [
+        "A file-store slab spanning the width, the only shared surface",
+        "Three agent blocks above, each with a downward connection to the store",
+        "No direct agent-to-agent conversation arrows",
+        "A contract tag attached to each agent",
+        "A gate marker on one path, visibly capable of stopping flow"
+      ],
+      "labels": ["Deliverable", "Contract", "Shared state in files", "Gate"],
+      "highlight": "The gate, because a gate that cannot say no is decoration.",
+      "avoid": ["humanoid or robot avatars", "org charts", "chat bubbles", "any equation"]
+    },
+    {
+      "slug": "interview-problem-solving-flow",
+      "tier": "gap",
+      "why": "3,657 words with one diagram, and the whole method is a budget across 45 minutes.",
+      "concept": "Forty-five minutes split into four stages, where the common failure is spending the design time on implementation.",
+      "composition": "A single horizontal time bar spanning the full width, divided into four unequal bands sized to their real duration. Tick marks sit beneath at the stage boundaries. The design band is the widest and brightest, because it is where the post says the interview is won.",
+      "elements": [
+        "One continuous bar divided into four proportional bands",
+        "Boundary ticks beneath the bar",
+        "The second band widest and in the highlight colour",
+        "A thin label row above the bar"
+      ],
+      "labels": ["Analyze", "Design", "Implement", "Validate"],
+      "highlight": "The design band.",
+      "avoid": ["clocks or hourglasses", "people at whiteboards", "code screenshots", "any equation", "numerals on the ticks"]
+    }
+  ]
+}

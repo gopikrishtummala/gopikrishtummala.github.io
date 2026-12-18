@@ -1,0 +1,60 @@
+---
+/**
+ * The generated hero illustration, between the post header and the body.
+ *
+ * It sits OUTSIDE `.article-wrapper` on purpose, so it spans the full card
+ * rather than the narrower prose column the table of contents leaves behind —
+ * a 16:9 figure needs the width.
+ *
+ * These are raster images and cannot follow the theme toggle. Every one is a
+ * self-contained dark panel, so on the light theme it reads as a deliberate
+ * figure card. The frame below keeps that from looking like an accident.
+ * See docs/writing/generated-illustrations.md.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt?: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="post-illustration">
+  <Image
+    src={src}
+    alt={alt ?? ""}
+    widths={[560, 900, 1400]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+    loading="eager"
+    class="post-illustration__img"
+  />
+  {caption && <figcaption class="post-illustration__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .post-illustration {
+    margin-top: 2.5rem;
+  }
+
+  .post-illustration__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    /* The artwork is dark in both themes, so the frame — not the image —
+       is what adapts. */
+    border: 1px solid var(--border);
+  }
+
+  .post-illustration__caption {
+    margin-top: 0.75rem;
+    color: var(--secondary-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>

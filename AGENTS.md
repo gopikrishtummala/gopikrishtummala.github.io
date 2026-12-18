@@ -28,6 +28,7 @@ done.
 | Write or edit a post | [docs/writing/style.md](docs/writing/style.md) |
 | Write or edit a cheatsheet | [docs/writing/cheatsheets.md](docs/writing/cheatsheets.md) |
 | Add a diagram to a post | [docs/writing/diagrams.md](docs/writing/diagrams.md) |
+| Generate a post illustration with Nano Banana | [docs/writing/generated-illustrations.md](docs/writing/generated-illustrations.md) |
 | Frontmatter, tracks, series, the data registry | [docs/architecture/content-model.md](docs/architecture/content-model.md) |
 | Repo map, routing, how URLs are derived | [docs/architecture/overview.md](docs/architecture/overview.md) |
 | CSS, tokens, theming | [docs/architecture/design-system.md](docs/architecture/design-system.md) |

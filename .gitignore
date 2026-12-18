@@ -22,3 +22,6 @@ docs/**/*.html
 
 # Local editor/session config
 .claude/launch.json
+
+# Derived from illustrations/briefs.json by scripts/build-illustration-prompts.mjs
+illustrations/prompts.json

@@ -10,6 +10,7 @@ import BackToTopButton from "@/components/BackToTopButton.astro";
 import ArticleToc from "@/components/ArticleToc.astro";
 import Mermaid from "@/components/Mermaid.astro";
 import PostHeader from "@/components/PostHeader.astro";
+import PostIllustration from "@/components/PostIllustration.astro";
 import PostEnd from "@/components/PostEnd.astro";
 import { getPostPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
@@ -99,6 +100,16 @@ const layoutProps = {
   >
     <div class="relative overflow-hidden rounded-2xl border border-border bg-element px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-14">
       <PostHeader {post} {posts} />
+
+      {
+        post.data.illustration && (
+          <PostIllustration
+            src={post.data.illustration}
+            alt={post.data.illustration_alt}
+            caption={post.data.illustration_caption}
+          />
+        )
+      }
 
       <div class="article-wrapper mt-10">
         <article
