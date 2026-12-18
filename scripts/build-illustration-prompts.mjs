@@ -45,9 +45,10 @@ PALETTE — use these and nothing else:
 - Any text: ${PALETTE.text}
 
 COMPOSITION RULES:
-- 16:9 landscape, composed to read at small size in a narrow article column.
-- One idea, centred and unmistakable. Leave real margins; do not fill the corners.
-- Exactly one soft glow, on the emphasised element only. Everything else is flat.
+- 16:9 landscape, composed to read at 550 pixels wide in a narrow article column. Anything that would be illegible at that width does not belong in the image.
+- FILL THE FRAME. The artwork must occupy at least 90% of the canvas width and 85% of its height, with only a thin even margin. Do not float a small composition in the middle of a large empty background and do not leave a whole empty third anywhere.
+- One idea, unmistakable. Make the shapes large.
+- Exactly ONE soft glow in the entire image, on a single element. If that element repeats, glow only the first one. Everything else is completely flat.
 - Geometry over decoration. Every shape must carry meaning.`;
 
 const compose = b => `${HOUSE_STYLE}
@@ -61,9 +62,10 @@ ${b.composition}
 IT MUST CONTAIN:
 ${b.elements.map(e => `- ${e}`).join("\n")}
 
-TEXT IN THE IMAGE — render these strings EXACTLY, spelled character for character, and include NO other text anywhere in the image (no captions, no axis labels, no small print inside shapes, no title):
+TEXT IN THE IMAGE — the following list is the COMPLETE set of text in this image. Render each string exactly, spelled character for character:
 ${b.labels.map(l => `- "${l}"`).join("\n")}
-Set them in a clean geometric sans-serif. If a string will not fit legibly, make the shape bigger — never abbreviate it and never invent a shorter one.
+There must be NO other text anywhere in the image. This specifically includes: titles, captions, axis labels, legends, keys, units, numbers, row names, and TABLE OR COLUMN HEADERS. If the image contains a table, chart or grid, its headers and cells must be left EMPTY — draw the structure, not its contents. Inventing a plausible-sounding label is the single worst thing you can do here.
+Set the labels in a clean geometric sans-serif, large enough to read at 550 pixels wide. If a string will not fit, make the shape bigger — never abbreviate it and never substitute a shorter word.
 
 APPLY THE HIGHLIGHT COLOUR (${PALETTE.highlight}) TO:
 ${b.highlight}

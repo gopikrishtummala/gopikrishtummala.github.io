@@ -1,5 +1,5 @@
 {
-  "$comment": "Per-post illustration briefs. House style lives in scripts/build-illustration-prompts.mjs and is prepended automatically — do not repeat palette or banned motifs here. 'labels' is the ONLY text allowed in the image; every string is checked by hand before shipping. See docs/writing/generated-illustrations.md.",
+  "$comment": "Per-post illustration briefs. House style lives in scripts/build-illustration-prompts.mjs and is prepended automatically \u2014 do not repeat palette or banned motifs here. 'labels' is the ONLY text allowed in the image; every string is checked by hand before shipping. See docs/writing/generated-illustrations.md.",
   "briefs": [
     {
       "slug": "variational-autoencoders-from-compression-to-creation",
@@ -13,14 +13,28 @@
         "Encoder and decoder as simple tapering wedges, not neural-network node graphs",
         "A short arrow from the density to the decoder marking the sampling step"
       ],
-      "labels": ["Autoencoder", "VAE", "Encoder", "Decoder", "Latent space", "One point", "A distribution", "Sample"],
-      "highlight": "The sampled point and its arrow in the bottom band — the one step the top band cannot do.",
-      "avoid": ["photographs of faces", "MNIST digit grids", "node-and-edge neural network drawings", "any equation"]
+      "labels": [
+        "Autoencoder",
+        "VAE",
+        "Encoder",
+        "Decoder",
+        "Latent space",
+        "One point",
+        "A distribution",
+        "Sample"
+      ],
+      "highlight": "The sampled point and its arrow in the bottom band \u2014 the one step the top band cannot do.",
+      "avoid": [
+        "photographs of faces",
+        "MNIST digit grids",
+        "node-and-edge neural network drawings",
+        "any equation"
+      ]
     },
     {
       "slug": "xgboost-second-order-gradient-boosting",
       "tier": "gap",
-      "why": "2,350 words, zero diagrams, and the second-order idea is geometric — it wants a picture.",
+      "why": "2,350 words, zero diagrams, and the second-order idea is geometric \u2014 it wants a picture.",
       "concept": "Each new tree fits what the previous trees got wrong. XGBoost decides its step using both the slope and the curvature of the loss, which is why it lands closer per step than plain gradient boosting.",
       "composition": "Lower two thirds: three small decision trees left to right, each drawn smaller and fainter than the last, with a residual bar shrinking above each. Upper third: a loss curve with, at one point on it, a straight tangent line and a fitted parabola hugging the curve more closely.",
       "elements": [
@@ -29,9 +43,21 @@
         "A straight tangent line at a marked point, drawn thin and in the structure colour",
         "A parabola at the same point, drawn in the highlight colour, visibly hugging the curve more closely than the line does"
       ],
-      "labels": ["Tree 1", "Tree 2", "Tree 3", "Remaining error", "Slope only", "Slope and curvature"],
-      "highlight": "The parabola — the curvature term that is the post's whole argument.",
-      "avoid": ["real decision-tree screenshots", "scatter plots of data", "any equation", "3D loss surfaces"]
+      "labels": [
+        "Tree 1",
+        "Tree 2",
+        "Tree 3",
+        "Remaining error",
+        "Slope only",
+        "Slope and curvature"
+      ],
+      "highlight": "The parabola \u2014 the curvature term that is the post's whole argument.",
+      "avoid": [
+        "real decision-tree screenshots",
+        "scatter plots of data",
+        "any equation",
+        "3D loss surfaces"
+      ]
     },
     {
       "slug": "backpropagation-mlp-math-derivation",
@@ -46,9 +72,20 @@
         "A single loss marker at the right where forward ends and backward begins",
         "Two or three connections drawn thicker on the backward pass, showing uneven blame"
       ],
-      "labels": ["Forward", "Backward", "Prediction", "Loss", "Share of the blame"],
+      "labels": [
+        "Forward",
+        "Backward",
+        "Prediction",
+        "Loss",
+        "Share of the blame"
+      ],
       "highlight": "The backward path, so the mirror symmetry reads instantly.",
-      "avoid": ["any equation", "gradient-descent valley imagery", "brains", "dense hairball connectivity"]
+      "avoid": [
+        "any equation",
+        "gradient-descent valley imagery",
+        "brains",
+        "dense hairball connectivity"
+      ]
     },
     {
       "slug": "reinforcement-learning-intuition-to-algorithms",
@@ -63,9 +100,21 @@
         "A long curved arrow from the reward back to an earlier step, in the highlight colour",
         "Value shown as a faint bar under each step, growing toward the reward"
       ],
-      "labels": ["Agent", "Environment", "Action", "State", "Reward arrives later", "Credit flows back"],
+      "labels": [
+        "Agent",
+        "Environment",
+        "Action",
+        "State",
+        "Reward arrives later",
+        "Credit flows back"
+      ],
       "highlight": "The backward credit arrow spanning the delay.",
-      "avoid": ["game screenshots", "robots", "maze or grid-world art", "any equation"]
+      "avoid": [
+        "game screenshots",
+        "robots",
+        "maze or grid-world art",
+        "any equation"
+      ]
     },
     {
       "slug": "autocalib-automatic-camera-calibration",
@@ -80,9 +129,18 @@
         "A recovered ground-plane grid on the right, in the accent colour",
         "A thin arrow from the left scene to the right grid"
       ],
-      "labels": ["Observed motion", "Vanishing point", "Recovered ground plane"],
+      "labels": [
+        "Observed motion",
+        "Vanishing point",
+        "Recovered ground plane"
+      ],
       "highlight": "The vanishing point where the trails converge.",
-      "avoid": ["photorealistic cars or roads", "checkerboard calibration targets", "any claim of results, awards or accuracy in the image", "map or satellite imagery"]
+      "avoid": [
+        "photorealistic cars or roads",
+        "checkerboard calibration targets",
+        "any claim of results, awards or accuracy in the image",
+        "map or satellite imagery"
+      ]
     },
     {
       "slug": "diffusion-from-molecules-to-machines",
@@ -97,15 +155,26 @@
         "A small network marker on the bottom strip at one step, showing what is learned is a single step",
         "Structure rendered as abstract texture, never a recognisable object"
       ],
-      "labels": ["Forward: add noise", "Reverse: learn to undo", "Data", "Noise", "One step"],
+      "labels": [
+        "Forward: add noise",
+        "Reverse: learn to undo",
+        "Data",
+        "Noise",
+        "One step"
+      ],
       "highlight": "The single learned step on the reverse strip.",
-      "avoid": ["recognisable photographs", "faces", "any equation", "colourful nebula or galaxy textures"]
+      "avoid": [
+        "recognisable photographs",
+        "faces",
+        "any equation",
+        "colourful nebula or galaxy textures"
+      ]
     },
     {
       "slug": "speculative-decoding-guess-and-verify",
       "tier": "cornerstone",
       "why": "The win comes from a timing asymmetry, which is exactly what a picture shows and prose does not.",
-      "concept": "A small fast model guesses several tokens ahead. The large model checks all of those guesses in a single pass, keeps the ones that match and discards the rest — so several tokens can cost roughly one big-model step.",
+      "concept": "A small fast model guesses several tokens ahead. The large model checks all of those guesses in a single pass, keeps the ones that match and discards the rest \u2014 so several tokens can cost roughly one big-model step.",
       "composition": "Two horizontal lanes against a shared left-to-right time axis. Upper lane: the draft model emitting four small token blocks in quick succession. Lower lane: one wide target-model block spanning all four, marked as a single pass. Beneath, the outcome row shows the first three tokens accepted and the fourth discarded.",
       "elements": [
         "Four small blocks in the draft lane, evenly spaced and narrow",
@@ -113,9 +182,20 @@
         "An outcome row with three accepted marks and one discarded mark",
         "A shared time axis making the width comparison unmistakable"
       ],
-      "labels": ["Draft model", "Target model", "One pass", "Accepted", "Discarded"],
-      "highlight": "The run of accepted tokens — the time actually saved.",
-      "avoid": ["chat bubbles", "any equation", "speedometer or stopwatch imagery", "literal text being typed"]
+      "labels": [
+        "Draft model",
+        "Target model",
+        "One pass",
+        "Accepted",
+        "Discarded"
+      ],
+      "highlight": "The run of accepted tokens \u2014 the time actually saved.",
+      "avoid": [
+        "chat bubbles",
+        "any equation",
+        "speedometer or stopwatch imagery",
+        "literal text being typed"
+      ]
     },
     {
       "slug": "vllm-trilogy-of-modern-llm-scaling",
@@ -125,20 +205,33 @@
       "composition": "Side-by-side comparison on one shared memory rectangle. Left: three wide contiguous reservations, each only partly filled, with the unused remainder clearly dead space. Right: the same conversations as scattered small pages packed tightly with almost no gaps, plus a compact page table mapping them.",
       "elements": [
         "A memory rectangle of identical size on both sides, for honest comparison",
-        "Left: three long reservations, each with a filled head and a large empty tail",
-        "Right: many small uniform pages, tightly packed, colour-grouped per conversation",
-        "A small page table on the right with rows pointing to pages",
-        "The reclaimed area on the right left visibly free"
+        "Left: three long reservations, each with a small filled head and a large empty tail",
+        "Right: many small uniform pages packed tightly, tinted into three distinguishable groups so each conversation's pages can be told apart",
+        "A small page table on the right drawn as an empty two-column grid with no header row and no text in any cell",
+        "A few thin leader lines from pages to table rows, kept sparse",
+        "The reclaimed area at the bottom right left visibly free"
       ],
-      "labels": ["One block per request", "Wasted", "Paged blocks", "Page table", "Reclaimed"],
-      "highlight": "The wasted tail on the left, so the loss is the thing the eye lands on.",
-      "avoid": ["photographs of GPUs", "server racks", "any equation", "RAM stick imagery"]
+      "labels": [
+        "One block per request",
+        "Wasted",
+        "Paged blocks",
+        "Page table",
+        "Reclaimed"
+      ],
+      "highlight": "The wasted tail on the left. Glow only the FIRST of the three; the other two stay flat amber.",
+      "avoid": [
+        "photographs of GPUs",
+        "server racks",
+        "any equation",
+        "RAM stick imagery",
+        "column headers or any text inside the page table"
+      ]
     },
     {
       "slug": "life-of-a-tensor-production-inference",
       "tier": "cornerstone",
       "why": "The post follows one request through a system; a journey with proportional time is the natural form.",
-      "concept": "A single prompt passes through a fixed sequence of stops on its way to a response, and the time is not spread evenly — two of the stops dominate.",
+      "concept": "A single prompt passes through a fixed sequence of stops on its way to a response, and the time is not spread evenly \u2014 two of the stops dominate.",
       "composition": "A single horizontal path left to right with six stations marked along it. Beneath each station, a vertical bar whose height shows the share of total latency, so the two dominant stops stand out immediately. The path should read as one continuous journey, not six disconnected boxes.",
       "elements": [
         "Six stations as small nodes on one continuous line",
@@ -146,9 +239,23 @@
         "Two visibly taller bars at the GPU-bound stations",
         "A thin boundary separating the CPU-side stations from the GPU-side ones"
       ],
-      "labels": ["Queue", "Tokenize", "Batch", "Prefill", "Decode", "Stream", "CPU", "GPU"],
-      "highlight": "The two tallest bars — where the time actually goes.",
-      "avoid": ["server or data-centre photography", "any equation", "literal clock faces", "network cable imagery"]
+      "labels": [
+        "Queue",
+        "Tokenize",
+        "Batch",
+        "Prefill",
+        "Decode",
+        "Stream",
+        "CPU",
+        "GPU"
+      ],
+      "highlight": "The two tallest bars \u2014 where the time actually goes.",
+      "avoid": [
+        "server or data-centre photography",
+        "any equation",
+        "literal clock faces",
+        "network cable imagery"
+      ]
     },
     {
       "slug": "datasets-and-dataloaders",
@@ -162,9 +269,22 @@
         "One clearly narrowest stage as the bottleneck",
         "A GPU block at the right with a visible idle gap in its activity bar"
       ],
-      "labels": ["Storage", "Decode", "Augment", "Collate", "Prefetch", "GPU", "Idle"],
+      "labels": [
+        "Storage",
+        "Decode",
+        "Augment",
+        "Collate",
+        "Prefetch",
+        "GPU",
+        "Idle"
+      ],
       "highlight": "The narrowest stage and the idle gap it causes.",
-      "avoid": ["literal plumbing or pipe imagery", "photographs of hardware", "any equation", "funnel clip-art"]
+      "avoid": [
+        "literal plumbing or pipe imagery",
+        "photographs of hardware",
+        "any equation",
+        "funnel clip-art"
+      ]
     },
     {
       "slug": "ml-system-design-formula",
@@ -178,9 +298,18 @@
         "Numerals 1 through 9 on the stops and nothing else",
         "A subtle widening of the track through the middle phase"
       ],
-      "labels": ["Frame the problem", "Build the model", "Run it in production"],
+      "labels": [
+        "Frame the problem",
+        "Build the model",
+        "Run it in production"
+      ],
       "highlight": "The middle phase, which is where most of an interview is spent.",
-      "avoid": ["clipboard or checklist imagery", "literal interview or whiteboard scenes", "people", "any equation"]
+      "avoid": [
+        "clipboard or checklist imagery",
+        "literal interview or whiteboard scenes",
+        "people",
+        "any equation"
+      ]
     },
     {
       "slug": "infrastructure-first-mlops-roadmap",
@@ -194,9 +323,21 @@
         "A full-height band along one edge crossing all five layers",
         "Thin upward arrows showing each layer resting on the one below"
       ],
-      "labels": ["Data", "Training", "Deployment", "Serving", "Agents", "Observability"],
+      "labels": [
+        "Data",
+        "Training",
+        "Deployment",
+        "Serving",
+        "Agents",
+        "Observability"
+      ],
       "highlight": "The full-height observability band, because it is the one that is not a layer.",
-      "avoid": ["literal brick walls", "pyramid or Maslow imagery", "cloud-provider logos", "any equation"]
+      "avoid": [
+        "literal brick walls",
+        "pyramid or Maslow imagery",
+        "cloud-provider logos",
+        "any equation"
+      ]
     },
     {
       "slug": "autonomous-stack-module-1-architecture",
@@ -210,9 +351,22 @@
         "An outer arc divided into five unequal segments for the time budget",
         "One segment visibly larger than the others"
       ],
-      "labels": ["Sense", "Perceive", "Predict", "Plan", "Control", "Latency budget"],
+      "labels": [
+        "Sense",
+        "Perceive",
+        "Predict",
+        "Plan",
+        "Control",
+        "Latency budget"
+      ],
       "highlight": "The largest segment of the latency arc.",
-      "avoid": ["photorealistic cars", "lidar point-cloud renders", "road photography", "any equation", "brand or badge shapes"]
+      "avoid": [
+        "photorealistic cars",
+        "lidar point-cloud renders",
+        "road photography",
+        "any equation",
+        "brand or badge shapes"
+      ]
     },
     {
       "slug": "computer-vision-module-1-how-machines-see",
@@ -226,9 +380,21 @@
         "Middle regions that change character across the columns, from many small hand-built pieces to one large learned block",
         "A faint horizontal axis beneath suggesting progression in time"
       ],
-      "labels": ["Pixels", "Meaning", "Hand-crafted", "Learned", "Pretrained"],
+      "labels": [
+        "Pixels",
+        "Meaning",
+        "Hand-crafted",
+        "Learned",
+        "Pretrained"
+      ],
       "highlight": "The single large pretrained block in the third column.",
-      "avoid": ["eyeballs", "camera lenses", "photographs", "any equation", "robot heads"]
+      "avoid": [
+        "eyeballs",
+        "camera lenses",
+        "photographs",
+        "any equation",
+        "robot heads"
+      ]
     },
     {
       "slug": "agentic-ai-design-patterns",
@@ -242,9 +408,20 @@
         "A decision marker on the right controlling route choice",
         "A vertical divider making the comparison explicit"
       ],
-      "labels": ["Workflow", "Agent", "Path fixed in advance", "Path chosen at each step"],
+      "labels": [
+        "Workflow",
+        "Agent",
+        "Path fixed in advance",
+        "Path chosen at each step"
+      ],
       "highlight": "The loop-back arrow on the right.",
-      "avoid": ["robots", "chat interfaces", "humanoid figures", "any equation", "org-chart styling"]
+      "avoid": [
+        "robots",
+        "chat interfaces",
+        "humanoid figures",
+        "any equation",
+        "org-chart styling"
+      ]
     },
     {
       "slug": "agent-harness-engineering",
@@ -258,14 +435,25 @@
         "The context ring noticeably thicker than the others",
         "Thin radial tick marks tying the rings together"
       ],
-      "labels": ["Model", "Context", "Tools", "Memory", "Guardrails"],
+      "labels": [
+        "Model",
+        "Context",
+        "Tools",
+        "Memory",
+        "Guardrails"
+      ],
       "highlight": "The context ring.",
-      "avoid": ["robots", "literal harness or saddle imagery", "shield or lock icons", "any equation"]
+      "avoid": [
+        "robots",
+        "literal harness or saddle imagery",
+        "shield or lock icons",
+        "any equation"
+      ]
     },
     {
       "slug": "designing-agent-teams",
       "tier": "gap",
-      "why": "2,115 words with one diagram, and the central rule — split by deliverable, not by role — has no picture.",
+      "why": "2,115 words with one diagram, and the central rule \u2014 split by deliverable, not by role \u2014 has no picture.",
       "concept": "Agent teams are split by what gets produced, not by job titles. Each agent holds a contract, shared state lives in files rather than in conversation, and gates exist where a refusal is a real outcome.",
       "composition": "A shared file store as a horizontal slab across the lower third. Three agents sit above it, each connected down into the store rather than across to each other. Each agent carries a small contract tag. Between two of the agents sits a gate marker on the path, drawn so it can clearly block.",
       "elements": [
@@ -275,9 +463,19 @@
         "A contract tag attached to each agent",
         "A gate marker on one path, visibly capable of stopping flow"
       ],
-      "labels": ["Deliverable", "Contract", "Shared state in files", "Gate"],
+      "labels": [
+        "Deliverable",
+        "Contract",
+        "Shared state in files",
+        "Gate"
+      ],
       "highlight": "The gate, because a gate that cannot say no is decoration.",
-      "avoid": ["humanoid or robot avatars", "org charts", "chat bubbles", "any equation"]
+      "avoid": [
+        "humanoid or robot avatars",
+        "org charts",
+        "chat bubbles",
+        "any equation"
+      ]
     },
     {
       "slug": "interview-problem-solving-flow",
@@ -291,9 +489,20 @@
         "The second band widest and in the highlight colour",
         "A thin label row above the bar"
       ],
-      "labels": ["Analyze", "Design", "Implement", "Validate"],
+      "labels": [
+        "Analyze",
+        "Design",
+        "Implement",
+        "Validate"
+      ],
       "highlight": "The design band.",
-      "avoid": ["clocks or hourglasses", "people at whiteboards", "code screenshots", "any equation", "numerals on the ticks"]
+      "avoid": [
+        "clocks or hourglasses",
+        "people at whiteboards",
+        "code screenshots",
+        "any equation",
+        "numerals on the ticks"
+      ]
     }
   ]
 }
