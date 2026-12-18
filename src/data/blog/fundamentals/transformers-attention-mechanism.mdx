@@ -223,6 +223,50 @@ $$
 
 Nobody assigns the roles. The model learns them, and labels like "texture" or "motion" are what researchers found afterwards by looking at trained heads — useful as a picture, not as a specification. The original paper used **8 heads**, $d_{\text{model}} = 512$, and 6 layers per stack.
 
+## Inside one block
+
+Attention is not a layer you stack directly. It is one of **two** sublayers inside a repeating block, and the block is what actually gets stacked.
+
+```mermaid
+flowchart TB
+  IN["x, from the layer below"] --> N1["Layer norm"]
+  N1 --> MHA["Multi-head self-attention"]
+  MHA --> A1(("+"))
+  IN --> A1
+  A1 --> N2["Layer norm"]
+  N2 --> FF["Feed-forward, per position"]
+  FF --> A2(("+"))
+  A1 --> A2
+  A2 --> OUT["x, to the layer above"]
+```
+
+The two sublayers do different jobs, and the division is clean:
+
+| Sublayer | Moves information | Operates on |
+|---|---|---|
+| Multi-head attention | **across** positions | the whole sequence at once |
+| Feed-forward | **within** a position | each token independently |
+
+Attention is the only part that lets tokens see each other. The feed-forward never looks sideways — it applies the same small network to every position separately. Neither can do the other's job, which is why a block needs both.
+
+### The feed-forward is bigger than it sounds
+
+It is two linear layers with a nonlinearity between them, and it widens on the way through: $512 \rightarrow 2048 \rightarrow 512$ in the original, an expansion of four.
+
+$$
+\text{FFN}(x) = \max(0,\, x W_1 + b_1)\, W_2 + b_2
+$$
+
+Count the parameters and the surprise lands. Per layer, attention needs $4 d_{\text{model}}^2$ weights and the feed-forward needs $2 d_{\text{model}} d_{\text{ff}}$. At $d_{\text{model}} = 512$ and $d_{\text{ff}} = 2048$ that is about 1.05M against 2.10M — **two-thirds of a Transformer's parameters sit in the feed-forward, not in attention.** The mechanism the architecture is named for is the minority shareholder.
+
+### What the residual is for
+
+Each sublayer is wrapped the same way — $x + \text{Sublayer}(x)$. The block never replaces what it was handed; it only adds a correction.
+
+That turns the depth of the model into one continuous **residual stream** running from the embedding to the output, which every block reads from and writes back to. It is also what makes the gradient's path to the early layers short, and without it stacks this deep do not train at all.
+
+The original paper normalised *after* each sublayer, which needed a careful learning-rate warmup to stay stable. Nearly every model since puts the normalisation *before* the sublayer, as drawn above — pre-norm trains without the warmup, and it is the reason a modern stack can be far deeper than six layers.
+
 ## Encoder reads, decoder writes
 
 Translating our sentence into French needs two stacks: one to read English, one to write French.
@@ -260,8 +304,6 @@ The mechanism never changes. What changes is where $Q$, $K$ and $V$ come from:
 | **Cross** | decoder | encoder | align two sequences |
 
 Masking is not a fourth mechanism. Positions after the current one are set to $-\infty$ before the softmax, so they come out at exactly zero weight. Same code, causal model.
-
-Two unglamorous pieces make deep stacks trainable: **add and norm** (a residual connection plus layer normalisation, without which hundred-layer stacks simply do not train) and a small **per-position feed-forward** network.
 
 Which stack you keep decides what you get. Encoder-only becomes BERT, which understands. Decoder-only becomes GPT, which generates. Both together give T5 and the original translation model.
 
