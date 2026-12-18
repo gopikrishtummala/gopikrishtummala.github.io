@@ -11,12 +11,12 @@ tags:
   - neural-networks
   - nlp
   - attention
-description: "A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, positional encoding and the encoder-decoder stack."
+description: "A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, the Transformer block, positional encoding and the encoder-decoder stack."
 track: Fundamentals
 difficulty: Intermediate
 interview_relevance:
   - Theory
-estimated_read_time: 11
+estimated_read_time: 14
 ---
 
 import { Image } from "astro:assets";
@@ -31,7 +31,7 @@ import positional from "@/assets/illustrations/positional-encoding-order.jpg";
 
 *By Gopi Krishna Tummala*
 
-*A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, positional encoding and the encoder-decoder stack.*
+*A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, the Transformer block, positional encoding and the encoder-decoder stack.*
 
 ---
 
@@ -39,13 +39,13 @@ Here is a sentence that was effectively impossible for a machine until 2017:
 
 > The animal didn't cross the street because **it** was too tired.
 
-Does "it" mean the animal or the street? You knew before you finished reading. Streets do not get tired, so "it" is the animal — and you resolved that by reaching back eight words and weighting one of them far above the rest.
+Does "it" mean the animal or the street? You knew before you finished reading. Streets do not get tired, so "it" is the animal, and you resolved that by reaching back six words and weighting one of them far above the rest.
 
 That reaching back is the hard part. A network with a fixed weight matrix cannot do it, because fixed weights apply the same mixing to every input it will ever see. It has no way to say "for *this* sentence, position 2 matters and position 6 does not." Recurrent networks tried to carry the answer forward in a small running memory, and by word eight most of it had leaked away.
 
 The Transformer's answer was to stop learning the weights and start **computing** them, fresh, from the input itself. This post follows that one sentence through the machinery that resolves it.
 
-There is a single thread running through all of it, and it is worth naming up front: **every step in this story removes an assumption the engineer used to supply, and hands the job to data.** Attention is the point where almost nothing is left to supply.
+One thread runs through all of it: **every step in this story removes an assumption the engineer used to supply, and hands the job to data.** Attention is the point where almost nothing is left to supply.
 
 ## The idea in one picture
 
@@ -59,7 +59,7 @@ There is a single thread running through all of it, and it is worth naming up fr
 
 A recurrent network reads like someone with a blindfold, one word at a time, keeping notes in a pocket-sized notebook. To use word 2 while reading word 50, the note has to survive 48 rewrites.
 
-The real cost is not "forgetting" in the vague sense. It is **path length** — the number of steps a signal must survive to get from one position to another.
+The real bottleneck is **path length**, the number of steps a signal must survive to get from one position to another.
 
 ```mermaid
 flowchart LR
@@ -82,7 +82,7 @@ flowchart LR
 
 For a recurrent network, position 1 reaches position 50 after **49 sequential steps**, each one a chance to dilute the signal. Path length is $O(n)$. For attention, every position reaches every other in **one** step: $O(1)$.
 
-That single change buys two things at once. Long-range memory, because nothing has to survive a relay. And speed, because steps that do not depend on each other can run at the same time — a detective links the clue in chapter 3 to the reveal in chapter 20 without re-reading chapters 4 through 19.
+That single change buys two things at once. Long-range memory, because nothing has to survive a relay. And speed, because steps that do not depend on each other can run at the same time. A detective links the clue in chapter 3 to the reveal in chapter 20 without re-reading chapters 4 through 19.
 
 ## Where the weights come from
 
@@ -138,11 +138,11 @@ The three roles are easiest to believe in a setting where getting them wrong has
   />
 </Figure>
 
-The query is not a word here, it is an intention: *what could intersect my path in the next two seconds?* The pedestrian's key — stepping off a curb, moving into the path — answers that question. The parked car's key does not. Nothing about the parked car was filtered out in advance; it was scored and found irrelevant, and the same scoring would promote it the moment its key changed to "door opening".
+Here the query is an intention: *what could intersect my path in the next two seconds?* The pedestrian's key (stepping off a curb, moving into the path) answers that question. The parked car's key does not. Nothing about the parked car was filtered out in advance; it was scored and found irrelevant, and the same scoring would promote it the moment its key changed to "door opening".
 
 The intuition that makes this click: **attention is a dictionary lookup with the sharp edges filed off.**
 
-An ordinary dictionary takes a key, finds the one entry that matches exactly, and returns its value. That is useless to a neural network — exact match has no gradient, so there is nothing to learn from. Attention keeps the shape and softens every step. Instead of one matching key, it scores *every* key by similarity. Instead of returning one value, it returns a blend of all of them, weighted by those scores.
+An ordinary dictionary takes a key, finds the one entry that matches exactly, and returns its value. That is useless to a neural network because an exact match has no gradient to learn from. Attention keeps the shape and softens every step. Instead of one matching key, it scores *every* key by similarity. Instead of returning one value, it returns a blend of all of them, weighted by those scores.
 
 ```
 dictionary[key]  ->  the one value whose key matched
@@ -215,7 +215,7 @@ flowchart LR
   />
 </Figure>
 
-Every head gets its **own** $W^Q$, $W^K$ and $W^V$ — head 2's key projection is $W^K_2$, never head 3's. That independence is the whole point: shared projections would collapse the heads into one. They read the same input in parallel, and a final output projection $W^O$ mixes the concatenated results back into one vector:
+Every head gets its **own** projection matrices ($W^Q_h$, $W^K_h$ and $W^V_h$). That independence is the point: shared projections would collapse the heads into one. They read the same input in parallel, and a final output projection $W^O$ mixes the concatenated results back into one vector:
 
 $$
 \text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)\, W^O
@@ -225,7 +225,7 @@ Nobody assigns the roles. The model learns them, and labels like "texture" or "m
 
 ## Inside one block
 
-Attention is not a layer you stack directly. It is one of **two** sublayers inside a repeating block, and the block is what actually gets stacked.
+You never stack attention on its own. It is one of **two** sublayers inside a repeating block, and the block is what actually gets stacked.
 
 ```mermaid
 flowchart TB
@@ -247,7 +247,7 @@ The two sublayers do different jobs, and the division is clean:
 | Multi-head attention | **across** positions | the whole sequence at once |
 | Feed-forward | **within** a position | each token independently |
 
-Attention is the only part that lets tokens see each other. The feed-forward never looks sideways — it applies the same small network to every position separately. Neither can do the other's job, which is why a block needs both.
+Attention is the only part that lets tokens see each other. The feed-forward never looks sideways; it applies the same small network to every position separately. Neither can do the other's job, which is why a block needs both.
 
 ### The feed-forward is bigger than it sounds
 
@@ -257,19 +257,19 @@ $$
 \text{FFN}(x) = \max(0,\, x W_1 + b_1)\, W_2 + b_2
 $$
 
-Count the parameters and the surprise lands. Per layer, attention needs $4 d_{\text{model}}^2$ weights and the feed-forward needs $2 d_{\text{model}} d_{\text{ff}}$. At $d_{\text{model}} = 512$ and $d_{\text{ff}} = 2048$ that is about 1.05M against 2.10M — **two-thirds of a Transformer's parameters sit in the feed-forward, not in attention.** The mechanism the architecture is named for is the minority shareholder.
+Count the parameters and the surprise lands. Per layer, attention needs $4 d_{\text{model}}^2$ weights and the feed-forward needs $2 d_{\text{model}} d_{\text{ff}}$. At $d_{\text{model}} = 512$ and $d_{\text{ff}} = 2048$ that is about 1.05M against 2.10M: **two-thirds of a Transformer's parameters sit in the feed-forward, not in attention.** The mechanism the architecture is named for is the minority shareholder. Modern LLMs swap ReLU for gated variants such as SwiGLU, keeping roughly the same parameter share.
 
 ### What the residual is for
 
-Each sublayer is wrapped the same way — $x + \text{Sublayer}(x)$. The block never replaces what it was handed; it only adds a correction.
+Each sublayer is wrapped the same way: $x + \text{Sublayer}(x)$. The block never replaces what it was handed; it only adds a correction.
 
 That turns the depth of the model into one continuous **residual stream** running from the embedding to the output, which every block reads from and writes back to. It is also what makes the gradient's path to the early layers short, and without it stacks this deep do not train at all.
 
-The original paper normalised *after* each sublayer, which needed a careful learning-rate warmup to stay stable. Nearly every model since puts the normalisation *before* the sublayer, as drawn above — pre-norm trains without the warmup, and it is the reason a modern stack can be far deeper than six layers.
+The original paper normalised *after* each sublayer, which needed a careful learning-rate warmup to stay stable. Nearly every model since puts the normalisation *before* the sublayer, as drawn above. Pre-norm trains without the warmup and lets modern stacks go far deeper than six layers.
 
 ## Encoder reads, decoder writes
 
-Translating our sentence into French needs two stacks: one to read English, one to write French.
+Translating our sentence into French needs two stacks: one to read English, one to write French (drawn below in the original 2017 post-norm layout, where each "Add and norm" adds a residual skip around the sublayer above it).
 
 ```mermaid
 flowchart TB
@@ -303,7 +303,7 @@ The mechanism never changes. What changes is where $Q$, $K$ and $V$ come from:
 | **Masked self** | prefix | prefix only | write without reading ahead |
 | **Cross** | decoder | encoder | align two sequences |
 
-Masking is not a fourth mechanism. Positions after the current one are set to $-\infty$ before the softmax, so they come out at exactly zero weight. Same code, causal model.
+Masking uses the same equation: positions after the current one are set to $-\infty$ before the softmax, so they come out at zero weight. Same code, causal model.
 
 Which stack you keep decides what you get. Encoder-only becomes BERT, which understands. Decoder-only becomes GPT, which generates. Both together give T5 and the original translation model.
 
@@ -320,11 +320,11 @@ Attention is **permutation-invariant**. Shuffle the input and the scores are unc
 <Figure
   raster
   fullSrc={positional.src}
-  caption="Position arrives as a stamp added to the embedding, built from waves of different frequencies. A fast wave separates neighbours, a slow one tracks progress across the whole sequence, and together they give every position a distinct signature."
+  caption="Position arrives as a stamp added to the embedding, built from waves of different frequencies (and extended to a 2D row-and-column grid for image patches). Fast waves separate neighbours; slow waves track progress across the whole sequence."
 >
   <Image
     src={positional}
-    alt="Positional encoding. Without position, a Transformer sees words as a jumbled pile of puzzle pieces, so dog bites man and man bites dog look identical. The solution adds a positional vector to each word embedding. The signal is built from waves of several frequencies, fast, medium and slow, which together give each position a unique fingerprint and make relative distance easy to compute."
+    alt="Positional encoding. Without position, a Transformer sees tokens as an orderless set, so dog bites man and man bites dog produce identical scores. Adding a positional vector built from fast, medium and slow sine waves gives each token a unique coordinate fingerprint and makes relative distance easy to measure. For Vision Transformers, a 4-by-4 row and column grid stamps each image patch with a 2D coordinate."
     widths={[560, 900, 1600]}
     sizes="(min-width: 1024px) 900px, 100vw"
   />
@@ -412,7 +412,7 @@ $$
 \text{cost} \propto O(n^2)
 $$
 
-**Double the input and you quadruple both compute and memory.** That one fact explains most of what looks arbitrary about using an LLM:
+**Double the input and you quadruple both compute and naive memory.** FlashAttention avoids materialising the full $n \times n$ matrix in GPU memory, cutting attention's memory footprint to $O(n)$, though the compute itself remains $O(n^2)$. That quadratic scaling explains most of what looks arbitrary about using an LLM:
 
 - Context windows exist at all, and get advertised as a headline number
 - Long prompts are truncated rather than merely running slower
@@ -426,11 +426,13 @@ Sparse attention, sliding windows and hierarchical patterns all buy the cost bac
 
 **The projections are learned; the weights are not.** $W^Q$, $W^K$ and $W^V$ are fixed after training, but $A$ is rebuilt for every input. That is the break from every fixed-weight model before it.
 
-**Self versus cross is only about where $Q$ comes from.** Same equation, different source. Masking is a sign flip before the softmax, not a new mechanism.
+**Two-thirds of the weights sit in the feed-forward, not attention.** Each block pairs attention (mixing across tokens) with a per-token feed-forward network, both adding corrections to one continuous residual stream.
 
-**Attention cannot see word order.** Positional encoding is not a detail. Without it, "dog bites man" and "man bites dog" are the same input.
+**Self versus cross is only about where $Q$ comes from.** Same equation, different source. Masking sets future scores to $-\infty$ before the softmax.
 
-**Generality is paid for in data.** Attention assumes nothing about which tokens relate, and that missing assumption has to be bought back with examples. Less inductive bias, more data — every time.
+**Attention cannot see word order.** Without positional encoding, "dog bites man" and "man bites dog" produce the exact same scores.
+
+**Generality is paid for in data.** Attention assumes nothing about which tokens relate, and that missing assumption has to be bought back with examples. Less inductive bias, more data, every time.
 
 **The cost is quadratic in length.** That is why context windows exist, why long prompts cost more than proportionally, and why sparse attention is still an open field.
 
