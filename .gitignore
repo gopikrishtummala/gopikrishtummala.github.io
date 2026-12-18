@@ -25,3 +25,4 @@ docs/**/*.html
 
 # Derived from illustrations/briefs.json by scripts/build-illustration-prompts.mjs
 illustrations/prompts.json
+illustrations/prompts.md
