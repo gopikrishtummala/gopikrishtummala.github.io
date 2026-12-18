@@ -11,7 +11,7 @@ tags:
   - neural-networks
   - nlp
   - attention
-description: An intuitive introduction to the Transformer — from fixed weights to attention, through query-key-value, multi-head, positional encoding and the encoder-decoder stack, using language translation as the running example.
+description: "A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, positional encoding and the encoder-decoder stack."
 track: Fundamentals
 difficulty: Intermediate
 interview_relevance:
@@ -25,9 +25,25 @@ import AttentionEvolution from "@/assets/diagrams/attention-evolution.svg";
 import featureWeighting from "@/assets/illustrations/feature-weighting-progression.png";
 import connectivity from "@/assets/illustrations/connectivity-progression.png";
 
-Transformers underpin modern AI — GPT, BERT, ChatGPT, AlphaFold.
-They are neural networks built on attention, enabling models to link distant tokens in parallel.
-This post explains how.
+*By Gopi Krishna Tummala*
+
+*A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, positional encoding and the encoder-decoder stack.*
+
+---
+
+Here is a sentence that was effectively impossible for a machine until 2017:
+
+> The animal didn't cross the street because **it** was too tired.
+
+Does "it" mean the animal or the street? You knew before you finished reading. Streets do not get tired, so "it" is the animal — and you resolved that by reaching back eight words and weighting one of them far above the rest.
+
+That reaching back is the hard part. A network with a fixed weight matrix cannot do it, because fixed weights apply the same mixing to every input it will ever see. It has no way to say "for *this* sentence, position 2 matters and position 6 does not." Recurrent networks tried to carry the answer forward in a small running memory, and by word eight most of it had leaked away.
+
+The Transformer's answer was to stop learning the weights and start **computing** them, fresh, from the input itself. This post follows that one sentence through the machinery that resolves it.
+
+There is a single thread running through all of it, and it is worth naming up front: **every step in this story removes an assumption the engineer used to supply, and hands the job to data.** Attention is the point where almost nothing is left to supply.
+
+## The idea in one picture
 
 <Figure
   caption="Each stage keeps the one before it and changes where the weights come from: fixed at training time, then computed from the input itself."
@@ -35,26 +51,15 @@ This post explains how.
   <AttentionEvolution role="img" aria-label="Four stages of feature weighting: fixed weights, recurrent state, attention, and self-attention." />
 </Figure>
 
----
+## Why reading left to right stops working
 
-## 1. The Problem: Reading with Blindfolds
+A recurrent network reads like someone with a blindfold, one word at a time, keeping notes in a pocket-sized notebook. To use word 2 while reading word 50, the note has to survive 48 rewrites.
 
-You're reading a detective novel, solving a mystery.
-The author drops clues in chapter 3, then reveals the answer in chapter 20.
-Your brain connects them: chapter 3's clue jumps to the present.
-
-Before Transformers, neural networks couldn't do this. They read like a person with blindfolds on, processing words strictly left-to-right, forgetting earlier words by the end.
-
-Recurrent Neural Networks (RNNs) tried to remember by maintaining a hidden state — a tiny notebook summarising what they'd seen.
-But it was too small. In a long sentence, early words faded.
-
-### 1.1 The cost is path length
-
-The problem is sharper than "forgetting". It is the **number of steps a signal must survive**.
+The real cost is not "forgetting" in the vague sense. It is **path length** — the number of steps a signal must survive to get from one position to another.
 
 ```mermaid
 flowchart LR
-  subgraph RNN["RNN — information travels position by position"]
+  subgraph RNN["Recurrent: information travels position by position"]
     direction LR
     A1["pos 1"] --> A2["pos 2"] --> A3["..."] --> A49["pos 49"] --> A50["pos 50"]
   end
@@ -62,7 +67,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  subgraph TF["Transformer — every position is one hop away"]
+  subgraph TF["Attention: every position is one hop away"]
     direction LR
     B1["pos 1"] --- B50["pos 50"]
     B2["pos 2"] --- B50
@@ -71,66 +76,42 @@ flowchart LR
   end
 ```
 
-For an RNN, position 1 reaches position 50 only after **49 sequential steps**, each one a chance to dilute the signal. The path length is $O(n)$.
+For a recurrent network, position 1 reaches position 50 after **49 sequential steps**, each one a chance to dilute the signal. Path length is $O(n)$. For attention, every position reaches every other in **one** step: $O(1)$.
 
-For a Transformer, every position reaches every other in **one** step. The path length is $O(1)$.
+That single change buys two things at once. Long-range memory, because nothing has to survive a relay. And speed, because steps that do not depend on each other can run at the same time — a detective links the clue in chapter 3 to the reveal in chapter 20 without re-reading chapters 4 through 19.
 
-That single change is what buys both long-range memory and parallelism. The detective links chapter 3 to chapter 20 without re-reading chapters 4 through 19.
+## Where the weights come from
 
----
-
-## 2. From Fixed Weights to Dynamic Attention
-
-Traditional networks use fixed weights $W$ learned during training and applied to all inputs.
-Transformers compute input-dependent attention weights on the fly for each example, enabling context-aware mixing.
+Attention is usually introduced as a language idea. It is better understood as the third step in a much older progression about where a model's weights come from at all.
 
 <Figure
   raster
   fullSrc={featureWeighting.src}
-  caption="Attention is the third step in a much older progression. Classical models fix the weights at training time; trees and gating let them switch along pre-defined branches; attention generates them as a learned projection of the input itself."
+  caption="Classical models fix the weights at training time; trees and gating let them switch along pre-defined branches; attention generates them as a learned projection of the input itself."
 >
   <Image
     src={featureWeighting}
-    alt="Three stages of feature weighting. Stage one, static global weights in linear regression, where weights are fixed at training time. Stage two, conditional or gated weights in trees, where weights switch on hard rules. Stage three, adaptive projection weights in the Transformer, where weights are generated from query and key projections."
+    alt="Three stages of feature weighting. Stage one, static global weights in linear regression, fixed at training time. Stage two, conditional or gated weights in trees, switching on hard rules. Stage three, adaptive projection weights in the Transformer, generated from query and key projections."
     widths={[560, 900, 1600]}
     sizes="(min-width: 1024px) 900px, 100vw"
   />
 </Figure>
 
-The middle stage is the one most explanations skip. A decision tree **does** vary its weights by input — but only along branches someone fixed in advance. Attention is what happens when you stop pre-defining the branches and let the model project them from the data.
+Start at the left. Linear regression learns one weight per feature, $\hat{y} = Wx + b$, and applies it to every example forever. Nothing in that model can express "this feature matters here and not there."
 
-### 2.1 The Naive Approach
+The middle stage is the one most explanations skip. A decision tree **does** vary its weights by input — but only along branches someone fixed in advance. The variation is real and the schema is rigid.
 
-Simple learning: one weight matrix $W$ fixed across examples.
-Example: predict tomorrow's temperature from today's: $\hat{y} = W \cdot x + b$.
-Learning: adjust $W$ via gradient descent.
-Limitation: no signal about which parts of the input matter.
+Attention is what happens when you stop pre-defining the branches:
 
-### 2.2 The Transformer Innovation
+$$
+y_i = \sum_j A_{ij} V_j \quad \text{where} \quad A_{ij} = \text{softmax}_j\!\left(\frac{Q_i \cdot K_j}{\sqrt{d_k}}\right)
+$$
 
-Transformers build new attention weights for every token and example:
+$A$ is not learned. It is **recomputed for every input**, and $A_{ij}$ says how much token $i$ should read from token $j$. For our sentence, the model gets to decide, at inference time, that "it" should read mostly from "animal".
 
-**Naive**: $y = Wx$ (fixed $W$)
-**Transformer**: $y_i = \sum_j A_{ij} V_j$ where $A_{ij} = \text{softmax}_j(\frac{Q_i \cdot K_j}{\sqrt{d_k}})$
+## Query, key, value
 
-$A$ is recomputed per input; $A_{ij}$ indicates how much token $i$ attends to token $j$.
-
----
-
-## 3. Attention: The Mechanism
-
-### 3.1 The Core Concept
-
-Attention computes relevance-weighted sums of inputs.
-For each position, score all others, normalize to probabilities, and blend.
-
-Consider translating "The cat sat on the mat" to French.
-When producing "chat", we need gender and context.
-Attention gathers that information.
-
-### 3.2 Query, Key, Value
-
-Each word produces three vectors through learned projections:
+Each token produces three vectors through learned projections, $Q = XW^Q$, $K = XW^K$, $V = XW^V$. The names are opaque until you put them in a library:
 
 | | Stands for | In a library |
 |---|---|---|
@@ -138,32 +119,33 @@ Each word produces three vectors through learned projections:
 | **Key** $K$ | what I offer, my label | each book's catalogue card |
 | **Value** $V$ | my actual content | the book itself |
 
-$$Q = XW^Q \quad K = XW^K \quad V = XW^V$$
+The intuition that makes this click: **attention is a dictionary lookup with the sharp edges filed off.**
 
-**The projections are learned once. The weights are computed fresh for every input.** That distinction is the whole idea — a point worth re-reading, because it is what separates stage three from stages one and two above.
+An ordinary dictionary takes a key, finds the one entry that matches exactly, and returns its value. That is useless to a neural network — exact match has no gradient, so there is nothing to learn from. Attention keeps the shape and softens every step. Instead of one matching key, it scores *every* key by similarity. Instead of returning one value, it returns a blend of all of them, weighted by those scores.
 
-### 3.3 The four steps
+```
+dictionary[key]  ->  the one value whose key matched
+attention(query) ->  a blend of every value, weighted by how well its key matched
+```
 
-$$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+That softening is what makes it differentiable, and therefore learnable. "It" does not retrieve "animal"; it retrieves 0.92 of animal, 0.03 of street, and a little of everything else. The model can nudge those fractions with gradient descent, which it could never do with a hard lookup.
+
+**The projections are learned once. The weights are built fresh from each input.** That sentence is the whole break from everything to its left in the figure above.
+
+Scoring a query against every key takes four steps:
 
 | Step | Operation | Why |
 |---|---|---|
-| 1. Score | $s_{ij} = Q_i \cdot K_j$ | how well does $j$ answer $i$? |
-| 2. Scale | $\div \sqrt{d_k}$ | stops softmax saturating in high dimensions |
-| 3. Normalise | $\alpha_{ij} = e^{s_{ij}} / \sum_k e^{s_{ik}}$ | rows sum to 1 |
-| 4. Blend | $\text{out}_i = \sum_j \alpha_{ij} V_j$ | a context-aware mix |
+| Score | $s_{ij} = Q_i \cdot K_j$ | how well does $j$ answer $i$? |
+| Scale | $\div \sqrt{d_k}$ | stops softmax saturating in high dimensions |
+| Normalise | $\alpha_{ij} = e^{s_{ij}} / \sum_k e^{s_{ik}}$ | the row becomes a set of fractions summing to 1 |
+| Blend | $\text{out}_i = \sum_j \alpha_{ij} V_j$ | a context-aware mix |
 
-Step 2 is the one that looks arbitrary. Without it, dot products grow with dimension, softmax lands in a region where gradients vanish, and training stalls.
+Step two looks like a fudge factor and is not. Dot products grow with dimension; without the scaling, softmax lands where its gradients vanish and training stalls.
 
----
+### Who is "it"?
 
-## 4. A Worked Example: Who Is "it"?
-
-Take the sentence the problem was built for:
-
-> The animal didn't cross the street because **it** was too tired.
-
-Query on "it", scored against every key:
+Run the query from "it" against every key in the sentence:
 
 | Key | Weight |
 |---|---|
@@ -176,28 +158,20 @@ Query on "it", scored against every key:
 | was | 0.00 |
 | tired | 0.01 |
 
-The model resolves "it" to "animal" in a single layer, at any distance. A fixed-$W$ network has no way to express this — it mixes every position the same way and blurs the two roles together.
+Resolved in a single layer, at a distance the recurrent network could not survive. A fixed-$W$ model has no way to even express this row: it mixes every position identically and blurs the animal and the street into one smear.
 
-The 0.92 and 0.03 are the figures used throughout this post; the remaining weights are illustrative.
+The 0.92 and 0.03 are the figures used throughout this post; the rest are illustrative.
 
----
+## From one head to many
 
-## 5. Self-Attention: Words Looking at Words
+When the same sequence supplies $Q$, $K$ and $V$, it is called **self-attention** — every word scores every other word in its own sentence.
 
-In **self-attention**, the same sequence supplies Q, K, V.
-Each word attends to all others within the sequence.
-
-Self-attention lets "it" focus on "animal" and not "street".
-It captures local syntax and long-range dependencies in one pass.
-
-### 5.1 Multi-Head Attention
-
-One set of projections gives one notion of relevance. Running several in parallel lets the model hold more than one at a time.
+One set of projections gives one notion of relevance. Our sentence needs several at once: which noun a pronoun refers to, which adjective attaches to which noun, where the clause boundary falls. So the model runs several attention heads in parallel, each with its own projections.
 
 ```mermaid
 flowchart LR
   X["Input X"] --> H1["Head 1<br/>syntax"]
-  X --> H2["Head 2<br/>meaning"]
+  X --> H2["Head 2<br/>coreference"]
   X --> H3["Head 3<br/>long range"]
   X --> HN["Head h"]
   H1 --> C["Concat, then W-O"]
@@ -207,17 +181,11 @@ flowchart LR
   C --> O["Output"]
 ```
 
-$$\text{MultiHead} = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)\,W^O$$
+Nobody assigns those roles. The model learns them, and the labels above are what researchers found afterwards by looking. The original paper used **8 heads**, $d_{\text{model}} = 512$, and 6 layers per stack.
 
-Each head has its own $W^Q, W^K, W^V$ and can specialise. Nobody assigns the roles; the model learns them.
+## Encoder reads, decoder writes
 
-The original model used **8 heads**, $d_{\text{model}} = 512$, and 6 layers per stack.
-
----
-
-## 6. The Architecture: Encoder Reads, Decoder Writes
-
-Machine translation uses two stacks.
+Translating our sentence into French needs two stacks: one to read English, one to write French.
 
 ```mermaid
 flowchart TB
@@ -243,96 +211,46 @@ flowchart TB
   DA3 --> OUT["Linear + softmax, next token"]
 ```
 
-### 6.1 The Encoder
-
-The encoder reads the source with self-attention across the input.
-Stacked layers accumulate richer representations.
-
-### 6.2 The Decoder
-
-The decoder combines two attention mechanisms:
-
-1. **Masked self-attention** over tokens already written, so it cannot peek ahead
-2. **Cross-attention** to the encoder: $Q$ from the decoder, $K$ and $V$ from the encoder
-
-Each generation step attends to the full source.
-
-### 6.3 The glue
-
-Two unglamorous pieces do most of the work of making deep stacks trainable:
-
-- **Add and norm** — a residual connection plus layer normalisation. Without it, 100-layer stacks do not train.
-- **Feed-forward** — a small two-layer MLP applied to each position independently.
-
-### 6.4 Why two types matter
-
-- Self-attention: internal consistency within a sequence
-- Cross-attention: alignment across sequences
-
-For translation, self-attention handles surface form; cross-attention handles correspondence.
-
-The family tree follows directly from which stack you keep: **encoder-only becomes BERT** (understand), **decoder-only becomes GPT** (generate), **both together** give T5 and the original translation model.
-
----
-
-## 7. Positional Encoding
-
-Attention is **permutation-invariant**. On its own it cannot tell "dog bites man" from "man bites dog" — it sees a set, not a sequence.
-
-So a position signal is added to each embedding before the first layer:
-
-$$PE_{(pos,\,2i)} = \sin\!\left(\frac{pos}{10000^{2i/d}}\right) \quad PE_{(pos,\,2i+1)} = \cos\!\left(\frac{pos}{10000^{2i/d}}\right)$$
-
-Low dimensions oscillate fast, high dimensions slowly, so each position gets a distinct signature and relative offsets stay expressible.
-
-Options: fixed sinusoids (the original), learned embeddings, or — in most current LLMs — rotary embeddings (RoPE).
-
----
-
-## 8. Translation, Step by Step
-
-For "The cat sat on the mat" to "Le chat s'assit sur le tapis":
-
-**Encoder phase**
-
-1. Ingest English tokens
-2. Six layers of self-attention
-3. Produce context vectors
-
-**Decoder loop**
-
-1. Start with `<start>`
-2. Masked self-attention over the current prefix
-3. Cross-attention to encoder outputs
-4. Predict the next token
-5. Append and repeat until `</end>`
-
-When generating "chat", cross-attention puts high weight on "cat". Meanwhile self-attention within the French sequence keeps agreement: "Le" to "chat" (masculine article), "chat" to "s'assit" (third-person singular). Gender and number flow through the decoder because each new token can see every token already written.
-
----
-
-## 9. Three Flavours of Attention
-
-The mechanism is one equation. What changes is where $Q$, $K$ and $V$ come from.
+The mechanism never changes. What changes is where $Q$, $K$ and $V$ come from:
 
 | Type | $Q$ from | $K$, $V$ from | Job |
 |---|---|---|---|
 | **Self** | same sequence | same sequence | internal consistency, coreference |
-| **Masked self** | prefix | prefix only | generate without seeing the future |
+| **Masked self** | prefix | prefix only | write without reading ahead |
 | **Cross** | decoder | encoder | align two sequences |
 
-Masking is not a separate mechanism. Positions after the current one are set to $-\infty$ before the softmax, so they receive exactly zero weight. The same code path produces a causal model.
+Masking is not a fourth mechanism. Positions after the current one are set to $-\infty$ before the softmax, so they come out at exactly zero weight. Same code, causal model.
 
----
+Two unglamorous pieces make deep stacks trainable: **add and norm** (a residual connection plus layer normalisation, without which hundred-layer stacks simply do not train) and a small **per-position feed-forward** network.
 
-## 10. Where the Transformer Sits Among Architectures
+Which stack you keep decides what you get. Encoder-only becomes BERT, which understands. Decoder-only becomes GPT, which generates. Both together give T5 and the original translation model.
 
-Attention is also a statement about **connectivity** — which parts of the input are allowed to talk to each other.
+### Translating a sentence
+
+Producing "Le chat s'assit sur le tapis" from "The cat sat on the mat": the encoder ingests the English, runs six layers of self-attention, and emits context vectors. The decoder then loops — masked self-attention over what it has written, cross-attention into the encoder, predict one token, append, repeat.
+
+When it generates "chat", cross-attention puts its weight on "cat". Meanwhile self-attention inside the French keeps agreement: "Le" to "chat" (masculine), "chat" to "s'assit" (third-person singular). Gender flows through because every new token can see every token already written.
+
+## Order has to be added back
+
+Attention is **permutation-invariant**. Shuffle the input and the scores are unchanged — it sees a set, not a sequence. On its own it cannot tell "dog bites man" from "man bites dog".
+
+So a position signal is added to every embedding before the first layer:
+
+$$
+PE_{(pos,\,2i)} = \sin\!\left(\frac{pos}{10000^{2i/d}}\right) \quad PE_{(pos,\,2i+1)} = \cos\!\left(\frac{pos}{10000^{2i/d}}\right)
+$$
+
+Low dimensions oscillate quickly and high ones slowly, so each position gets a distinct signature while relative offsets stay expressible. The original used fixed sinusoids; most current LLMs use rotary embeddings (RoPE) instead.
+
+## Who is allowed to talk to whom
+
+Step back and attention stops being a language trick. It is a claim about **connectivity**.
 
 <Figure
   raster
   fullSrc={connectivity.src}
-  caption="Each architecture is a different answer to one question: who is allowed to talk to whom? A CNN fixes it to a local grid, a GNN to given edges, a Transformer assumes everyone."
+  caption="Each architecture is a different answer to one question: who may talk to whom? A CNN fixes it to a local grid, a GNN to given edges, a Transformer assumes everyone."
 >
   <Image
     src={connectivity}
@@ -342,84 +260,69 @@ Attention is also a statement about **connectivity** — which parts of the inpu
   />
 </Figure>
 
-Read left to right, the trend is a steady removal of hand-specified structure:
+Read left to right and the trend is a steady removal of hand-specified structure. A CNN hard-codes that neighbours matter and distant pixels do not. A GNN takes any graph, but someone still supplies the edges. A Transformer declines to specify structure at all, assumes a complete graph, and lets attention decide which of those edges carry anything.
 
-- A **CNN** hard-codes that neighbours matter and distant pixels do not.
-- A **GNN** accepts an arbitrary graph, but someone still supplies the edges.
-- A **Transformer** declines to specify structure at all and assumes a complete graph, then uses attention to decide which of those edges carry anything.
+That generality is the whole reason the next section is unavoidable: assuming a complete graph means scoring every pair.
 
-That generality is exactly why the quadratic cost in Section 12 is unavoidable: assuming a complete graph means scoring every pair.
+The fourth panel is a research direction, not settled practice — the idea that a model might learn a sparse topology first and route computation through it, winning back some of what a complete graph gives away.
 
-The fourth panel is a research direction rather than settled practice — the idea that a model might **learn a sparse topology first and route computation through it**, recovering some of the efficiency a complete graph gives away. Treat it as where the question is heading, not as an established result.
+## Why this makes data the thing that matters
 
----
+Look again at what each step in the story gave up.
 
-## 11. Why Transformers Work
+| | The engineer supplies | The data must supply |
+|---|---|---|
+| Linear model | every weight | almost nothing |
+| Tree, gating | the branches | which branch to take |
+| CNN | that neighbours matter | what the filters detect |
+| GNN | the edges | what travels along them |
+| **Transformer** | **almost nothing** | **which tokens relate, and how** |
 
-| Feature | Previous Approaches | Transformers |
-|---------|---------------------|--------------|
-| **Processing** | Sequential | Fully parallel |
-| **Context** | Limited by memory | Full sequence |
-| **Path length** | $O(n)$ steps | $O(1)$ steps |
-| **Weights** | Fixed $W$ | Dynamic attention $A$ |
-| **Depth** | Degrades after ~10 layers | 100+ layers |
-| **Scalability** | Sequential bottleneck | GPU-friendly |
+Those engineer-supplied assumptions have a name: **inductive bias**. And the thing to understand about an inductive bias is that it is *free information*. A CNN's locality prior tells the model "pixels near each other are related" before it has seen a single example. Nobody had to pay for that in data, because a human knew it about images and wrote it into the architecture.
 
-Together, these support modeling complex, long-range dependencies at scale.
+Attention throws that away. It assumes nothing about which tokens relate — that is exactly the generality that let one architecture take over language, then vision, then protein folding. But the information does not stop being necessary just because the architecture stopped supplying it. **It has to come from somewhere, and the only place left is data.**
 
----
+This is not a theoretical worry; it shows up as a clean empirical signature. The Vision Transformer applied to mid-sized datasets like ImageNet-1k performs *worse* than a comparable ResNet. Pretrain the same architecture on hundreds of millions of images and it wins. The architecture did not change between those two results. The amount of data did, and it had to, because the Transformer had to learn from examples what the CNN was told for free.
 
-## 12. Limits: The Context Window
+So the progression in this post is really a trade, made in the same direction every time:
+
+> Every assumption you remove from the architecture is an assumption the data now has to pay for.
+
+That trade is why scaling laws exist, why pretraining corpora became the thing companies guard, and why "we have a better architecture" is a far weaker claim in 2026 than "we have better data." The Transformer did not make data important. It made data *the* binding constraint, by removing everything that used to substitute for it.
+
+## What it costs
 
 Every token scores every token, so attention builds an $n \times n$ matrix:
 
-$$\text{cost} \propto O(n^2)$$
+$$
+\text{cost} \propto O(n^2)
+$$
 
-**Doubling the input quadruples the compute and the memory.** That one fact explains most of what looks arbitrary about using an LLM:
+**Double the input and you quadruple both compute and memory.** That one fact explains most of what looks arbitrary about using an LLM:
 
-- Context windows exist at all, and are advertised as a headline number
-- Long prompts are truncated rather than simply running slower
-- Long-context pricing rises faster than length
+- Context windows exist at all, and get advertised as a headline number
+- Long prompts are truncated rather than merely running slower
+- Long-context pricing climbs faster than length does
 
-Positional range is also fixed at training time, and memory pressure grows with every token held in the cache.
+Sparse attention, sliding windows and hierarchical patterns all buy the cost back the same way: by **re-introducing** some of the structure the previous section threw away.
 
-Active fixes: sparse attention, sliding windows, and hierarchical patterns — each one buying back efficiency by **re-introducing** some of the structure Section 10 removed.
-
----
-
-## 13. Where Transformers Are Used
-
-| Domain | Use |
-|---|---|
-| Translation | Google Translate; the original use case |
-| Text generation | chat assistants and GPT-style LLMs |
-| Classification | sentiment, spam, topic labelling |
-| Question answering | assistants and search |
-| Summarisation | long documents to key points |
-| Vision | ViT treats image patches as tokens |
-| Speech | speech-to-text |
-| Time series | weather, traffic, demand forecasting |
-
-Also AlphaFold for protein structure, and multimodal LLMs, where cross-attention is what connects vision to language.
-
----
-
-## What I'd Remember
+## What I'd remember
 
 **Attention is a relevance-weighted average.** Score, scale, softmax, blend. Everything else is plumbing around those four steps.
 
-**Q, K, V are ask, match, retrieve.** The projections are learned once; the weights are built fresh from each input. That is the break from every fixed-$W$ model before it.
+**The projections are learned; the weights are not.** $W^Q$, $W^K$ and $W^V$ are fixed after training, but $A$ is rebuilt for every input. That is the break from every fixed-weight model before it.
 
-**Self versus cross is only about where Q comes from.** Same equation, different source. Masking is a sign flip, not a new mechanism.
+**Self versus cross is only about where $Q$ comes from.** Same equation, different source. Masking is a sign flip before the softmax, not a new mechanism.
 
-**Attention cannot see word order.** Positional encoding is not a detail; without it the model reads a bag of words.
+**Attention cannot see word order.** Positional encoding is not a detail. Without it, "dog bites man" and "man bites dog" are the same input.
 
-**The cost is quadratic in length.** That single fact is why context windows exist, why long prompts cost more than proportionally, and why sparse attention is an active field.
+**Generality is paid for in data.** Attention assumes nothing about which tokens relate, and that missing assumption has to be bought back with examples. Less inductive bias, more data — every time.
 
----
+**The cost is quadratic in length.** That is why context windows exist, why long prompts cost more than proportionally, and why sparse attention is still an open field.
 
-## Where to Go Next
+## Where to go next
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Vaswani et al., 2017. Still the clearest source.
-- [The Multimodal Atlas](/posts/generative-ai/multimodal-foundation-models-end-to-end#two-kinds-of-visual-tokens) — how attention's quadratic cost shapes every image and video model, and how cross-attention connects vision to language.
+- [Transformers and LLMs cheatsheet](/cheatsheets/transformers-llms) — the same material as a two-minute reference.
+- [The Multimodal Atlas](/posts/generative-ai/multimodal-foundation-models-end-to-end#two-kinds-of-visual-tokens) — how the quadratic cost shapes every image and video model.
 - [LLM Serving With vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling) — what the KV cache costs in production, and how paging makes it affordable.
