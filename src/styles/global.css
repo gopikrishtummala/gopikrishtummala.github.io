@@ -27,6 +27,8 @@ html[data-theme="dark"] {
   --secondary-foreground: #9aa7b4;
   --accent: #5cc8ff;
   --accent-soft: rgba(92, 200, 255, 0.14);
+  /* Second diagram hue, for the one value a figure needs to single out. */
+  --diagram-highlight: #f0b429;
   --accent-foreground: #06121c;
   --muted: #1c232c;
   --border: rgba(230, 237, 243, 0.1);
@@ -53,6 +55,7 @@ html[data-theme="light"] {
   --secondary-foreground: #4a5563;
   --accent: #0369a1;
   --accent-soft: rgba(3, 105, 161, 0.1);
+  --diagram-highlight: #b45309;
   --accent-foreground: #ffffff;
   --muted: #e3e7ec;
   --border: rgba(15, 23, 42, 0.11);

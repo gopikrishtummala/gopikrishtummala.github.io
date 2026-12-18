@@ -18,9 +18,18 @@ interview_relevance:
 estimated_read_time: 20
 ---
 
+import Figure from "@/components/Figure.astro";
+import AttentionEvolution from "@/assets/diagrams/attention-evolution.svg";
+
 Transformers underpin modern AI — GPT, BERT, ChatGPT, AlphaFold.  
 They are neural networks built on attention, enabling models to link distant tokens in parallel.  
 This post explains how.
+
+<Figure
+  caption="Each stage keeps the one before it and changes where the weights come from: fixed at training time, then computed from the input itself."
+>
+  <AttentionEvolution role="img" aria-label="Four stages of feature weighting: fixed weights, recurrent state, attention, and self-attention." />
+</Figure>
 
 ---
 

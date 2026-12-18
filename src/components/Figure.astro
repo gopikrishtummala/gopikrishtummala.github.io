@@ -1,0 +1,61 @@
+---
+/**
+ * A figure panel for hand-authored SVG diagrams.
+ *
+ * The SVG must be imported and rendered as a child so Astro inlines it into the
+ * DOM — that is what lets `fill="var(--accent)"` resolve against the live theme.
+ * An <img src="…svg"> is a separate document and would ignore every token.
+ *
+ * Wide diagrams scroll horizontally on narrow screens, matching `.mermaid`.
+ */
+interface Props {
+  /** One line stating the takeaway, per docs/writing/style.md. */
+  caption: string;
+  /** Below this width the panel scrolls instead of shrinking the text. */
+  minWidth?: number;
+}
+
+const { caption, minWidth = 440 } = Astro.props;
+---
+
+<figure class="diagram-figure">
+  <div class="diagram-figure__canvas" style={`--diagram-min-width:${minWidth}px`}>
+    <slot />
+  </div>
+  <figcaption class="diagram-figure__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin-block: 2.5rem;
+  }
+
+  .diagram-figure__canvas {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--element-background);
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .diagram-figure__canvas :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: var(--diagram-min-width);
+  }
+
+  .diagram-figure__caption {
+    margin-top: 0.75rem;
+    color: var(--secondary-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .diagram-figure__canvas {
+      padding: 0.75rem;
+    }
+  }
+</style>
