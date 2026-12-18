@@ -11,7 +11,7 @@ tags:
   - neural-networks
   - nlp
   - attention
-description: "A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, the Transformer block, positional encoding and the encoder-decoder stack."
+description: "The Transformer is the neural network architecture behind modern LLMs, vision models and multimodal AI. A map of what it is, how attention computes weights from the input, what sits inside one block, and where the architecture is heading."
 track: Fundamentals
 difficulty: Intermediate
 interview_relevance:
@@ -33,11 +33,13 @@ import connectingDots from "@/assets/illustrations/transformer-connecting-the-do
 
 *By Gopi Krishna Tummala*
 
-*A model with fixed weights treats every word the same way, which is why one pronoun broke machine translation for thirty years. A map of attention, query-key-value, multi-head, the Transformer block, positional encoding and the encoder-decoder stack.*
+*The Transformer is the neural network architecture behind modern LLMs, vision models and multimodal AI. A map of what it is, how attention computes weights from the input, what sits inside one block, and where the architecture is heading.*
 
 ---
 
-Here is a sentence that was effectively impossible for a machine until 2017:
+A **Transformer** is a neural network architecture designed to process sequences of tokens (words, image patches, audio frames, or physical objects in a scene) in parallel and decide, for each input, which parts relate to which. Introduced by Google researchers in 2017 for machine translation, it replaced recurrent networks and became the foundation behind modern large language models (GPT, Claude, Gemini), Vision Transformers, and multimodal AI.
+
+To see what problem it actually solved, start with a sentence that broke earlier sequence models:
 
 > The animal didn't cross the street because **it** was too tired.
 
@@ -45,9 +47,14 @@ Does "it" mean the animal or the street? You knew before you finished reading. S
 
 That reaching back is the hard part. A network with a fixed weight matrix cannot do it, because fixed weights apply the same mixing to every input it will ever see. It has no way to say "for *this* sentence, position 2 matters and position 6 does not." Recurrent networks tried to carry the answer forward in a small running memory, and by word eight most of it had leaked away.
 
-The Transformer's answer was to stop learning the weights and start **computing** them, fresh, from the input itself. This post follows that one sentence through the machinery that resolves it.
+The Transformer's answer was to stop fixing the mixing weights at training time and start **computing** them, fresh, from the input itself. One thread runs through the entire architecture: **every step in this story removes an assumption the engineer used to supply, and hands the job to data.** Attention is the point where almost nothing is left to supply.
 
-One thread runs through all of it: **every step in this story removes an assumption the engineer used to supply, and hands the job to data.** Attention is the point where almost nothing is left to supply.
+**How this post is laid out:**
+
+- **The core mechanism:** why left-to-right recurrence fails, how attention computes weights dynamically, and how Query, Key, and Value work.
+- **The architecture:** multi-head attention, what actually sits inside one Transformer block (feed-forward networks and the residual stream), encoder-decoder stacks, and positional encoding.
+- **Connectivity and data:** viewing attention as a complete graph, why dropping inductive bias makes data the binding constraint, and how Vision Transformers relearn locality from scratch.
+- **Cost and what comes next:** why dense attention scales as $O(n^2)$, and how sparse routing and recursive state models move past that wall.
 
 ## The idea in one picture
 
