@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-12-03T00:00:00Z
-modDatetime: 2026-10-25T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "Data DNA: Parquet, Arrow and Why Layout Decides Speed"
 featured: true
 draft: false
@@ -21,6 +21,12 @@ interview_relevance:
   - ML-Infra
 estimated_read_time: 8
 ---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import dataDna from "@/assets/illustrations/parquet-arrow-data-dna.jpg";
+import storageToSilicon from "@/assets/illustrations/parquet-arrow-storage-to-silicon.jpg";
+import fileLayout from "@/assets/illustrations/parquet-arrow-file-layout.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -58,6 +64,19 @@ A columnar format stores each column together: all the timestamps, then all the 
 
 For our table, the effect compounds. Reading 3 of 100 columns, from only the row groups covering the last month, from compressed files, can mean reading well under 1% of the original 10 TB.
 
+<Figure
+  raster
+  fullSrc={dataDna.src}
+  caption="Row-based CSV scans all 100 columns; columnar Parquet reads only Timestamp, Item ID and Clicked, compresses per column, skips unmatched row groups via min/max stats, and compounds down from ~2.2 hours uncompressed to ~20 minutes compressed and up to 20x faster on 3 columns."
+>
+  <Image
+    src={dataDna}
+    alt="Data DNA: Parquet and Arrow infographic comparing row-based CSV scanning all 100 columns with columnar Parquet reading Timestamp, Item ID, and Clicked while skipping 97 columns, alongside Parquet at rest features (column pruning, Dictionary/RLE/Zstd/Snappy compression, and predicate pushdown) and a bar chart comparing 10 TB uncompressed (~2.2 hrs), 1.5 TB Parquet (~20 min), and 3 columns only (up to 20x faster)."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
 ## Arrow: computing on data in memory
 
 Parquet is optimized for storage. Once data is in memory, a different format is better. [Apache Arrow](https://arrow.apache.org/docs/format/Columnar.html) is a columnar layout for data in memory: each column is one contiguous, uncompressed buffer that a CPU can process in bulk, many values per instruction.
@@ -88,6 +107,19 @@ flowchart TD
 
 *Storage to silicon: compressed columns at rest, Arrow buffers in flight and in memory, and a direct copy into GPU memory at the end.*
 
+<Figure
+  raster
+  fullSrc={storageToSilicon.src}
+  caption="Keeping data columnar end to end: sharded compressed Parquet in S3, zero-copy Arrow Flight over the network, shared contiguous Arrow buffers in RAM across Python/C++/Rust/Java with SIMD transforms, and direct buffer copies into RAPIDS cuDF and PyTorch or JAX."
+>
+  <Image
+    src={storageToSilicon}
+    alt="Storage to Silicon zero-copy pipeline across four vertical stages. Stage 1 Cloud Storage (S3) holds sharded Parquet files with Zstd or Snappy compression. Stage 2 Network Transport uses Arrow Flight zero-copy RPC. Stage 3 CPU and RAM (Apache Arrow) memory-maps contiguous uncompressed buffers for SIMD vectorized transforms with the same layout across Python, C++, Rust, and Java (Pandas, Polars, Spark). Stage 4 GPU Training copies buffers directly to RAPIDS cuDF and PyTorch or JAX."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
 Why not just store everything as Arrow? Because Arrow buffers are uncompressed so they can be used directly, and they lack Parquet's storage encodings. The same data as raw Arrow can be several times larger, which costs more to store and much more to move across a network. Hence the rule: store in Parquet, compute in Arrow.
 
 ## File layout is a performance setting
@@ -101,6 +133,19 @@ The format alone doesn't guarantee speed. How the files are laid out matters jus
 **Datasets bigger than memory.** You don't have to load a 500 GB dataset into 64 GB of RAM. Memory-mapping an Arrow file lets the operating system load only the pages you actually touch, which is how libraries like Hugging Face Datasets handle data much larger than memory.
 
 **Single-threaded processing.** If your preprocessing is a Python loop over rows in pandas, the CPU becomes the bottleneck long before the format does. PyArrow and Polars read and transform columns using all cores and release Python's global interpreter lock while they work.
+
+<Figure
+  raster
+  fullSrc={fileLayout.src}
+  caption="Four file-layout and execution bottlenecks and their fixes: compact millions of 1 KB files into hundreds of MB, size row groups in the hundreds of MB for scans, memory-map datasets larger than RAM, and replace Python row loops with multi-threaded PyArrow or Polars."
+>
+  <Image
+    src={fileLayout}
+    alt="File Layout Is a Performance Setting infographic showing four bottlenecks and fixes for ML pipelines: Too Many Small Files (compact millions of 1 KB files into 100s of MB), Row Group Sizing (target 100s of MB for scans so metadata does not bloat and min/max skipping still works), Datasets Larger Than RAM (500 GB dataset on 64 GB RAM fixed with mmap loading only touched pages), and Single-Threaded Processing (Python row loops fixed with multi-threaded PyArrow and Polars releasing the GIL)."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 ## A quick back-of-envelope
 
