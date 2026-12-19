@@ -21,6 +21,10 @@ interview_relevance:
 estimated_read_time: 7
 ---
 
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import hiddenEngineStack from "@/assets/illustrations/mlops-hidden-engine-stack.jpg";
+
 *By Gopi Krishna Tummala*
 
 *A guide to this site's MLOps series: ten short modules that follow a model from the files its data lives in to the GPUs that serve it, with the one trade-off each layer is about.*
@@ -98,18 +102,18 @@ mindmap
 
 The modules stack: each one is built on the one below, which is why the series starts at the data and not at the model.
 
-```mermaid
-flowchart BT
-  L1["Modules 1 and 2: Data DNA & Lance<br/>the foundation"] --> L2["Module 3: Dataloaders<br/>the pump"]
-  L2 --> L3["Module 4: Training frameworks<br/>coordination"]
-  L3 --> L4["Module 5: Post-training<br/>specialization"]
-  L4 --> L5["Modules 6 and 7: Serving<br/>reflexes"]
-  L5 --> L6["Module 8: Custom kernels<br/>talking to silicon"]
-  L6 --> L7["Module 9: Agentic MLOps<br/>hands and agency"]
-  L7 --> L8["Module 10: Orchestration<br/>running it all on schedule"]
-```
-
-*Read from the bottom up. A data format chosen in Modules 1 and 2 decides whether the serving system in Module 6 can scale.*
+<Figure
+  raster
+  fullSrc={hiddenEngineStack.src}
+  caption="The five-layer infrastructure stack powering production AI: data and ingestion, distributed training, inference serving, hardware and kernel acceleration, and operational control."
+>
+  <Image
+    src={hiddenEngineStack}
+    alt="The Hidden Engine of AI: Infrastructure-First MLOps infographic across five vertical layers: 1 Data and Ingestion Engine (Parquet and Arrow, sharded WebDataset streaming, zero-copy multi-process dataloaders), 2 Distributed Training Engine (ZeRO-3 and FSDP, Ray orchestration and NCCL All-Reduce, post-training SFT/LoRA/DPO/GRPO), 3 Inference Serving Engine (vLLM PagedAttention, continuous batching, speculative decoding and prefix caching), 4 Hardware and Kernel Acceleration (custom CUDA and Triton kernels, kernel fusion and FlashAttention, mixed-precision FP16/BF16/INT8/INT4), and 5 Platform and Operational Control (MCP, Firecracker MicroVM sandboxing, monitoring and evaluation)."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 Companion posts go deeper on pieces that span several modules: [the Ray Field Guide](/posts/mlops/ray-field-guide-core-to-production) covers the distributed runtime under parts of Modules 3, 4, 6 and 10; [Speculative Decoding](/posts/mlops/speculative-decoding-guess-and-verify) sits next to Module 6; and [The Multimodal Atlas](/posts/generative-ai/multimodal-foundation-models-end-to-end) and [Qwen3-VL and Mixture of Experts](/posts/generative-ai/vlm-moe-qwen-train-to-deploy) apply the same stack to vision-language models.
 

@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-11-10T00:00:00Z
-modDatetime: 2026-10-25T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "LLM Serving With vLLM: Why Memory Decides How Many Users Fit"
 featured: true
 draft: false
@@ -23,6 +23,10 @@ illustration: ../../../assets/illustrations/vllm-trilogy-of-modern-llm-scaling.p
 illustration_alt: Side-by-side comparison of GPU KV-cache memory layout. On the left, three wide contiguous blocks reserved per request leave most of each block wasted. On the right, small uniform paged blocks packed tightly and tracked by a page table leave a large reclaimed area free.
 illustration_caption: Reserving one contiguous block per conversation wastes most of the GPU's memory on space that may never be used. Splitting the cache into small fixed pages tracked by a page table reclaims that space for more concurrent users.
 ---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import inferenceEngine from "@/assets/illustrations/mlops-inference-engine-serving.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -57,7 +61,9 @@ flowchart TB
 
 To generate each new token, a transformer attends to every earlier token in the conversation. Recomputing the keys and values for all earlier tokens at every step would be far too slow, so the server keeps them: that's the KV cache. Its size per token is
 
-$$2 \times \text{layers} \times \text{KV heads} \times \text{head size} \times \text{bytes per value}$$
+$$
+2 \times \text{layers} \times \text{KV heads} \times \text{head size} \times \text{bytes per value}
+$$
 
 with the 2 for keys and values. Llama 3 70B has 80 layers, 8 key-value heads (thanks to grouped-query attention, which shares each key-value head across several query heads) and a head size of 128. In 16-bit precision that's about 0.33 MB per token, or about 1.3 GB for a 4,000-token conversation. With 45 GB free, that's around 30 conversations of that length at once, before overhead. Without grouped-query attention, with 64 key-value heads, it would be 8 times as much memory per conversation.
 
@@ -114,6 +120,19 @@ Two more techniques show up in almost every deployment:
 - **Quantization** stores weights, and sometimes the KV cache, in 8 or 4 bits instead of 16. That's how our 70B model fits on one GPU at all. 8-bit is usually close to lossless; 4-bit methods like [AWQ](https://arxiv.org/abs/2306.00978) lose a little, depending on the task. Native 8-bit math needs Hopper-generation GPUs or newer.
 - **Speculative decoding** uses a small, fast draft model to guess the next several tokens, then has the big model check all of them in one step. Because decoding is memory-bound, checking several tokens costs about the same as generating one, and a careful acceptance rule guarantees the output is exactly what the big model would have produced. It helps most when the guesses are usually right and the batch is small; [Speculative Decoding](/posts/mlops/speculative-decoding-guess-and-verify) covers the methods and the limits.
 
+<Figure
+  raster
+  fullSrc={inferenceEngine.src}
+  caption="Under the hood of LLM serving: compute-bound prefill versus memory-bound decode, PagedAttention virtual memory, iteration-level continuous batching, and quantization, speculative decoding, and prefix caching."
+>
+  <Image
+    src={inferenceEngine}
+    alt="The Inference Engine: Under the Hood of LLM Serving infographic across four panels: 1 Prefill vs Decode Phases (compute-bound parallel prefill setting TTFT vs memory-bound autoregressive decode setting ITL), 2 PagedAttention in vLLM (virtual memory page tables mapping contiguous tokens to non-contiguous VRAM pages, cutting fragmentation and enabling zero-copy sharing), 3 Continuous Batching (iteration-level scheduling inserting waiting requests on every token step), and 4 Memory and Decoupling Optimizations (FP16/BF16 to INT8/INT4 quantization, speculative decoding with draft and verify models, and prefix caching)."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
 ## What I'd remember
 
 - **The KV cache, not the weights, limits how many users fit.** Know the formula; grouped-query attention cuts it a lot.
@@ -158,8 +177,6 @@ mindmap
 - [Qwen3-VL and Mixture of Experts](/posts/generative-ai/vlm-moe-qwen-train-to-deploy#deploying-it), for serving mixture-of-experts and vision-language models, including expert parallelism.
 - The [vLLM paper](https://arxiv.org/abs/2309.06180) and [docs](https://docs.vllm.ai/).
 - Leviathan et al., [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192).
-
-Previous: [Post-Training](/posts/mlops/modern-post-training-peft-2026). Next: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).
 
 **Questions to sit with**
 

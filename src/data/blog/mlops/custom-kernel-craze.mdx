@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-11-11T00:00:00Z
-modDatetime: 2026-10-25T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "Custom GPU Kernels: Why Moving Data Costs More Than Math"
 featured: true
 draft: false
@@ -21,6 +21,10 @@ interview_relevance:
   - ML-Infra
 estimated_read_time: 8
 ---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import hardwareKernelEngine from "@/assets/illustrations/mlops-hardware-kernel-engine.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -65,6 +69,19 @@ A quick sanity check: adding two vectors of a billion 16-bit numbers reads 4 GB 
 Standard attention computes a score for every pair of tokens, writes that full N×N score matrix to HBM, reads it back to apply softmax, writes the result, and reads it again to multiply by the values. For long sequences, that matrix is huge and the traffic dominates.
 
 [FlashAttention](https://arxiv.org/abs/2205.14135) never writes the N×N matrix at all. It processes queries, keys and values in tiles that fit on-chip and uses an online softmax, a way of computing softmax in pieces by keeping a running maximum and running sum and rescaling as new tiles arrive. In the backward pass it recomputes small pieces of attention instead of storing them. The result is exact attention, with memory that grows linearly with sequence length instead of quadratically, and in the original paper wall-clock speedups of 2–4×. [FlashAttention-3](https://arxiv.org/abs/2407.08608) adapts the same idea to newer Hopper GPUs. You rarely call it directly: PyTorch's `scaled_dot_product_attention` uses it when it can.
+
+<Figure
+  raster
+  fullSrc={hardwareKernelEngine.src}
+  caption="How GPU silicon executes AI: moving from slow HBM to tiny on-chip SRAM and registers, fusing kernels to eliminate VRAM round-trips, shrinking bytes with mixed precision and quantization, and crossing the roofline from memory-bound to compute-bound."
+>
+  <Image
+    src={hardwareKernelEngine}
+    alt="The Hardware and Kernel Engine: How Silicon Executes AI infographic across four horizontal panels: 1 GPU Memory Hierarchy and Bandwidth Latency (HBM at 2-3 TB/s to L2 Cache to ultra-fast SRAM/L1 Cache to Register File), 2 Kernel Fusion vs Unfused Memory Round-Trips (unfused VRAM writes vs fused operations and FlashAttention tiled in SRAM), 3 Mixed-Precision and Quantized Arithmetic (FP32, FP16/BF16, INT8, INT4 with on-the-fly dequantization in SRAM), and 4 Compute-Bound vs Memory-Bound Workloads (roofline plot of Arithmetic Intensity vs Performance showing memory-bound decode/LayerNorm vs compute-bound prefill/training)."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 ## When should you write a kernel?
 
@@ -139,8 +156,6 @@ mindmap
 - The [FlashAttention paper](https://arxiv.org/abs/2205.14135), which is unusually readable.
 - [Triton tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html), starting with vector addition and fused softmax.
 - The GPU MODE lecture series and community, for kernel-writing in practice.
-
-Previous: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference). Next: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).
 
 **Questions to sit with**
 
