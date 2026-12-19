@@ -85,32 +85,10 @@ Its most important property is that the layout is the same in every language. Py
 
 Put together, a production pipeline keeps data in columns from storage all the way to the GPU, and never unpacks it row by row:
 
-```mermaid
-flowchart TD
-  subgraph Storage["Storage (cloud)"]
-    S3["S3 bucket<br/>sharded Parquet files"] --> Z["Zstd or Snappy<br/>compression"]
-  end
-  subgraph Transport["Network"]
-    Flight["Arrow Flight<br/>zero-copy RPC"]
-  end
-  subgraph Compute["CPU and RAM"]
-    Mmap["Memory mapping"] --> Table["Arrow table<br/>ready for SIMD"]
-    Table --> Ops["Vectorized transforms<br/>map, filter"]
-  end
-  subgraph Training["GPU"]
-    Cudf["RAPIDS cuDF<br/>Arrow on the GPU"] --> Tensor["PyTorch or JAX"]
-  end
-  Z --> Flight
-  Flight --> Mmap
-  Ops -->|"direct buffer copy"| Cudf
-```
-
-*Storage to silicon: compressed columns at rest, Arrow buffers in flight and in memory, and a direct copy into GPU memory at the end.*
-
 <Figure
   raster
   fullSrc={storageToSilicon.src}
-  caption="Keeping data columnar end to end: sharded compressed Parquet in S3, zero-copy Arrow Flight over the network, shared contiguous Arrow buffers in RAM across Python/C++/Rust/Java with SIMD transforms, and direct buffer copies into RAPIDS cuDF and PyTorch or JAX."
+  caption="Storage to silicon: compressed Parquet in S3, zero-copy Arrow Flight over the network, shared contiguous Arrow buffers in RAM across Python/C++/Rust/Java with SIMD transforms, and direct buffer copies into RAPIDS cuDF and PyTorch or JAX."
 >
   <Image
     src={storageToSilicon}
