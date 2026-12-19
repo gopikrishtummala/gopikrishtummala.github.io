@@ -117,32 +117,6 @@
       ]
     },
     {
-      "slug": "autocalib-automatic-camera-calibration",
-      "tier": "gap",
-      "why": "886 words, zero diagrams, and the idea is purely geometric.",
-      "concept": "Watching how vehicles move through a fixed camera's view reveals the camera's geometry, without anyone placing a calibration target in the scene.",
-      "composition": "Left: a road scene reduced to a trapezoid with lane edges receding, and three or four vehicle trajectories drawn as fading motion trails converging toward a vanishing point. Right: the geometry recovered from those trails, drawn as a clean ground-plane grid in correct perspective.",
-      "elements": [
-        "A perspective trapezoid standing in for the camera view",
-        "Vehicle paths as tapering trails, brightest at the near end",
-        "Convergence lines meeting at a marked vanishing point",
-        "A recovered ground-plane grid on the right, in the accent colour",
-        "A thin arrow from the left scene to the right grid"
-      ],
-      "labels": [
-        "Observed motion",
-        "Vanishing point",
-        "Recovered ground plane"
-      ],
-      "highlight": "The vanishing point where the trails converge.",
-      "avoid": [
-        "photorealistic cars or roads",
-        "checkerboard calibration targets",
-        "any claim of results, awards or accuracy in the image",
-        "map or satellite imagery"
-      ]
-    },
-    {
       "slug": "diffusion-from-molecules-to-machines",
       "tier": "cornerstone",
       "why": "Forward and reverse are a single symmetry; one image carries the whole series hub.",

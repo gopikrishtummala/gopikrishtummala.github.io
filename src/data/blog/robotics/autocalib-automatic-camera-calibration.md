@@ -17,14 +17,28 @@ interview_relevance:
   - Theory
 related_paper: "AutoCalib: Automatic Traffic Camera Calibration at Scale (ACM BuildSys 2017 - Best Paper Award)"
 estimated_read_time: 15
-illustration: ../../../assets/illustrations/autocalib-automatic-camera-calibration.jpg
-illustration_alt: Two-part geometric diagram of camera calibration from traffic motion. On the left, observed motion trails along receding road lanes converge to a highlighted vanishing point on the horizon. An arrow points right to a recovered ground plane rendered as a perspective grid.
-illustration_caption: Watching vehicles move through a fixed camera's view reveals the vanishing point and recovers the 3D ground plane without placing a calibration target in the scene.
 ---
 
 Traffic cameras are everywhere—watching intersections, monitoring highways, helping manage city traffic. But there's a hidden problem: most aren't calibrated. Without knowing each camera's precise mounting height, tilt, and orientation, you can't convert pixels into real-world measurements like vehicle speeds or distances.
 
 When Romil Bhardwaj and I started working on AutoCalib at Microsoft Research and Ohio State, we wondered: what if cameras could calibrate themselves by simply watching the traffic they're already monitoring?
+
+<figure class="my-8">
+  <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.75rem; border: 1px solid var(--border); background: var(--element-background);">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/gJyFAUFWR-k"
+      title="AutoCalib: Automatic Traffic Camera Calibration at Scale"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+    ></iframe>
+  </div>
+  <figcaption style="margin-top: 0.75rem; text-align: center; font-size: 0.875rem; color: var(--secondary-foreground);">
+    AutoCalib demo: detecting vehicle keypoints, generating candidate calibrations from common car models, and filtering for ground-plane consistency (<a href="https://www.youtube.com/watch?v=gJyFAUFWR-k" target="_blank" rel="noopener noreferrer">watch on YouTube</a>).
+  </figcaption>
+</figure>
 
 ## The Calibration Challenge
 
