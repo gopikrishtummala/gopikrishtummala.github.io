@@ -18,6 +18,9 @@ difficulty: Intermediate
 interview_relevance:
   - System Design
 estimated_read_time: 11
+illustration: ../../../assets/illustrations/designing-agent-teams.jpg
+illustration_alt: Diagram of an agent team structured around deliverables rather than chat. Three agent blocks with attached contract tags sit above a wide horizontal slab labelled Shared state in files, connected only by downward read and write arrows with no direct agent-to-agent arrows. A highlighted Gate sits across the path of the third block.
+illustration_caption: Split agent teams by deliverable, not by job title. Each agent holds a contract, coordinates through shared state in files rather than conversation, and passes through gates where refusal is a real outcome.
 ---
 
 *By Gopi Krishna Tummala*

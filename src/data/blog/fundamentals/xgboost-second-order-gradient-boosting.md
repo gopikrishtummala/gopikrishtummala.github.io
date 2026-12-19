@@ -16,6 +16,9 @@ difficulty: Advanced
 interview_relevance:
   - Theory
 estimated_read_time: 25
+illustration: ../../../assets/illustrations/xgboost-second-order-gradient-boosting.jpg
+illustration_alt: Two-band technical diagram of second-order gradient boosting. The upper band shows a smooth U-shaped loss curve with a straight tangent line labelled Slope only and a highlighted parabola labelled Slope and curvature hugging the curve closely. The lower band shows three progressively smaller decision trees, Tree 1, Tree 2, and Tree 3, each beneath a shrinking bar labelled Remaining error.
+illustration_caption: Each new tree fits the remaining error left by earlier trees. Using both slope and curvature lets XGBoost fit a local parabola to the loss instead of a straight line, landing closer to the minimum at every step.
 ---
 
 ## 1. Introduction: Why XGBoost Still Matters

@@ -17,6 +17,9 @@ interview_relevance:
   - Theory
 related_paper: "AutoCalib: Automatic Traffic Camera Calibration at Scale (ACM BuildSys 2017 - Best Paper Award)"
 estimated_read_time: 15
+illustration: ../../../assets/illustrations/autocalib-automatic-camera-calibration.jpg
+illustration_alt: Two-part geometric diagram of camera calibration from traffic motion. On the left, observed motion trails along receding road lanes converge to a highlighted vanishing point on the horizon. An arrow points right to a recovered ground plane rendered as a perspective grid.
+illustration_caption: Watching vehicles move through a fixed camera's view reveals the vanishing point and recovers the 3D ground plane without placing a calibration target in the scene.
 ---
 
 Traffic cameras are everywhere—watching intersections, monitoring highways, helping manage city traffic. But there's a hidden problem: most aren't calibrated. Without knowing each camera's precise mounting height, tilt, and orientation, you can't convert pixels into real-world measurements like vehicle speeds or distances.

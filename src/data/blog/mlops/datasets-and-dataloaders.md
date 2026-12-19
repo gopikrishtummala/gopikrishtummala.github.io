@@ -21,6 +21,9 @@ interview_relevance:
   - ML-Infra
   - System Design
 estimated_read_time: 20
+illustration: ../../../assets/illustrations/datasets-and-dataloaders.jpg
+illustration_alt: Left-to-right data-loading pipeline with five stages—Storage, Decode, Augment, Collate, and Prefetch—feeding a GPU block. Buffers upstream of Augment are full while Augment forms a narrow highlighted bottleneck that drains downstream buffers and leaves an Idle gap in the GPU activity bar.
+illustration_caption: The GPU only earns its cost while it is fed. When one upstream stage like augmentation becomes the narrowest pinch point, downstream queues drain and the GPU stalls idle.
 ---
 
 *By Gopi Krishna Tummala*
