@@ -14,7 +14,7 @@ tags:
 description: "On a modern GPU, arithmetic is cheap and moving data is expensive. A map of why that's true, how fusion and tiling fix it, how FlashAttention works, and when it's worth writing your own kernel."
 track: MLOps & Production
 series_id: mlops-map
-series_order: 7
+series_order: 8
 difficulty: Intermediate
 interview_relevance:
   - System Design

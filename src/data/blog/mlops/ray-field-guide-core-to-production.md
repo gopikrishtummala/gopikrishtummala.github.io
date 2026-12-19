@@ -208,7 +208,7 @@ mindmap
 ## Where to go next
 
 - [ML Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers), for where Ray sits next to Airflow, Kubeflow and Temporal.
-- [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders) and [Training Frameworks](/posts/mlops/hidden-engine-of-ai), for the single-machine and inside-the-worker views.
+- [Beyond Parquet: Lance and LanceDB](/posts/mlops/lance-lancedb-data-layer-for-ml), [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders) and [Training Frameworks](/posts/mlops/hidden-engine-of-ai), for the storage format (`read_lance`), single-machine loader, and inside-the-worker views.
 - The [Ray documentation](https://docs.ray.io/en/latest/), especially the Ray Data and KubeRay guides.
 
 **Questions to sit with**

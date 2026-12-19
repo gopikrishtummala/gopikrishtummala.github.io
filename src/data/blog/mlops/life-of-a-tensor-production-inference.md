@@ -13,7 +13,7 @@ tags:
 description: "Where the time goes when you send a prompt to a model in production: the network, the queue, tokenization, batching, the two very different GPU phases, and streaming the answer back. Following one request from start to finish."
 track: MLOps & Production
 series_id: mlops-map
-series_order: 6
+series_order: 7
 difficulty: Intermediate
 interview_relevance:
   - ML-Infra
@@ -153,6 +153,7 @@ One measurement to be careful with: the "GPU utilization" figure in `nvidia-smi`
 ## Where to go next
 
 - [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling), for memory management and continuous batching in detail.
+- [Beyond Parquet: Lance and LanceDB](/posts/mlops/lance-lancedb-data-layer-for-ml), for storing embeddings and blobs in one versioned table that feeds online retrieval and captures inference logs for retraining.
 - [Custom Kernels](/posts/mlops/custom-kernel-craze), the next module: why moving data dominates GPU time.
 - [Speculative Decoding](/posts/mlops/speculative-decoding-guess-and-verify), for using decode's idle compute to produce several tokens per step.
 - [Qwen3-VL and Mixture of Experts](/posts/generative-ai/vlm-moe-qwen-train-to-deploy#deploying-it), for what changes when the request carries an image and the model is a mixture of experts.

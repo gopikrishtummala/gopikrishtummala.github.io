@@ -49,7 +49,7 @@ export const SERIES = [
     title: "Infrastructure-First MLOps",
     track: "MLOps & Production",
     description:
-      "A map and nine modules covering the infrastructure under every model, from data formats to serving, kernels and orchestration.",
+      "A map and ten modules covering the infrastructure under every model, from Parquet and Lance to dataloaders, serving, kernels and orchestration.",
     prerequisites: ["Have trained a model in PyTorch or similar", "Basic command line and Python"],
     outcomes: ["Place any ML infrastructure tool on the map from data to serving", "Explain why data layout and dataloaders often set training speed", "Reason about memory when splitting training or serving a model", "Choose the right layer for orchestration"],
   },

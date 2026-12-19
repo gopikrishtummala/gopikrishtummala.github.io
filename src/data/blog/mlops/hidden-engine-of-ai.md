@@ -14,7 +14,7 @@ tags:
 description: "A model that doesn't fit on one GPU has to be split across many. A map of where training memory goes, how DDP, ZeRO and FSDP divide it, when to add tensor and pipeline parallelism, and how big runs survive failures."
 track: MLOps & Production
 series_id: mlops-map
-series_order: 3
+series_order: 4
 difficulty: Intermediate
 interview_relevance:
   - ML-Infra

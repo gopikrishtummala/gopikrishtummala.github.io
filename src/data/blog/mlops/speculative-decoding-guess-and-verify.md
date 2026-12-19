@@ -24,7 +24,7 @@ estimated_read_time: 10
 
 *Why a large language model can check several guessed tokens for about the cost of generating one, how the acceptance rule keeps the output exactly the same, the main ways to make the guesses, and when it stops helping, including for vision-language and mixture-of-experts models.*
 
-A companion to Module 5 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Read after [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling) and [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).
+A companion to Module 6 of [the MLOps map](/posts/mlops/infrastructure-first-mlops-roadmap). Read after [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling) and [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2026-09-20T00:00:00Z
-modDatetime: 2026-10-25T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "Beyond Parquet: Lance and the Data Layer for Machine Learning"
 featured: false
 draft: false
@@ -13,18 +13,24 @@ tags:
   - data-formats
 description: "Parquet was built for scanning. ML keeps asking for single rows, new columns and exact dataset versions. Here's what Lance changes, what its benchmarks actually show, and where Parquet is still the right answer."
 track: MLOps & Production
+series_id: mlops-map
+series_order: 2
 difficulty: Intermediate
 interview_relevance:
   - System Design
   - ML-Infra
-estimated_read_time: 11
+estimated_read_time: 13
 ---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import lanceVsParquet from "@/assets/illustrations/lance-vs-parquet-ai-ml.jpg";
+import ossVsPylance from "@/assets/illustrations/lancedb-oss-vs-pylance.jpg";
+import cloudEnterprise from "@/assets/illustrations/lancedb-cloud-enterprise.jpg";
 
 *By Gopi Krishna Tummala*
 
 *Parquet was built for scanning. ML keeps asking for single rows, new columns and exact dataset versions. Here's what Lance changes, what its benchmarks actually show, and where Parquet is still the right answer.*
-
-Companion to [Data DNA: Parquet and Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed) and [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders).
 
 ---
 
@@ -67,12 +73,6 @@ flowchart TD
   FRAG --> FZ
   MB --> Store
   FZ --> Store
-  classDef app fill:#6366f1,color:#fff,stroke:#4f46e5
-  classDef tbl fill:#f59e0b,color:#fff,stroke:#d97706
-  classDef fil fill:#10b981,color:#fff,stroke:#059669
-  class ENG,LDB app
-  class MAN,FRAG,IDX tbl
-  class MB,FZ fil
 ```
 
 *Lance is three layers. The file format makes single rows cheap to read, the table format makes new columns and versions cheap, and LanceDB adds search on top.*
@@ -86,6 +86,19 @@ The name gets used loosely, so it helps to separate the layers:
 - **LanceDB:** a database built on Lance tables that adds vector search, full-text search and SQL filters.
 
 It works with the tools ML teams already use. Ray Data documents a [`read_lance`](https://docs.ray.io/en/latest/data/api/doc/ray.data.read_lance.html) reader and Hugging Face's Hub [can host and stream Lance datasets](https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-lance.md), which matter as adoption signals because they come from other projects, not from LanceDB.
+
+<Figure
+  raster
+  fullSrc={lanceVsParquet.src}
+  caption="Parquet versus Lance across the four axes that matter for AI and ML: random row access, zero-copy column evolution, built-in ACID versioning, and native multimodal blobs plus vector/text indexes."
+>
+  <Image
+    src={lanceVsParquet}
+    alt="Why Lance Beats Parquet for AI and ML infographic comparing Apache Parquet (Analytics) and Lance Format (AI/ML) across four rows: Access Pattern (sequential row-group scans vs O(1) random access via independent column pages and byte offsets), Schema and Updates (append-only full-file rewrites vs zero-copy column addition and lightweight deletion bitmaps), Versioning and Metadata (per-file footers needing Iceberg or Delta vs built-in ACID manifests, MVCC, time-travel and branching), and Multimodal and Indexes (tabular scalars only vs native image/video blobs plus IVF-PQ/HNSW vector, BM25 and scalar indexes), unified over Arrow-compatible zero-copy storage to PyTorch, DuckDB, Polars and Ray."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 ## Reading one row cheaply
 
@@ -143,12 +156,6 @@ flowchart TD
   end
   V1 --> V2
   V2 --> V3
-  classDef v1 fill:#6366f1,color:#fff,stroke:#4f46e5
-  classDef v2 fill:#10b981,color:#fff,stroke:#059669
-  classDef v3 fill:#f59e0b,color:#fff,stroke:#d97706
-  class A0,A1 v1
-  class B0,B1 v2
-  class C0,C1 v3
 ```
 
 *No existing file is ever rewritten. New columns are new files beside the old ones, deletions are a small file of row IDs, and every version stays readable.*
@@ -182,15 +189,56 @@ flowchart TD
     L --> LI
   end
   Before -->|"consolidate"| After
-  classDef old fill:#f59e0b,color:#fff,stroke:#d97706
-  classDef new fill:#10b981,color:#fff,stroke:#059669
-  class P,O,B,SYNC old
-  class L,LI new
 ```
 
 *The win isn't speed; it's deleting the sync jobs. One table, one version number, nothing to drift.*
 
 The same shape shows up in autonomous driving: store clusters of driving scenarios as encoded keys, with prediction information attached, for vehicles to look up. That's an embedding-keyed lookup over a large log corpus, the kind of workload vector-native tables are designed for.
+
+## Choosing the right layer: pylance, LanceDB OSS, Cloud and Enterprise
+
+Because "Lance" refers to both an open format and a database ecosystem, teams often ask which package to install—and where open source ends and managed services begin.
+
+At the open-source layer (Apache 2.0, no server required), two Python libraries sit on the exact same `.lance` files and hand off directly via `table.to_lance()`:
+
+- **`lancedb` (`pip install lancedb`):** the embedded database, closer to SQLite on local disk or object storage. Use it when you want tables, hybrid search (vector + BM25 + reranking), SQL filters, an embedding registry, and a PyTorch `StreamingDataset` without managing a daemon.
+- **`pylance` (`pip install pylance`, `import lance`):** the low-level Rust-backed format SDK. Drop down to it when you need direct control over fragments, ACID versions, time travel, compaction, `take()` / `take_blobs()` random reads, or custom distributed write and index orchestration with Arrow, DuckDB, Polars, or Ray.
+
+<Figure
+  raster
+  fullSrc={ossVsPylance.src}
+  caption="Two Apache 2.0 Python libraries over the same open .lance files: use lancedb for embedded search and tables, or drop to pylance for low-level fragment, version, and distributed pipeline control."
+>
+  <Image
+    src={ossVsPylance}
+    alt="Free and Open Source: LanceDB OSS vs pylance infographic comparing lancedb (embedded multimodal database running in-process like SQLite with hybrid search, SQL filters, auto-embedding registry and PyTorch StreamingDataset) and pylance (low-level Rust-backed Python SDK for fragments, ACID versions, time travel, compaction, take and take_blobs random reads, and distributed Arrow/DuckDB/Polars/Ray orchestration), interoperating via table.to_lance() on the exact same .lance files."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+Embedded OSS handles single-node and batch pipelines cleanly, including multi-terabyte datasets directly on object storage. When a team needs high-QPS online serving, multi-tenant access controls, or distributed GPU index builds across billions of vectors, the commercial tiers add disaggregated stateless compute over the **same** `.lance` tables in object storage—**LanceDB Cloud** as managed serverless compute that scales with QPS, or **LanceDB Enterprise** deployed BYOC inside your own VPC on Kubernetes with Private Link, RBAC, distributed index builds, and LanceDB Functions (Geneva) for distributed Python UDF backfills.
+
+<Figure
+  raster
+  fullSrc={cloudEnterprise.src}
+  caption="Production deployment tiers over the same open .lance format: start with embedded OSS, then move to serverless LanceDB Cloud or BYOC LanceDB Enterprise without rewriting the underlying tables."
+>
+  <Image
+    src={cloudEnterprise}
+    alt="Commercial Editions: LanceDB Cloud and Enterprise infographic comparing LanceDB Cloud (managed serverless with scale-to-zero compute, compute-storage separation, on-demand mmap and NVMe caching from S3/GCS, managed namespace REST API, auto-compaction and async indexing) and LanceDB Enterprise (BYOC Lakehouse deployed in VPC on EKS/GKE/AKS with Private Link and RBAC, distributed GPU/CPU index builds for 10B+ vectors, LanceDB Functions Geneva for distributed Python UDFs, and SOC 2/HIPAA/OpenTelemetry), plus a zero re-architecture migration path from OSS to Cloud to Enterprise over the same open .lance tables on object storage."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
+## How Lance fits with dataloaders, training and inference
+
+Keeping data, embeddings, versions and indexes in one open format only pays off when the rest of the stack reads and writes the same tables without glue scripts:
+
+- **Dataloaders ([Module 3](/posts/mlops/datasets-and-dataloaders)):** Lance exposes a PyTorch `StreamingDataset` and fragment-level sharding so training loops pull zero-copy Arrow batches directly, or stream through [Ray Data's `read_lance`](/posts/mlops/ray-field-guide-core-to-production#ray-data-streaming-the-pipeline) when decoding moves off the GPU host. For fine-tuning and evaluation on fast storage, `take()` gives exact random-access shuffling without re-sharding tarballs.
+- **Training and post-training ([Module 4](/posts/mlops/hidden-engine-of-ai) and [Module 5](/posts/mlops/modern-post-training-peft-2026)):** Tagging an immutable version (`run-v12`) binds every SFT, DPO or GRPO run to the exact training rows it saw, while zero-copy column addition lets reward models or new embedders backfill scores without rewriting terabytes.
+- **Online inference and retrieval ([Module 6: vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling) and [Module 7: Life of a Request](/posts/mlops/life-of-a-tensor-production-inference)):** Retrieval-augmented services run hybrid vector + BM25 + SQL queries against the same LanceDB table before handing retrieved context into vLLM's prefill step—and append production prompts, tool traces and feedback straight back as new fragments for the next training cycle.
 
 ## Reading the numbers honestly
 
@@ -240,9 +288,10 @@ mindmap
 
 ## Where to go next
 
-- The paper: [Lance: Efficient Random Access in Columnar Storage through Adaptive Structural Encodings](https://arxiv.org/abs/2504.15247).
-- Lance docs: [table format](https://lance.org/format/table/), [transactions](https://lance.org/format/table/transaction/), [PyTorch integration](https://lance.org/integrations/pytorch/).
-- [Data DNA: Parquet and Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed) and [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders) on this site.
+- [Data DNA: Parquet and Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed) (Module 1) and [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders) (Module 3), the two modules bracketing this one.
+- [Ray Field Guide](/posts/mlops/ray-field-guide-core-to-production#ray-data-streaming-the-pipeline), for streaming Lance fragments across a cluster with `ray.data.read_lance`.
+- [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference) and [Production RAG](/posts/generative-ai/building-production-rag-opensearch), for how retrieved context feeds online inference.
+- The paper: [Lance: Efficient Random Access in Columnar Storage through Adaptive Structural Encodings](https://arxiv.org/abs/2504.15247), plus the Lance docs ([table format](https://lance.org/format/table/), [transactions](https://lance.org/format/table/transaction/), [PyTorch integration](https://lance.org/integrations/pytorch/)).
 - Dremio's [survey of Parquet, Lance, Nimble and Vortex](https://www.dremio.com/blog/exploring-the-evolving-file-format-landscape-in-ai-era-parquet-lance-nimble-and-vortex-and-what-it-means-for-apache-iceberg/) (written by a vendor with its own stake).
 
 *Written September 2026, revised October 2026. Lance APIs and format versions change quickly, so check current docs before building on them.*

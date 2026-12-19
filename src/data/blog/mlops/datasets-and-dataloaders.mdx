@@ -15,7 +15,7 @@ tags:
 description: "GPU utilization is a lagging indicator; the real bottleneck is often the data pipeline feeding it. A map of PyTorch DataLoader internals, pinned memory and DMA, WebDataset streaming, NVIDIA DALI, and scaling ingest across nodes with Ray Data."
 track: MLOps & Production
 series_id: mlops-map
-series_order: 2
+series_order: 3
 difficulty: Advanced
 interview_relevance:
   - ML-Infra
@@ -35,7 +35,7 @@ import rayArchitecture from "@/assets/illustrations/ray-distributed-ml-data-comp
 
 ---
 
-A **dataloader** is the bridge between storage and GPU memory: it reads raw samples from disk or object storage, decodes and augments them, collates them into batches, and copies those tensors into VRAM before the next training step starts. Get the layout right (Module 1: Parquet and Arrow) and you shrink what sits on disk; get the dataloader wrong and your GPUs still sit idle waiting for the next batch.
+A **dataloader** is the bridge between storage and GPU memory: it reads raw samples from disk or object storage, decodes and augments them, collates them into batches, and copies those tensors into VRAM before the next training step starts. Get the layout right ([Parquet and Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed), or [Lance](/posts/mlops/lance-lancedb-data-layer-for-ml) when you need random access and evolving columns) and you shrink what sits on disk; get the dataloader wrong and your GPUs still sit idle waiting for the next batch.
 
 That stall is easy to miss until you profile. An H100 delivers roughly 1,000 TFLOPS of dense BF16 compute (about 2,000 with structured sparsity). If a training step takes 400 ms of GPU compute, but your dataloader needs 600 ms to prepare the next batch, your **effective GPU utilization drops to 40%**. On one distributed prediction-model training job across 32 A100s, our first profiling run showed 58% GPU utilization; the culprit was JPEG image decompression inside Python workers with an untuned `num_workers`.
 
@@ -284,6 +284,7 @@ If you walk into a job—or an ML infra interview—with **"GPU utilization is 1
 
 ## Where to go next
 
+- [Beyond Parquet: Lance and LanceDB](/posts/mlops/lance-lancedb-data-layer-for-ml) — Module 2, when random access, versioned datasets, and native blobs replace static Parquet shards.
 - [Ray Data vs. PyTorch DataLoader, stage by stage](/posts/mlops/ray-field-guide-core-to-production#ray-data-streaming-the-pipeline) — what changes when decoding and preprocessing move off the trainer node.
 - [Multimodal data curation and re-captioning](/posts/generative-ai/multimodal-foundation-models-end-to-end#most-of-the-work-is-data) — how large-scale image and video pipelines are built upstream of training.
 

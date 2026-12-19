@@ -13,7 +13,7 @@ tags:
 description: "Serving a model that answers questions is one problem. Serving one that queries databases, runs code and sends messages is another. A map of what changes: the agent loop, tools through MCP, sandboxes, safety and versioning."
 track: MLOps & Production
 series_id: mlops-map
-series_order: 8
+series_order: 9
 difficulty: Intermediate
 interview_relevance:
   - System Design

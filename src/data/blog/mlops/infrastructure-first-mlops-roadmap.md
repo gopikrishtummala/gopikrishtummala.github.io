@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-12-18T00:00:00Z
-modDatetime: 2026-10-25T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "The MLOps Map: Infrastructure From Data to Agents"
 featured: true
 draft: false
@@ -10,7 +10,7 @@ tags:
   - infrastructure
   - roadmap
   - system-design
-description: "A guide to this site's MLOps series: nine short modules that follow a model from the files its data lives in to the GPUs that serve it, with the one trade-off each layer is about."
+description: "A guide to this site's MLOps series: ten short modules that follow a model from the files its data lives in to the GPUs that serve it, with the one trade-off each layer is about."
 track: MLOps & Production
 series_id: mlops-map
 series_order: 0
@@ -23,7 +23,7 @@ estimated_read_time: 7
 
 *By Gopi Krishna Tummala*
 
-*A guide to this site's MLOps series: nine short modules that follow a model from the files its data lives in to the GPUs that serve it, with the one trade-off each layer is about.*
+*A guide to this site's MLOps series: ten short modules that follow a model from the files its data lives in to the GPUs that serve it, with the one trade-off each layer is about.*
 
 ---
 
@@ -31,7 +31,7 @@ Most MLOps advice starts with Git, Docker and a model registry. Those matter, bu
 
 This series is about that layer: the infrastructure between a dataset and a model answering users. Each module follows the same idea through one part of the stack, and each one comes down to a single trade-off you should be able to explain.
 
-One way to see how the modules connect is to follow a single image-captioning model through its life. Its training images sit in compressed files in object storage (Module 1). A dataloader has to stream them to the GPUs fast enough to keep them busy (Module 2). The model is too big for one GPU, so training is split across many (Module 3). A base model then gets fine-tuned to behave the way the product needs (Module 4). In production it serves thousands of requests at once (Modules 5 and 6), with a few hot operations hand-optimized for the hardware (Module 7). Some requests turn into multi-step agents that call tools (Module 8). And all of it runs on a schedule, with a record of which data and code produced which model (Module 9).
+One way to see how the modules connect is to follow a single image-captioning model through its life. Its training images sit in compressed columnar files in object storage (Module 1), or in a versioned multimodal table when you need random access, evolving embedding columns and search (Module 2). A dataloader has to stream them to the GPUs fast enough to keep them busy (Module 3). The model is too big for one GPU, so training is split across many (Module 4). A base model then gets fine-tuned to behave the way the product needs (Module 5). In production it serves thousands of requests at once (Modules 6 and 7), with a few hot operations hand-optimized for the hardware (Module 8). Some requests turn into multi-step agents that call tools (Module 9). And all of it runs on a schedule, with a record of which data and code produced which model (Module 10).
 
 ## The idea in one picture
 
@@ -43,78 +43,80 @@ mindmap
         Parquet stores
         Arrow computes
         Columns plus compression
-      Lance companion
+      2 Lance and LanceDB
         Random access
         Versioned tables
-      2 Dataloaders
+        Vector and hybrid search
+      3 Dataloaders
         GPU never waits
         Prefetch and pinned memory
         Sharded streaming
     Training
-      3 Training frameworks
+      4 Training frameworks
         DDP FSDP ZeRO
         16 bytes per param
         Checkpoint and resume
-      4 Post-training
+      5 Post-training
         SFT and LoRA
         DPO and GRPO
     Serving
-      5 vLLM
+      6 vLLM
         PagedAttention
         Continuous batching
-      6 Life of a request
+      7 Life of a request
         Prefill vs decode
         Latency budget
-      7 Kernels
+      8 Kernels
         Fusion
         FlashAttention
         Triton
     Systems
-      8 Agents
+      9 Agents
         MCP
         Sandboxes
-      9 Orchestration
+      10 Orchestration
         Scheduler vs pipeline vs compute
       Ray companion
         Tasks actors objects
         Data Train Serve
 ```
 
-*The series in four groups. Numbered posts are the core path; Lance and Ray are companions to the modules next to them. Come back to this after each module: if you can explain every leaf out loud, you own that part of the stack.*
+*The series in four groups. Numbered posts are the core path; Ray is a companion to the distributed modules next to it. Come back to this after each module: if you can explain every leaf out loud, you own that part of the stack.*
 
 ## The modules
 
 - **Module 1: [Data DNA: Parquet and Arrow](/posts/mlops/parquet-arrow-quest-for-analytic-speed).** Store data in a compressed, column-oriented format; work on it in a shared in-memory format. The trade: CPU spent decompressing for far less disk and network traffic.
-- **Module 2: [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders).** The GPU should never wait for the CPU. The trade: host memory and CPU workers for GPU utilization.
-- **Module 3: [Training Frameworks](/posts/mlops/hidden-engine-of-ai).** When a model doesn't fit on one GPU, split its memory across many. The trade: network bandwidth for per-GPU memory.
-- **Module 4: [Post-Training](/posts/mlops/modern-post-training-peft-2026).** Turn a base model into a useful one with fine-tuning, preferences and rewards. The trade: a bit of quality ceiling (with LoRA) for much less compute.
-- **Module 5: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling).** Memory, not compute, limits how many users a GPU can serve. The trade: scheduling complexity for throughput.
-- **Module 6: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).** Follow one request from the network to the GPU and back. The trade: batch size and throughput against each user's latency.
-- **Module 7: [Custom Kernels](/posts/mlops/custom-kernel-craze).** Most operations are slow because they move too much data, not because they do too much math. The trade: engineering effort for memory bandwidth.
-- **Module 8: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).** Models that use tools need sandboxes, permissions and traces. The trade: autonomy for control.
-- **Module 9: [Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers).** Schedulers, pipeline frameworks and compute engines are different layers. The trade: one more system to run for lineage and reproducibility.
+- **Module 2: [Beyond Parquet: Lance and LanceDB](/posts/mlops/lance-lancedb-data-layer-for-ml).** Keep multimodal blobs, evolving columns, exact versions and vector indexes in one open table format. The trade: moving past Parquet's universal BI interchange for fast random access, zero-copy column backfills and built-in search.
+- **Module 3: [Datasets and Dataloaders](/posts/mlops/datasets-and-dataloaders).** The GPU should never wait for the CPU. The trade: host memory and CPU workers for GPU utilization.
+- **Module 4: [Training Frameworks](/posts/mlops/hidden-engine-of-ai).** When a model doesn't fit on one GPU, split its memory across many. The trade: network bandwidth for per-GPU memory.
+- **Module 5: [Post-Training](/posts/mlops/modern-post-training-peft-2026).** Turn a base model into a useful one with fine-tuning, preferences and rewards. The trade: a bit of quality ceiling (with LoRA) for much less compute.
+- **Module 6: [LLM Serving with vLLM](/posts/mlops/vllm-trilogy-of-modern-llm-scaling).** Memory, not compute, limits how many users a GPU can serve. The trade: scheduling complexity for throughput.
+- **Module 7: [Life of a Request](/posts/mlops/life-of-a-tensor-production-inference).** Follow one request from the network to the GPU and back. The trade: batch size and throughput against each user's latency.
+- **Module 8: [Custom Kernels](/posts/mlops/custom-kernel-craze).** Most operations are slow because they move too much data, not because they do too much math. The trade: engineering effort for memory bandwidth.
+- **Module 9: [Agentic MLOps](/posts/mlops/beyond-inference-agentic-mlops-mcp).** Models that use tools need sandboxes, permissions and traces. The trade: autonomy for control.
+- **Module 10: [Pipeline Orchestration](/posts/mlops/ml-pipeline-orchestration-layers).** Schedulers, pipeline frameworks and compute engines are different layers. The trade: one more system to run for lineage and reproducibility.
 
 The modules stack: each one is built on the one below, which is why the series starts at the data and not at the model.
 
 ```mermaid
 flowchart BT
-  L1["Module 1: Data DNA<br/>the foundation"] --> L2["Module 2: Dataloaders<br/>the pump"]
-  L2 --> L3["Module 3: Training frameworks<br/>coordination"]
-  L3 --> L4["Module 4: Post-training<br/>specialization"]
-  L4 --> L5["Modules 5 and 6: Serving<br/>reflexes"]
-  L5 --> L6["Module 7: Custom kernels<br/>talking to silicon"]
-  L6 --> L7["Module 8: Agentic MLOps<br/>hands and agency"]
-  L7 --> L8["Module 9: Orchestration<br/>running it all on schedule"]
+  L1["Modules 1 and 2: Data DNA & Lance<br/>the foundation"] --> L2["Module 3: Dataloaders<br/>the pump"]
+  L2 --> L3["Module 4: Training frameworks<br/>coordination"]
+  L3 --> L4["Module 5: Post-training<br/>specialization"]
+  L4 --> L5["Modules 6 and 7: Serving<br/>reflexes"]
+  L5 --> L6["Module 8: Custom kernels<br/>talking to silicon"]
+  L6 --> L7["Module 9: Agentic MLOps<br/>hands and agency"]
+  L7 --> L8["Module 10: Orchestration<br/>running it all on schedule"]
 ```
 
-*Read from the bottom up. A data format chosen in Module 1 decides whether the serving system in Module 5 can scale.*
+*Read from the bottom up. A data format chosen in Modules 1 and 2 decides whether the serving system in Module 6 can scale.*
 
-Two companion posts go deeper on pieces that span several modules: [Beyond Parquet: Lance](/posts/mlops/lance-lancedb-data-layer-for-ml), next to Modules 1 and 2, and [the Ray Field Guide](/posts/mlops/ray-field-guide-core-to-production), the distributed runtime under parts of Modules 2, 3, 5 and 9. [Speculative Decoding](/posts/mlops/speculative-decoding-guess-and-verify) sits next to Module 5, and [The Multimodal Atlas](/posts/generative-ai/multimodal-foundation-models-end-to-end) and [Qwen3-VL and Mixture of Experts](/posts/generative-ai/vlm-moe-qwen-train-to-deploy) apply the same stack to vision-language models.
+Companion posts go deeper on pieces that span several modules: [the Ray Field Guide](/posts/mlops/ray-field-guide-core-to-production) covers the distributed runtime under parts of Modules 3, 4, 6 and 10; [Speculative Decoding](/posts/mlops/speculative-decoding-guess-and-verify) sits next to Module 6; and [The Multimodal Atlas](/posts/generative-ai/multimodal-foundation-models-end-to-end) and [Qwen3-VL and Mixture of Experts](/posts/generative-ai/vlm-moe-qwen-train-to-deploy) apply the same stack to vision-language models.
 
 ## Three ways through
 
-- **If you have an infrastructure interview soon:** Modules 1, 2, 3, 5 and 6, then the first section of the Ray guide. Make sure you can explain each module's trade-off out loud.
-- **If you're moving from research to production:** Modules 2, 3, 4, 5 and 9. They cover the gap between a training script and a service.
+- **If you have an infrastructure interview soon:** Modules 1, 2, 3, 4, 6 and 7, then the first section of the Ray guide. Make sure you can explain each module's trade-off out loud.
+- **If you're moving from research to production:** Modules 2, 3, 4, 5, 6 and 10. They cover the gap between a training script and a service.
 - **If you want the whole picture:** read in order, with each companion right after the module it extends.
 
 ## The trade-offs in one table
