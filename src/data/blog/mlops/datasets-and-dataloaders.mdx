@@ -1,7 +1,7 @@
 ---
 author: Gopi Krishna Tummala
 pubDatetime: 2025-01-25T00:00:00Z
-modDatetime: 2026-10-21T00:00:00Z
+modDatetime: 2026-12-19T00:00:00Z
 title: "Datasets & Dataloaders: The Art of Never Starving Your GPU"
 featured: true
 draft: false
@@ -21,10 +21,13 @@ interview_relevance:
   - ML-Infra
   - System Design
 estimated_read_time: 20
-illustration: ../../../assets/illustrations/datasets-and-dataloaders.jpg
-illustration_alt: Left-to-right data-loading pipeline with five stages—Storage, Decode, Augment, Collate, and Prefetch—feeding a GPU block. Buffers upstream of Augment are full while Augment forms a narrow highlighted bottleneck that drains downstream buffers and leaves an Idle gap in the GPU activity bar.
-illustration_caption: The GPU only earns its cost while it is fed. When one upstream stage like augmentation becomes the narrowest pinch point, downstream queues drain and the GPU stalls idle.
 ---
+
+import { Image } from "astro:assets";
+import Figure from "@/components/Figure.astro";
+import dataloaderModel from "@/assets/illustrations/pytorch-dataloader-execution-model.jpg";
+import zeroCopyPump from "@/assets/illustrations/zero-copy-data-pump-two-paths.jpg";
+import rayArchitecture from "@/assets/illustrations/ray-distributed-ml-data-compute.jpg";
 
 *By Gopi Krishna Tummala*
 
@@ -128,6 +131,19 @@ graph TD
 ```
 
 *Figure 1: PyTorch DataLoader execution model. Workers live in separate processes communicating via shared memory. The main process prefetches ahead by `prefetch_factor` batches.*
+
+<Figure
+  raster
+  fullSrc={dataloaderModel.src}
+  caption="The PyTorch DataLoader execution model: an Index Sampler feeds parallel worker processes that collate into shared memory, while pinned memory and async DMA keep GPU VRAM fed ahead of model.forward(batch)."
+>
+  <Image
+    src={dataloaderModel}
+    alt="PyTorch DataLoader Execution Model infographic showing an Index Sampler feeding four parallel workers (Worker 0 through Worker 3 running __getitem__), passing collated tensors via torch.multiprocessing Shared Memory to the Main Process training loop (dataloader.__next__() and model.forward(batch)), then through Pinned Memory (pin_memory=True, prefetch_factor=2) and the async DMA Engine (non_blocking=True) into GPU VRAM, plus four key tuning levers below."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 #### The Key Parameters and What They Actually Do
 
@@ -246,6 +262,19 @@ graph LR
 
 *Figure 2: Two paths to the GPU. The CPU path (left) handles most workloads. The DALI path (right) is the unlock when CPU decode becomes the bottleneck.*
 
+<Figure
+  raster
+  fullSrc={zeroCopyPump.src}
+  caption="Two paths from cloud storage and local NVMe cache to GPU VRAM: standard CPU decode and augmentation (libjpeg-turbo, NumPy/OpenCV, pinned DMA) versus GPU-accelerated NVIDIA DALI (nvJPEG + CUDA augmentations), with illustrative vision throughput scaling."
+>
+  <Image
+    src={zeroCopyPump}
+    alt="The Zero-Copy Data Pump infographic comparing two paths from Cloud Storage (S3/GCS sharded WebDataset .tar files) and Local NVMe Cache to GPU VRAM and CUDA cores: the standard CPU-bound path (libjpeg-turbo, NumPy/OpenCV, Collate with pin_memory=True, DMA with non_blocking=True) versus the GPU-accelerated NVIDIA DALI path (nvJPEG at ~15 GB/s, CUDA augmentations, zero-copy VRAM), with an illustrative throughput bar chart from ~18k to ~110k images per second."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
+
 #### When to Use NVIDIA DALI
 
 Benchmark your pipeline with a **dataloader throughput test** — run the dataloader loop with no model forward pass and measure samples/second:
@@ -306,6 +335,23 @@ urls = list(braceexpand("s3://bucket/shard-{000000..009999}.tar"))
 rank_urls = urls[rank::world_size]
 dataset = wds.WebDataset(rank_urls).shuffle(5000).decode("pil")...
 ```
+
+#### Moving Preprocessing Off the Trainer Node: Ray Data
+
+When the trainer node's CPUs cannot keep up with decoding or preprocessing even with tuned workers, the next step is decoupling data ingest from the GPU workers across a cluster. With [Ray Data and Ray Train](/posts/mlops/ray-field-guide-core-to-production#ray-data-streaming-the-pipeline), parallel Ray Data worker tasks read from S3/Parquet and write immutable Arrow blocks into each node's Plasma shared-memory object store, so Ray Train GPU workers consume batches via zero-copy IPC without serializing through Python.
+
+<Figure
+  raster
+  fullSrc={rayArchitecture.src}
+  caption="Cluster-scale distributed data loading with Ray: Ray Data tasks stream Arrow blocks into Plasma shared memory across worker nodes, handing them to Ray Train GPU workers via zero-copy IPC."
+>
+  <Image
+    src={rayArchitecture}
+    alt="The Ray Architecture for Distributed ML Data and Compute infographic showing the Ray ML Ecosystem Layer (Ray Data, Ray Train, Ray Core APIs), a Head Node with Global Control Store, two CPU+GPU Worker Nodes running Raylets, Plasma Shared-Memory Object Stores with immutable Arrow blocks, zero-copy IPC reads, disk spill fallback, and inter-node object transfer feeding Ray Train Actors and PyTorch GPU workers, plus a summary data-flow pipeline and key Ray concepts."
+    widths={[560, 900, 1500]}
+    sizes="(min-width: 1024px) 900px, 100vw"
+  />
+</Figure>
 
 ---
 

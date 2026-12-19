@@ -232,35 +232,6 @@
       ]
     },
     {
-      "slug": "datasets-and-dataloaders",
-      "tier": "gap",
-      "why": "Its three diagrams cover parts; nothing shows the starvation that the whole post is about.",
-      "concept": "The GPU is the expensive part and it only earns its cost while it is fed. Every stage upstream has to stay ahead of it, and the slowest stage decides the throughput of everything.",
-      "composition": "A left-to-right pipeline of five stages feeding a GPU block at the right edge. Between the stages, buffer gauges show how full each queue is. One mid-pipeline stage is visibly the narrowest point, and the buffers downstream of it are drawn nearly empty while the GPU block shows an idle gap.",
-      "elements": [
-        "Five pipeline stages of varying width, width meaning throughput",
-        "Buffer gauges between stages, full upstream and draining downstream",
-        "One clearly narrowest stage as the bottleneck",
-        "A GPU block at the right with a visible idle gap in its activity bar"
-      ],
-      "labels": [
-        "Storage",
-        "Decode",
-        "Augment",
-        "Collate",
-        "Prefetch",
-        "GPU",
-        "Idle"
-      ],
-      "highlight": "The narrowest stage and the idle gap it causes.",
-      "avoid": [
-        "literal plumbing or pipe imagery",
-        "photographs of hardware",
-        "any equation",
-        "funnel clip-art"
-      ]
-    },
-    {
       "slug": "ml-system-design-formula",
       "tier": "hub",
       "why": "A series hub: one image has to stand for ten posts and give the reader the shape of the whole method.",
