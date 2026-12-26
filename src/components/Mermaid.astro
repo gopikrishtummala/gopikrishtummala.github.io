@@ -1,0 +1,381 @@
+---
+/**
+ * Renders fenced ```mermaid code blocks as diagrams.
+ *
+ * Mermaid is bundled by Vite and loaded with a dynamic import, so it is
+ * code-split into its own chunk and fetched only on pages that actually
+ * contain a diagram. There is no CDN dependency.
+ *
+ * The palette is read from the site's CSS custom properties at render time,
+ * accounting for Mermaid 10.9's internal `theme: "base"` quirks (such as
+ * `darken(cScale, 75)` in dark mode and `stateLabelColor` fallback to
+ * `stateBkg`), so every diagram type renders with crisp contrast in both
+ * dark and light themes.
+ */
+---
+
+<script>
+  const MERMAID_START =
+    /^\s*(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|gitGraph|journey|mindmap|timeline|quadrantChart|xychart-beta|C4Context|C4Container|C4Component|C4Dynamic|C4Deployment)/;
+
+  type Mermaid = typeof import("mermaid").default;
+  let mermaid: Mermaid | null = null;
+
+  type Rgb = { r: number; g: number; b: number; a: number };
+
+  /**
+   * Mermaid parses colours with its own parser, which accepts only hex, hsl()
+   * and rgb()/rgba(). It understands neither color-mix() nor color(srgb ...),
+   * so every site token is resolved to plain opaque channels here.
+   */
+  let probe: HTMLElement | null = null;
+
+  function parseComputed(value: string): Rgb | null {
+    const rgb = value.match(
+      /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)$/
+    );
+    if (rgb) {
+      return {
+        r: +rgb[1],
+        g: +rgb[2],
+        b: +rgb[3],
+        a: rgb[4] === undefined ? 1 : +rgb[4],
+      };
+    }
+    const srgb = value.match(
+      /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)$/
+    );
+    if (srgb) {
+      return {
+        r: +srgb[1] * 255,
+        g: +srgb[2] * 255,
+        b: +srgb[3] * 255,
+        a: srgb[4] === undefined ? 1 : +srgb[4],
+      };
+    }
+    return null;
+  }
+
+  function toRgb(value: string): Rgb | null {
+    if (!probe) {
+      probe = document.createElement("span");
+      probe.style.display = "none";
+      document.body.appendChild(probe);
+    }
+    probe.style.backgroundColor = "";
+    probe.style.backgroundColor = value;
+    if (!probe.style.backgroundColor) return null;
+    return parseComputed(getComputedStyle(probe).backgroundColor);
+  }
+
+  const clamp = (n: number) => Math.max(0, Math.min(255, Math.round(n)));
+  const css = (c: Rgb) => `rgb(${clamp(c.r)}, ${clamp(c.g)}, ${clamp(c.b)})`;
+
+  function flatten(top: Rgb, under: Rgb): Rgb {
+    const a = top.a;
+    return {
+      r: top.r * a + under.r * (1 - a),
+      g: top.g * a + under.g * (1 - a),
+      b: top.b * a + under.b * (1 - a),
+      a: 1,
+    };
+  }
+
+  function mix(top: Rgb, under: Rgb, amount: number): Rgb {
+    return flatten({ ...top, a: amount }, under);
+  }
+
+  const WHITE: Rgb = { r: 255, g: 255, b: 255, a: 1 };
+  const BLACK: Rgb = { r: 13, g: 21, b: 32, a: 1 };
+
+  function token(name: string, fallback: string, backdrop: Rgb): Rgb {
+    const raw = getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim();
+    const parsed = (raw && toRgb(raw)) || toRgb(fallback);
+    const base = parsed ?? backdrop;
+    return base.a < 1 ? flatten(base, backdrop) : base;
+  }
+
+  function isDark(): boolean {
+    return document.documentElement.getAttribute("data-theme") === "dark";
+  }
+
+  function configure(m: Mermaid) {
+    const dark = isDark();
+    const baseBackdrop = dark ? BLACK : WHITE;
+    const bg = token("--background", dark ? "#0d1520" : "#f3f7fa", baseBackdrop);
+    const elBg = token("--element-background", dark ? "#101a27" : "#ffffff", bg);
+    const accent = token("--accent", dark ? "#4fd8f2" : "#02739e", bg);
+    const highlight = token("--diagram-highlight", dark ? "#f5a623" : "#c26d0a", bg);
+    const fg = token("--foreground", dark ? "#eaf2f8" : "#0f1b28", bg);
+    const fg2 = token("--secondary-foreground", dark ? "#94abc2" : "#465b70", bg);
+    const muted = token("--muted", dark ? "#172536" : "#e1ebf2", bg);
+
+    const nodeBg = css(mix(accent, elBg, dark ? 0.16 : 0.09));
+    const altNodeBg = css(mix(highlight, elBg, dark ? 0.14 : 0.08));
+    const clusterBg = css(mix(accent, bg, dark ? 0.08 : 0.045));
+    const borderCol = css(mix(accent, elBg, dark ? 0.42 : 0.32));
+    const lineCol = css(mix(fg2, accent, dark ? 0.28 : 0.18));
+
+    const Accent = css(accent);
+    const Highlight = css(highlight);
+    const Fg = css(fg);
+    const Fg2 = css(fg2);
+    const Bg = css(bg);
+    const ElBg = css(elBg);
+    const Muted = css(muted);
+
+    /**
+     * Mermaid 10.9's `theme: "base"` unconditionally runs `darken(cScale[i], 75)`
+     * when `darkMode` is true and `darken(cScale[i], 25)` when false (subtracting
+     * 75 or 25 percentage points from HSL lightness). Passing already-dark colors
+     * crushes every mindmap node and branch to `#000000`. Pre-calibrating `L` to
+     * ~95% in dark mode (95 - 75 = 20%) and ~97% in light mode (97 - 25 = 72%)
+     * lands every mindmap section on rich, readable blueprint hues in both themes.
+     */
+    const mindmapHues = [192, 206, 38, 168, 220, 28, 184, 245, 45, 198, 160, 212];
+    const cScales: Record<string, string> = {};
+    mindmapHues.forEach((h, i) => {
+      const s = h === 38 || h === 28 || h === 45 ? (dark ? 68 : 75) : (dark ? 62 : 65);
+      const l = dark ? 95 : 97;
+      cScales[`cScale${i}`] = `hsl(${h}, ${s}%, ${l}%)`;
+      cScales[`cScaleLabel${i}`] = Fg;
+      cScales[`cScaleInv${i}`] = i % 3 === 2 ? Highlight : Accent;
+    });
+
+    m.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "loose",
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: "basis",
+        padding: 20,
+        nodeSpacing: 45,
+        rankSpacing: 55,
+      },
+      sequence: {
+        wrap: true,
+        diagramMarginX: 40,
+        diagramMarginY: 10,
+        actorMargin: 50,
+        width: 160,
+        height: 65,
+        boxMargin: 10,
+        boxTextMargin: 5,
+        noteMargin: 10,
+        messageMargin: 35,
+      },
+      er: { useMaxWidth: true },
+      gantt: { useMaxWidth: true },
+      themeVariables: {
+        darkMode: dark,
+        fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, sans-serif',
+        fontSize: "13px",
+        lineHeight: "1.5",
+        background: Bg,
+        primaryColor: nodeBg,
+        primaryTextColor: Fg,
+        primaryBorderColor: Accent,
+        secondaryColor: Muted,
+        secondaryTextColor: Fg,
+        secondaryBorderColor: borderCol,
+        tertiaryColor: ElBg,
+        tertiaryTextColor: Fg,
+        tertiaryBorderColor: borderCol,
+
+        // Flowchart & common nodes (note: Mermaid reads `mainBkg`/`nodeBkg`, not `mainBkgColor`)
+        mainBkg: nodeBg,
+        nodeBkg: nodeBg,
+        nodeTextColor: Fg,
+        nodeBorder: Accent,
+        clusterBkg: clusterBg,
+        clusterBorder: borderCol,
+        titleColor: Accent,
+        lineColor: lineCol,
+        arrowheadColor: lineCol,
+        defaultLinkColor: lineCol,
+        edgeLabelBackground: ElBg,
+        textColor: Fg,
+
+        // Sequence diagrams
+        actorBkg: nodeBg,
+        actorTextColor: Fg,
+        actorBorder: Accent,
+        actorLineColor: borderCol,
+        signalColor: lineCol,
+        signalTextColor: Fg,
+        labelBoxBkgColor: ElBg,
+        labelBoxBorderColor: Accent,
+        labelTextColor: Fg,
+        loopTextColor: Fg,
+        noteBkgColor: altNodeBg,
+        noteTextColor: Fg,
+        noteBorderColor: Highlight,
+        activationBkgColor: Muted,
+        activationBorderColor: Accent,
+        sequenceNumberColor: Bg,
+
+        // State diagrams (fixes upstream bug where stateLabelColor falls back to stateBkg!)
+        stateLabelColor: Fg,
+        stateBkg: nodeBg,
+        labelBackgroundColor: ElBg,
+        compositeBackground: clusterBg,
+        altBackground: ElBg,
+        compositeTitleBackground: nodeBg,
+        compositeBorder: borderCol,
+        innerEndBackground: Accent,
+        specialStateColor: Accent,
+        transitionColor: lineCol,
+        transitionLabelColor: Fg,
+        errorBkgColor: altNodeBg,
+        errorTextColor: Fg,
+
+        // Class & ER diagrams
+        classText: Fg,
+        attributeBackgroundColorOdd: nodeBg,
+        attributeBackgroundColorEven: ElBg,
+        relationColor: lineCol,
+        relationLabelBackground: ElBg,
+        relationLabelColor: Fg,
+
+        // Mindmap & GitGraph root + scales
+        git0: css(mix(accent, elBg, dark ? 0.28 : 0.16)),
+        gitBranchLabel0: Fg,
+        scaleLabelColor: Fg,
+        ...cScales,
+
+        // Quadrant charts
+        quadrant1Fill: css(mix(accent, elBg, dark ? 0.18 : 0.11)),
+        quadrant2Fill: css(mix(accent, elBg, dark ? 0.09 : 0.05)),
+        quadrant3Fill: ElBg,
+        quadrant4Fill: altNodeBg,
+        quadrant1TextFill: Fg,
+        quadrant2TextFill: Fg,
+        quadrant3TextFill: Fg,
+        quadrant4TextFill: Fg,
+        quadrantPointFill: Highlight,
+        quadrantPointTextFill: Fg,
+        quadrantXAxisTextFill: Fg2,
+        quadrantYAxisTextFill: Fg2,
+        quadrantInternalBorderStrokeFill: borderCol,
+        quadrantExternalBorderStrokeFill: Accent,
+        quadrantTitleFill: Fg,
+
+        // XY charts (xychart-beta)
+        xyChart: {
+          backgroundColor: ElBg,
+          titleColor: Fg,
+          xAxisTitleColor: Fg,
+          xAxisLabelColor: Fg2,
+          xAxisTickColor: Fg2,
+          xAxisLineColor: borderCol,
+          yAxisTitleColor: Fg,
+          yAxisLabelColor: Fg2,
+          yAxisTickColor: Fg2,
+          yAxisLineColor: borderCol,
+          plotColorPalette: `${Accent},${Highlight}`,
+        },
+
+        // Gantt & Pie safety defaults
+        sectionBkgColor: nodeBg,
+        sectionBkgColor2: Muted,
+        altSectionBkgColor: ElBg,
+        gridColor: borderCol,
+        taskBkgColor: nodeBg,
+        taskBorderColor: Accent,
+        activeTaskBkgColor: altNodeBg,
+        activeTaskBorderColor: Highlight,
+        doneTaskBkgColor: Muted,
+        doneTaskBorderColor: borderCol,
+        taskTextColor: Fg,
+        taskTextOutsideColor: Fg,
+        taskTextLightColor: Fg,
+        taskTextDarkColor: Fg,
+        pieTitleTextColor: Fg,
+        pieSectionTextColor: Fg,
+        pieLegendTextColor: Fg,
+        pieStrokeColor: Bg,
+        pieOuterStrokeColor: borderCol,
+      },
+    });
+  }
+
+  function collect(): HTMLElement[] {
+    const blocks = new Set<Element>();
+
+    document
+      .querySelectorAll("pre[data-language='mermaid'], pre code[class*='language-mermaid']")
+      .forEach(el => blocks.add(el));
+
+    if (blocks.size === 0) {
+      document.querySelectorAll("pre code").forEach(el => {
+        if (MERMAID_START.test(el.textContent ?? "")) blocks.add(el);
+      });
+    }
+
+    const divs: HTMLElement[] = [];
+    blocks.forEach(block => {
+      if (block.closest(".mermaid")) return;
+      const code = block.matches("code") ? block : block.querySelector("code");
+      const source = ((code ?? block).textContent ?? "").trim();
+      if (!source) return;
+
+      const div = document.createElement("div");
+      div.className = "mermaid";
+      div.dataset.src = source;
+      div.textContent = source;
+
+      (block.closest("pre") ?? block).replaceWith(div);
+      divs.push(div);
+    });
+
+    return divs;
+  }
+
+  async function render(nodes: HTMLElement[]) {
+    if (!nodes.length) return;
+    try {
+      if (!mermaid) mermaid = (await import("mermaid")).default;
+      configure(mermaid);
+      await mermaid.run({ nodes });
+      nodes.forEach(node => {
+        const svg = node.querySelector("svg");
+        if (svg) svg.style.overflow = "visible";
+      });
+    } catch (error) {
+      console.error("Mermaid failed to render a diagram:", error);
+    }
+  }
+
+  function init() {
+    void render(collect()).then(() => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (target && window.scrollY > 0) target.scrollIntoView({ block: "start" });
+    });
+  }
+
+  async function rerender() {
+    if (!mermaid) return;
+    const divs = Array.from(
+      document.querySelectorAll<HTMLElement>(".mermaid[data-src]")
+    );
+    if (!divs.length) return;
+
+    divs.forEach(div => {
+      div.removeAttribute("data-processed");
+      div.textContent = div.dataset.src ?? "";
+    });
+    await render(divs);
+  }
+
+  document.addEventListener("astro:page-load", init);
+
+  new MutationObserver(() => void rerender()).observe(
+    document.documentElement,
+    { attributes: true, attributeFilter: ["data-theme"] }
+  );
+</script>

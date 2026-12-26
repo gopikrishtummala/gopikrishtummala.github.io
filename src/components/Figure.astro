@@ -1,0 +1,167 @@
+---
+/**
+ * A figure panel for hand-authored SVG diagrams and raster infographics.
+ *
+ * - For authored SVGs: imported and rendered inline so `fill="var(--accent)"`
+ *   follows the active theme, scrolling horizontally below `minWidth`.
+ * - For raster infographics (`raster`): centered, proportionally capped so
+ *   portrait 3:4 infographics fit comfortably in a single desktop viewport
+ *   while landscape 16:9 figures span the prose column cleanly. Clicking
+ *   opens the full-resolution asset in a new tab.
+ */
+interface Props {
+  /** One line stating the takeaway, per docs/writing/style.md. */
+  caption: string;
+  /** Below this width an SVG panel scrolls instead of shrinking the text. */
+  minWidth?: number;
+  /** Set for a raster image: drops the canvas chrome, scales cleanly to viewport. */
+  raster?: boolean;
+  /** Full-size source URL so readers can open dense infographics at native resolution. */
+  fullSrc?: string;
+}
+
+const { caption, minWidth = 440, raster = false, fullSrc } = Astro.props;
+---
+
+<figure class:list={["diagram-figure", raster && "diagram-figure--raster"]}>
+  <div class="diagram-figure__canvas" style={`--diagram-min-width:${minWidth}px`}>
+    {
+      fullSrc ? (
+        <a
+          href={fullSrc}
+          target="_blank"
+          rel="noopener"
+          class="diagram-figure__zoom"
+          aria-label="Open this figure at full size"
+        >
+          <slot />
+          <span class="diagram-figure__hint" aria-hidden="true">Full size ↗</span>
+        </a>
+      ) : (
+        <slot />
+      )
+    }
+  </div>
+  <figcaption class="diagram-figure__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin-block: 2.25rem;
+  }
+
+  .diagram-figure__canvas {
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background-color: var(--element-background);
+    padding: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .diagram-figure__canvas :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: var(--diagram-min-width);
+  }
+
+  /* Raster infographics are self-contained dark blueprint cards: drop outer
+     padding, center cleanly, and cap height so 3:4 portrait figures fit in a
+     single viewport without becoming towering billboards. */
+  .diagram-figure--raster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .diagram-figure--raster .diagram-figure__canvas {
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .diagram-figure--raster .diagram-figure__zoom {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 0.875rem;
+  }
+
+  .diagram-figure--raster .diagram-figure__canvas :global(img) {
+    display: block;
+    width: auto;
+    max-width: min(100%, 720px);
+    max-height: min(78vh, 780px);
+    height: auto;
+    margin-inline: auto;
+    margin-block: 0;
+    border-radius: 0.875rem;
+    border: 1px solid var(--figure-border);
+    box-shadow: var(--figure-shadow);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .diagram-figure__zoom {
+    display: block;
+    text-decoration: none;
+  }
+
+  .diagram-figure__zoom:hover :global(img),
+  .diagram-figure__zoom:focus-visible :global(img) {
+    border-color: var(--accent);
+    box-shadow:
+      var(--figure-shadow),
+      0 0 0 1px var(--accent-soft);
+  }
+
+  .diagram-figure__hint {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(79, 216, 242, 0.35);
+    background: rgba(13, 21, 32, 0.82);
+    color: #eaf2f8;
+    font-family: var(--label-font);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .diagram-figure__zoom:hover .diagram-figure__hint,
+  .diagram-figure__zoom:focus-visible .diagram-figure__hint {
+    opacity: 1;
+  }
+
+  .diagram-figure__caption {
+    margin-top: 0.85rem;
+    max-width: 62ch;
+    margin-inline: auto;
+    color: var(--secondary-foreground);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .diagram-figure__canvas {
+      padding: 0.75rem;
+    }
+
+    .diagram-figure--raster .diagram-figure__canvas :global(img) {
+      max-height: none;
+      width: 100%;
+    }
+  }
+</style>

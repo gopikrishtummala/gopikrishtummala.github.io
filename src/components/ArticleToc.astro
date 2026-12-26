@@ -1,0 +1,106 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** Hide the whole thing for short articles. */
+  minHeadings?: number;
+}
+
+const { headings, minHeadings = 3 } = Astro.props;
+
+// Only h2 and h3 — deeper levels make the rail noisy rather than useful.
+const items = headings.filter(h => h.depth === 2 || h.depth === 3);
+const show = items.length >= minHeadings;
+---
+
+{
+  show && (
+    <nav
+      class="article-toc"
+      aria-labelledby="toc-heading"
+      data-pagefind-ignore
+    >
+      <h2
+        id="toc-heading"
+        class="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-secondary-foreground/70"
+      >
+        On this page
+      </h2>
+      <ul class="space-y-1 border-s border-border/60 ps-3 text-sm">
+        {items.map(heading => (
+          <li class={heading.depth === 3 ? "ps-3" : ""}>
+            <a
+              href={`#${heading.slug}`}
+              class="block rounded py-1 text-secondary-foreground transition hover:text-accent"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .article-toc {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The rail is a desktop affordance; on narrow screens the article itself
+     is the navigation. */
+  @media (max-width: 1023px) {
+    .article-toc {
+      display: none;
+    }
+  }
+
+  .article-toc a[aria-current="true"] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  /** Highlight the heading currently in view. */
+  function setupScrollspy() {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".article-toc a[href^='#']")
+    );
+    if (!links.length) return;
+
+    const byId = new Map(
+      links.map(link => [decodeURIComponent(link.hash.slice(1)), link])
+    );
+    const targets = Array.from(byId.keys())
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!targets.length) return;
+
+    let active: HTMLAnchorElement | null = null;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const link = byId.get(entry.target.id);
+          if (!link || link === active) continue;
+          active?.removeAttribute("aria-current");
+          link.setAttribute("aria-current", "true");
+          active = link;
+        }
+      },
+      // Trigger once a heading reaches the upper third of the viewport.
+      { rootMargin: "-80px 0px -66% 0px" }
+    );
+
+    targets.forEach(target => observer.observe(target));
+  }
+
+  document.addEventListener("astro:page-load", setupScrollspy);
+</script>

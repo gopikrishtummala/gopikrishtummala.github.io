@@ -1,0 +1,99 @@
+---
+import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import { SITE } from "@/config";
+import { NAV_LINKS } from "@/data/nav";
+
+const { pathname } = Astro.url;
+const first = pathname.split("/").filter(Boolean)[0] ?? "";
+const isActive = (href: string) => first === href.split("/").filter(Boolean)[0];
+
+const linkBase =
+  "block rounded-full px-3 py-2 text-sm font-medium text-secondary-foreground transition hover:bg-accent-soft hover:text-accent";
+const linkActive = "bg-accent-soft text-accent";
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-element backdrop-blur-xl">
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="absolute start-16 -top-full z-50 rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-accent-foreground transition focus:top-5"
+  >
+    Skip to content
+  </a>
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="whitespace-nowrap text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
+      style="font-family: var(--display-font)"
+    >
+      {SITE.title}
+    </a>
+
+    <div class="flex items-center gap-2">
+      <nav id="nav-menu" aria-label="Main" class="relative">
+        <button
+          id="menu-btn"
+          class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-element text-foreground transition hover:border-accent/60 hover:text-accent md:hidden"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu-items"
+        >
+          <IconX id="close-icon" class="hidden size-5" />
+          <IconMenuDeep id="menu-icon" class="size-5" />
+        </button>
+
+        <ul
+          id="menu-items"
+          class="fixed inset-x-4 top-[4.25rem] hidden max-h-[80vh] flex-col gap-1 overflow-y-auto rounded-2xl border border-border bg-background p-3 shadow-[var(--shadow-xl-soft)] md:static md:flex md:max-h-none md:w-auto md:flex-row md:items-center md:overflow-visible md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+        >
+          {NAV_LINKS.map(link => (
+            <li>
+              <a href={link.href} class:list={[linkBase, { [linkActive]: isActive(link.href) }]}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {
+        SITE.lightAndDarkMode && (
+          <button
+            id="theme-btn"
+            class="relative flex size-10 items-center justify-center rounded-full border border-border bg-element text-foreground transition hover:border-accent/60 hover:text-accent"
+            title="Switch theme"
+            aria-label="Switch theme"
+          >
+            <IconMoon class="absolute size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <IconSunHigh class="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </button>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  function initHeader() {
+    const menuBtn = document.querySelector<HTMLButtonElement>("#menu-btn");
+    const menuItems = document.querySelector<HTMLElement>("#menu-items");
+    if (!menuBtn || !menuItems) return;
+
+    const setMenu = (open: boolean) => {
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuItems.classList.toggle("hidden", !open);
+      menuItems.classList.toggle("flex", open);
+      document.querySelector("#menu-icon")?.classList.toggle("hidden", open);
+      document.querySelector("#close-icon")?.classList.toggle("hidden", !open);
+    };
+
+    menuBtn.addEventListener("click", () =>
+      setMenu(menuBtn.getAttribute("aria-expanded") !== "true")
+    );
+  }
+  document.addEventListener("astro:page-load", initHeader);
+</script>

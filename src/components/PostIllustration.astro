@@ -1,0 +1,115 @@
+---
+/**
+ * Hero illustration between the post header and the body.
+ *
+ * Centered and proportionally capped so wide 16:9 illustrations span cleanly
+ * without dominating the whole first screen, matching the site's dark
+ * blueprint infographic frame. Click to open at full resolution.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt?: string;
+  caption?: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="post-illustration">
+  <a
+    href={src.src}
+    target="_blank"
+    rel="noopener"
+    class="post-illustration__zoom"
+    aria-label="Open hero illustration at full size"
+  >
+    <Image
+      src={src}
+      alt={alt ?? ""}
+      widths={[560, 900, 1400]}
+      sizes="(min-width: 1024px) 820px, 100vw"
+      loading="eager"
+      class="post-illustration__img"
+    />
+    <span class="post-illustration__hint" aria-hidden="true">Full size ↗</span>
+  </a>
+  {caption && <figcaption class="post-illustration__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .post-illustration {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .post-illustration__zoom {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 0.875rem;
+  }
+
+  .post-illustration__img {
+    display: block;
+    width: auto;
+    max-width: min(100%, 820px);
+    max-height: min(68vh, 580px);
+    height: auto;
+    margin-inline: auto;
+    border-radius: 0.875rem;
+    border: 1px solid var(--figure-border);
+    box-shadow: var(--figure-shadow);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .post-illustration__zoom:hover .post-illustration__img,
+  .post-illustration__zoom:focus-visible .post-illustration__img {
+    border-color: var(--accent);
+  }
+
+  .post-illustration__hint {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(79, 216, 242, 0.35);
+    background: rgba(13, 21, 32, 0.82);
+    color: #eaf2f8;
+    font-family: var(--label-font);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .post-illustration__zoom:hover .post-illustration__hint,
+  .post-illustration__zoom:focus-visible .post-illustration__hint {
+    opacity: 1;
+  }
+
+  .post-illustration__caption {
+    margin-top: 0.85rem;
+    max-width: 64ch;
+    color: var(--secondary-foreground);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .post-illustration__img {
+      max-height: none;
+      width: 100%;
+    }
+  }
+</style>

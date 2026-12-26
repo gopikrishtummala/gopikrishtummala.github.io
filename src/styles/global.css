@@ -1,0 +1,234 @@
+@import "./fonts.css";
+@import "tailwindcss";
+@import "./typography.css";
+@import "./primitives.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
+ * Instrument Cluster tokens.
+ *
+ * Two themes. Dark is the default and also applies before the theme script
+ * runs (no data-theme yet), so the page never flashes light. Every surface,
+ * border and text colour in components should come from these tokens rather
+ * than literal palette classes, so both themes stay in step.
+ *
+ * Contrast (WCAG AA, 4.5:1 for body text) is checked for foreground,
+ * secondary-foreground and accent against background in both themes; see
+ * docs/history/redesign-plan.md.
+ */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Midnight teal-navy blueprint palette matched to the site's technical infographics. */
+  --background: #0d1520;
+  --element-background: rgba(16, 26, 39, 0.84);
+  --secondary-background: rgba(79, 216, 242, 0.06);
+  --foreground: #eaf2f8;
+  --secondary-foreground: #94abc2;
+  --accent: #4fd8f2;
+  --accent-soft: rgba(79, 216, 242, 0.14);
+  /* Warm amber secondary highlight, echoing the dual cyan/amber accent bar in figures. */
+  --diagram-highlight: #f5a623;
+  --accent-foreground: #07131e;
+  --muted: #172536;
+  --border: rgba(94, 198, 235, 0.16);
+  --figure-border: rgba(79, 216, 242, 0.24);
+  --figure-shadow: 0 24px 56px -22px rgba(2, 8, 16, 0.85), 0 0 0 1px rgba(79, 216, 242, 0.08);
+  --shadow: 0 24px 48px -24px rgba(2, 8, 16, 0.8);
+  /* Body copy stays on Inter; headings get Space Grotesk, which has more
+     character at large sizes and still reads as a technical typeface. */
+  --body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display-font: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --heading-font: var(--display-font);
+  --label-font: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --code-font: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --code-bg: #09111a;
+  --code-border: rgba(94, 198, 235, 0.18);
+  --code-text: #eaf2f8;
+  --code-line-highlight: rgba(79, 216, 242, 0.12);
+  --grid-line: rgba(79, 216, 242, 0.032);
+  --ambient-glow: radial-gradient(60% 38% at 50% 0%, rgba(79, 216, 242, 0.085) 0%, rgba(245, 166, 35, 0.03) 45%, transparent 100%);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f7fa;
+  --element-background: rgba(255, 255, 255, 0.88);
+  --secondary-background: rgba(2, 115, 158, 0.05);
+  --foreground: #0f1b28;
+  --secondary-foreground: #465b70;
+  --accent: #02739e;
+  --accent-soft: rgba(2, 115, 158, 0.11);
+  --diagram-highlight: #c26d0a;
+  --accent-foreground: #ffffff;
+  --muted: #e1ebf2;
+  --border: rgba(15, 58, 86, 0.13);
+  --figure-border: rgba(15, 58, 86, 0.2);
+  --figure-shadow: 0 20px 44px -22px rgba(15, 27, 40, 0.28);
+  --shadow: 0 20px 40px -24px rgba(15, 27, 40, 0.16);
+  --code-bg: #f8fbfd;
+  --code-border: rgba(15, 58, 86, 0.13);
+  --code-text: #0f1b28;
+  --code-line-highlight: rgba(2, 115, 158, 0.08);
+  --grid-line: rgba(15, 58, 86, 0.035);
+  --ambient-glow: radial-gradient(60% 38% at 50% 0%, rgba(2, 115, 158, 0.065) 0%, rgba(194, 109, 10, 0.025) 45%, transparent 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-element: var(--element-background);
+  --color-secondary: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --shadow-xl-soft: var(--shadow);
+}
+
+@layer base {
+  * {
+    @apply border-transparent outline-none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-soft) transparent;
+  }
+  
+  *::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  
+  *::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-accent/20 hover:bg-accent/40 transition-colors;
+  }
+
+  html {
+    @apply overflow-y-scroll antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  
+  body {
+    @apply flex min-h-svh flex-col font-sans text-foreground selection:bg-accent/20 selection:text-foreground transition-colors duration-300;
+    background-color: var(--background);
+    background-image:
+      var(--ambient-glow),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100% 720px, 48px 48px, 48px 48px;
+    background-repeat: no-repeat, repeat, repeat;
+    font-family: var(--body-font);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+    font-family: var(--heading-font);
+  }
+  
+  a, button {
+    @apply transition-all duration-200 ease-in-out cursor-pointer;
+  }
+  
+  /* Refined focus states */
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background rounded-md;
+  }
+
+  section, footer {
+    @apply mx-auto w-full px-4 sm:px-8;
+    max-width: min(85rem, 94vw);
+  }
+
+  /* Refined code styles */
+  code, kbd, samp {
+    font-family: var(--code-font);
+    font-variant-ligatures: contextual;
+  }
+  
+  /* Enhanced Inline Code */
+  :not(pre) > code {
+    @apply px-1.5 py-0.5 rounded-md text-[0.9em] bg-secondary border border-border/50 text-accent font-medium;
+  }
+
+  blockquote {
+    @apply pl-6 border-l-2 border-accent/60 text-secondary-foreground my-8 py-1;
+  }
+
+  /* Diagrams sit on a hairline panel like every other figure. */
+  .mermaid {
+    @apply my-10 p-6 rounded-xl bg-element border border-border overflow-x-auto flex justify-center items-center;
+  }
+
+  .mermaid svg {
+    @apply h-auto;
+    max-width: 100%;
+    min-width: min(100%, 300px);
+  }
+
+  /* Subgraph & Mermaid dark-mode hardening */
+  .mermaid .cluster-label,
+  .mermaid .nodeLabel,
+  .mermaid .edgeLabel {
+    font-family: var(--body-font) !important;
+    font-size: 13px !important;
+    color: var(--foreground) !important;
+  }
+
+  .mermaid .edgeLabel .labelBkg,
+  .mermaid .labelBkg {
+    background-color: var(--element-background) !important;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .mermaid .node .katex path {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+  }
+
+  /* Workaround for Mermaid 10.9 quadrantPointFill operator-precedence bug */
+  .mermaid svg .data-points circle {
+    fill: var(--diagram-highlight) !important;
+    stroke: var(--background) !important;
+    stroke-width: 1.5px !important;
+  }
+
+  /* Crisp blueprint rim on mindmap bubbles */
+  .mermaid svg .mindmap-node rect,
+  .mermaid svg .mindmap-node path,
+  .mermaid svg .mindmap-node circle,
+  .mermaid svg .mindmap-node polygon {
+    stroke: color-mix(in oklab, var(--accent) 42%, transparent);
+    stroke-width: 1.25px;
+  }
+
+  .mermaid svg .mindmap-node text,
+  .mermaid svg .mindmap-node tspan,
+  .mermaid svg .mindmap-node span {
+    fill: var(--foreground) !important;
+    color: var(--foreground) !important;
+  }
+}
+
+@utility max-w-app {
+  @apply max-w-5xl;
+}
+
+/* Fix for Mermaid responsiveness */
+@media (max-width: 640px) {
+  .mermaid {
+    @apply p-3;
+    font-size: 11px;
+  }
+
+  .mermaid svg {
+    min-width: unset;
+  }
+}

@@ -1,0 +1,158 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { homeSchema } from "@/utils/structuredData";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { SOCIALS } from "@/constants";
+import { CAREER } from "@/data/career";
+import OrgIcon from "@/components/OrgIcon.astro";
+---
+
+<Layout schema={homeSchema()}>
+  <Header />
+  <main id="main-content" data-layout="index" class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+    <!-- Hero -->
+    <section id="hero" class="!px-0 pt-12 sm:pt-16">
+      <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div class="max-w-2xl">
+          <p class="label !text-accent">Staff ML Engineer · Ph.D. Computer Science</p>
+          <h1 class="mt-3 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
+            Gopi Krishna Tummala
+          </h1>
+          <p class="mt-6 text-lg leading-relaxed text-secondary-foreground">
+            I work on the training ecosystem behind Ford's vision and behavior prediction models at
+            <span class="font-semibold text-foreground">Latitude AI</span>. Previously Staff ML Engineer at Adobe,
+            Zoox, and Qualcomm Research, with a Ph.D. in Computer Science from The Ohio State University and B.Tech from IIT Madras.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/about" class="btn-primary">About me</a>
+            <a href="/cv" class="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-2.5 font-semibold text-foreground transition hover:border-accent hover:text-accent">
+              View CV &amp; Resume <IconArrowRight class="size-4" />
+            </a>
+            <a href="/resources" class="inline-flex items-center gap-2 rounded-xl border border-border px-6 py-2.5 font-semibold text-foreground transition hover:border-accent hover:text-accent">
+              Resources &amp; Tools
+            </a>
+          </div>
+        </div>
+        <img
+          src="/gokul.jpg"
+          alt="Gopi Krishna Tummala"
+          width="224"
+          height="224"
+          class="mx-auto size-40 rounded-full border border-border object-cover sm:size-56"
+        />
+      </div>
+    </section>
+
+    <!-- Open-source apps -->
+    <section id="apps" class="reveal !px-0 pt-24">
+      <p class="label">Open source</p>
+      <h2 class="mt-1 text-3xl font-semibold text-foreground">Learning &amp; reflection tools</h2>
+      <p class="mt-2 max-w-2xl text-secondary-foreground">
+        Local-first web tools built for deliberate practice and self-reflection.
+      </p>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+        <li class="panel panel-interactive relative flex flex-col p-6">
+          <div class="flex items-start justify-between gap-3">
+            <img src="/images/podium-icon.png" alt="Podium icon" width="48" height="48" class="size-12 rounded-xl bg-white/95 p-1 object-contain" />
+            <span class="label text-right !text-[0.65rem]">Invite-only hosted · MIT</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold text-foreground">
+            <a href="/resources/podium" class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+              Podium
+            </a>
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+            Speaking coach in the browser (FastAPI + librosa + Preact). Measures pace, pauses, fillers, and vocal liveliness locally, with optional Gemini coaching. Hosted app is invite-only; source is open.
+          </p>
+          <div class="relative z-10 mt-4 flex flex-wrap gap-4">
+            <a href="/resources/podium" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+              About Podium <IconArrowRight class="size-4" />
+            </a>
+            <a
+              href="https://github.com/gopikrishtummala/podium-web"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-foreground hover:text-accent hover:underline"
+            >
+              GitHub →
+            </a>
+          </div>
+        </li>
+        <li class="panel panel-interactive relative flex flex-col p-6">
+          <div class="flex items-start justify-between gap-3">
+            <img src="/images/inward-icon.png" alt="Inward icon" width="48" height="48" class="size-12 rounded-xl bg-white/95 p-1 object-contain" />
+            <span class="label text-right !text-[0.65rem]">Local-first · Open source</span>
+          </div>
+          <h3 class="mt-4 text-xl font-semibold text-foreground">
+            <a href="/resources/inward" class="after:absolute after:inset-0 after:content-[''] hover:text-accent">
+              Inward
+            </a>
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-secondary-foreground">
+            Understand the patterns behind your reactions — a local-first personal pattern-discovery app with 1:1 voice/text Socratic reflection.
+          </p>
+          <div class="relative z-10 mt-4 flex flex-wrap gap-4">
+            <a href="/resources/inward" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+              How to use <IconArrowRight class="size-4" />
+            </a>
+            <a
+              href="https://github.com/gopikrishtummala/inward"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-foreground hover:text-accent hover:underline"
+            >
+              GitHub →
+            </a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Career timeline -->
+    <section id="timeline" class="reveal !px-0 pt-24">
+      <div class="mb-12 text-center">
+        <p class="label">Career</p>
+        <h2 class="mt-1 text-3xl font-semibold text-foreground sm:text-4xl">Career timeline</h2>
+        <div class="mt-4 flex justify-center"><div class="h-px w-24 bg-accent"></div></div>
+      </div>
+      <div class="relative">
+      <div aria-hidden="true" class="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-border sm:block"></div>
+      <ol class="relative space-y-10">
+        {CAREER.map((item, index) => (
+          <li class={`relative flex flex-col items-start gap-6 sm:items-center sm:gap-8 ${index % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"}`}>
+            <div class="w-full flex-1 sm:w-auto">
+              <div class={`panel p-6 ${index % 2 !== 0 ? "sm:text-right" : ""}`}>
+                <span class="label !text-accent">{item.meta}</span>
+                <h3 class="mt-2 text-xl font-semibold text-foreground">{item.title}</h3>
+                <p class="mb-3 text-sm font-medium text-secondary-foreground">{item.subtitle}</p>
+                <p class="text-sm leading-relaxed text-secondary-foreground">{item.description}</p>
+              </div>
+            </div>
+            <div class="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl border border-accent/60 bg-background">
+              <OrgIcon name={item.icon} size={28} />
+            </div>
+            <div class="hidden flex-1 sm:block"></div>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal !px-0 pt-24">
+      <div class="panel flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-foreground">Get in touch</h2>
+          <p class="mt-1 text-secondary-foreground">
+            Want to connect or collaborate? See <a href="/about" class="text-accent hover:underline">about</a> and the <a href="/cv" class="text-accent hover:underline">CV</a>.
+          </p>
+        </div>
+        {SOCIALS.length > 0 && <Socials />}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

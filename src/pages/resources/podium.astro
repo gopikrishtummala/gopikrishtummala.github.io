@@ -1,0 +1,147 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+
+const features = [
+  {
+    title: "Local acoustic measurement",
+    body: "Measures pace (WPM), pauses, fillers, hedging, signposting, pitch range, and vocal liveliness using librosa and Web Audio — works 100% locally with no API key.",
+  },
+  {
+    title: "Role-specific packs & tracks",
+    body: "Executive Presence (BLUF), Explain It Back (Feynman), Interview Practice (Behavioral, ML & AI, Software & System Design, Product), Clear Speech, and Presentations.",
+  },
+  {
+    title: "Interactive voice drills",
+    body: "Practise downward inflection vs. uptalk, sentence-gymnastics emphasis, a live microphone pitch mirror, and breath control warm-ups.",
+  },
+  {
+    title: "Optional AI coach & script polish",
+    body: "Connect your own Gemini key (or self-hosted Vertex AI) for verbatim transcription, rubric feedback, and rewriting your talk into a break-marked teleprompter script.",
+  },
+];
+---
+
+<Layout
+  title="Podium — Open-Source Speaking Coach"
+  description="Podium is an open-source speaking coach and vocal learning tool. Hosted preview is invite-only; full source code is MIT-licensed on GitHub."
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-4xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+    <a href="/resources" class="label hover:!text-accent">← Resources</a>
+    <div class="mt-4 flex items-center gap-4">
+      <img src="/images/podium-icon.png" alt="Podium icon" width="64" height="64" class="size-16 rounded-2xl bg-white/95 p-1.5 object-contain" />
+      <div>
+        <p class="label !text-accent">Open-source app · MIT License</p>
+        <h1 class="mt-1 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          Podium
+        </h1>
+      </div>
+    </div>
+    <p class="mt-5 text-lg leading-relaxed text-secondary-foreground">
+      A speaking coach and vocal learning tool in the browser. Speak a script, a topic, or interview
+      answers — Podium measures pace, pauses, fillers, and vocal liveliness from your audio and gives
+      concrete drills for what to change next.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="https://github.com/gopikrishtummala/podium-web"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        View open-source code <IconArrowRight class="size-4" />
+      </a>
+      <a
+        href="https://podium-26626192830.us-central1.run.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 font-semibold text-foreground transition hover:border-accent hover:text-accent"
+      >
+        Open hosted app (invite-only)
+      </a>
+    </div>
+
+    <div class="panel mt-8 p-6">
+      <p class="label !text-accent">Access &amp; self-hosting</p>
+      <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">
+        The hosted Cloud Run instance is <strong class="text-foreground">invite-only</strong> (gated by
+        Google Identity-Aware Proxy to keep AI usage bounded). If you'd like an invite, reach out via
+        <a href="/about" class="text-accent hover:underline">email or LinkedIn</a> — or clone the
+        <a
+          href="https://github.com/gopikrishtummala/podium-web"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:underline"
+        >
+          GitHub repository
+        </a>
+        and run it locally in minutes with zero cloud setup.
+      </p>
+    </div>
+
+    <section class="mt-12">
+      <p class="label">Inside the UI</p>
+      <h2 class="mt-1 text-2xl font-semibold text-foreground">Playback, pitch contour &amp; word-level feedback</h2>
+      <figure class="panel mt-5 overflow-hidden p-3">
+        <img
+          src="/images/podium-report.jpg"
+          alt="Podium session report showing audio playback, pitch and pace timeline, and word-level Pace, Pauses, Melody, Fillers, and Wording transcript layers"
+          class="w-full rounded-xl border border-border"
+          loading="lazy"
+        />
+        <figcaption class="mt-3 px-1 text-xs leading-relaxed text-secondary-foreground">
+          Session report view: interactive audio scrubber with pitch contour and filler markers, plus switchable transcript layers (Pace, Pauses, Melody, Fillers, and Wording).
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="mt-14">
+      <p class="label">What it does</p>
+      <h2 class="mt-1 text-2xl font-semibold text-foreground">Built for deliberate speaking practice</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+        {features.map(f => (
+          <li class="panel p-6">
+            <h3 class="text-lg font-semibold text-foreground">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">{f.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-14">
+      <p class="label">Run locally</p>
+      <h2 class="mt-1 text-2xl font-semibold text-foreground">Quick start (zero API keys required)</h2>
+      <div class="panel mt-5 space-y-3 p-6 text-sm text-secondary-foreground">
+        <p>1. Start the FastAPI + <code class="text-foreground">librosa</code> backend on port <code class="text-foreground">8100</code>.</p>
+        <p>2. Run <code class="text-foreground">npm install &amp;&amp; npm run dev</code> in <code class="text-foreground">frontend/</code> and open <code class="text-foreground">localhost:5173</code>.</p>
+        <p>3. Optionally paste your own Gemini API key under <strong class="text-foreground">Settings → Gemini</strong> for AI coaching and polished practice scripts.</p>
+      </div>
+    </section>
+
+    <section class="mt-14">
+      <div class="panel flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+        <div class="flex items-start gap-4">
+          <img src="/images/inward-icon.png" alt="Inward icon" width="48" height="48" class="size-12 shrink-0 rounded-xl bg-white/95 p-1 object-contain" />
+          <div>
+            <p class="label">Companion app</p>
+            <h2 class="mt-1 text-xl font-semibold text-foreground">Inward</h2>
+            <p class="mt-1 text-sm text-secondary-foreground">
+              Understand the patterns behind your reactions — a local-first personal pattern-discovery app with 1:1 voice/text Socratic reflection.
+            </p>
+          </div>
+        </div>
+        <a
+          href="/resources/inward"
+          class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-foreground transition hover:border-accent hover:text-accent"
+        >
+          About Inward <IconArrowRight class="size-4" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

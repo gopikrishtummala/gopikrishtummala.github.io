@@ -1,0 +1,100 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+
+const workflow = [
+  {
+    step: "1. Talk (1:1 Voice & Text)",
+    body: "Speak or type freely while Inward asks one calm Socratic question at a time — moving across 6 layers: Moment → Feeling → Story → Protection → Echoes → Choice.",
+  },
+  {
+    step: "2. Observe (Quick Log)",
+    body: "Capture a reaction in under 60 seconds with the bidirectional Pattern Loop (Feelings ↔ Thoughts ↔ Beliefs ↔ Actions).",
+  },
+  {
+    step: "3. Understand (Pattern Cards)",
+    body: "Group recurring observations into Pattern Cards that separate Observed Facts, Possible Interpretations (hypotheses), User-Confirmed Beliefs, and Unknowns.",
+  },
+  {
+    step: "4. Practice (Behavioral Experiments)",
+    body: "Attach small real-world experiments (Old Response → New Experiment → Observe → Learning) with non-judgmental outcomes: Helpful, Mixed, Not helpful, or Too difficult right now.",
+  },
+];
+---
+
+<Layout
+  title="Inward — Local-First Pattern Discovery"
+  description="Understand the patterns behind your reactions — a local-first personal pattern-discovery app with 1:1 voice/text Socratic reflection."
+>
+  <Header />
+  <main id="main-content" class="mx-auto w-full max-w-4xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+    <a href="/resources" class="label hover:!text-accent">← Resources</a>
+    <div class="mt-4 flex items-center gap-4">
+      <img src="/images/inward-icon.png" alt="Inward icon" width="64" height="64" class="size-16 rounded-2xl bg-white/95 p-1.5 object-contain" />
+      <div>
+        <p class="label !text-accent">Open-source app · Local-first</p>
+        <h1 class="mt-1 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          Inward
+        </h1>
+      </div>
+    </div>
+    <p class="mt-5 text-lg leading-relaxed text-secondary-foreground">
+      Understand the patterns behind your reactions. Inward is a quiet, local-first personal
+      pattern-discovery web app that helps people move from <em>"I keep doing this"</em> to
+      <em>"I understand why this happens, and I have a choice in how I respond."</em>
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="https://github.com/gopikrishtummala/inward"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        View open-source code <IconArrowRight class="size-4" />
+      </a>
+      <a
+        href="/resources/podium"
+        class="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-2.5 font-semibold text-foreground transition hover:border-accent hover:text-accent"
+      >
+        See Podium (speaking coach)
+      </a>
+    </div>
+
+    <div class="panel mt-8 p-6">
+      <p class="label !text-accent">Core philosophy &amp; privacy</p>
+      <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">
+        <strong class="text-foreground">Awareness before change. Curiosity before judgment.</strong>
+        Inward never collapses human experience into a single score. Every reflection stays in your
+        browser's local IndexedDB by default, works offline with zero API keys, and supports on-device
+        LLMs via <strong class="text-foreground">Ollama</strong> (plus optional opt-in Gemini).
+      </p>
+    </div>
+
+    <section class="mt-14">
+      <p class="label">How to use</p>
+      <h2 class="mt-1 text-2xl font-semibold text-foreground">Four steps from reaction to choice</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+        {workflow.map(w => (
+          <li class="panel p-6">
+            <h3 class="text-lg font-semibold text-foreground">{w.step}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-secondary-foreground">{w.body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-14">
+      <p class="label">Run locally</p>
+      <h2 class="mt-1 text-2xl font-semibold text-foreground">Quick start</h2>
+      <div class="panel mt-5 space-y-3 p-6 text-sm text-secondary-foreground">
+        <p>1. Clone <code class="text-foreground">https://github.com/gopikrishtummala/inward</code>.</p>
+        <p>2. Run <code class="text-foreground">npm install &amp;&amp; npm run dev</code> and open <code class="text-foreground">http://localhost:3000</code> (works 100% locally with zero API keys).</p>
+        <p>3. Optional: start the Python FastAPI backend (<code class="text-foreground">backend/</code>) for local vocal prosody cues and Ollama / Socratic coach support.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
